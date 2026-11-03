@@ -11,6 +11,7 @@ const NAVY = "1F2A44";
 const CONTENT_W = 9638; // A4 with 2 cm margins
 const PROMPT_LOG = "https://docs.google.com/spreadsheets/d/16z4om0aAYMbvnDvEr379xjRxh_JFL7WaWeb7FNT1U1I/edit";
 const REPO = "https://github.com/Subm1ne/RobNight";
+const BOARD = "https://github.com/users/Subm1ne/projects/1";
 
 // "**bold**" inline markup -> runs
 function runs(text, opts = {}) {
@@ -300,8 +301,8 @@ const tech = [
     ["Target", "Windows PC build"],
   ], [25, 75]),
   gap(),
-  P("**Repository:** " + REPO + " (GitHub)."),
-  todo("Create the repository on GitHub (Unity .gitignore), push the URP project with one scene that opens and runs, then check that the link above works."),
+  P("**Repository:** " + REPO + " (private GitHub repository; the instructor is added as a collaborator so it can be opened). It contains the Unity 6.6 URP project with a sample scene that opens and runs, this document in Docs/, the .gitignore and the Git LFS settings."),
+  todo("Add the instructor as a collaborator: repository Settings → Collaborators → Add people → the instructor's GitHub username."),
   P("**Branching rule:** main always opens and runs. Every feature is built on its own branch (feature/guard-fsm, feature/player-movement …) and merged into main only when it runs in Play mode without errors. Large binary files (textures, audio, FBX) are tracked with Git LFS."),
   P("**Folder structure and naming**"),
   table(["Folder", "Content"], [
@@ -328,8 +329,9 @@ const tech = [
   ], [8, 24, 24, 44]),
 
   H2("Task split"),
-  P("As a solo team I own every task. Tasks are tracked on a GitHub Projects board linked to the repository, with the columns Backlog, This week, In progress and Done. Each card has an owner (me) and a week label (W9–W14) taken from the schedule above."),
-  todo("Create the GitHub Projects board, add the tasks from the schedule, then paste the board link (or a screenshot) here."),
+  P("As a solo team I own every task. The 23 tasks from the schedule above are tracked on a GitHub Projects board with the columns Todo, In Progress and Done. Each card starts with its week (W9–W14). The board is private like the repository, so a screenshot is included."),
+  P("**Board:** " + BOARD),
+  ...image("task_board.png", 560, 374, "Figure 6 – GitHub Projects task board (top of the Todo column)"),
 
   H2("Risks"),
   table(["Risk", "Why it could happen", "What I will cut if it happens"], [
