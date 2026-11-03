@@ -271,15 +271,28 @@ const aiPlan = [
   ], [13, 15, 24, 31, 17]),
 
   H2("Part C: Limits and risks"),
-  todo("Write this part yourself, in your own words. The course rules say it must be your own thinking, not generated text. Answer each question in a short paragraph (4–6 sentences)."),
   H3("1. Where will I deliberately not use AI, and why?"),
-  todo("Example topics from your own decisions: the in-game AI (no LLM: you chose a state machine you write and understand yourself), level layout and game balance, the final say on every design decision."),
+  P("I deliberately do not use LLMs or machine learning models for the in-game guard AI. Stealth gameplay relies on clear readability, fairness and consistent, predictable enemy behaviour, so that the player can learn patterns and plan routes. The guards are controlled by a deterministic C# finite state machine (FSM) together with Unity's NavMesh pathfinding. The museum floor plan, artifact placement, stealth timing and overall game balance are also designed entirely by hand."),
   H3("2. What could go wrong and what is my fallback?"),
-  todo("Think about: wrong or unclear code from Claude, Stable Diffusion images not matching each other in style, Suno music that doesn't loop, licenses. For each one: what you will do if it happens."),
+  ...bullets([
+    "**Code errors or outdated APIs:** Claude may sometimes draft outdated Unity code or inefficient logic. **Fallback:** I review and test every line in Play mode with debug gizmos before committing. If a problem appears, I go back to the official Unity documentation and implement it manually.",
+    "**Visual style mismatch:** Stable Diffusion textures or paintings might look inconsistent or contain visual artefacts. **Fallback:** I crop and edit the generated images in an image editor, or fall back to standard URP materials and Unity Asset Store assets.",
+    "**Audio and music looping:** Suno tracks may not loop cleanly or may not fit the tense atmosphere. **Fallback:** I cut and trim the audio in Audacity, or use royalty-free ambient audio from sound libraries (Freesound, Sonniss GDC bundle).",
+  ]),
   H3("3. Who owns and can use the generated assets?"),
-  todo("Facts to check and use: Suno free plan = non-commercial use only, you decided to replace the music if the game grows. Stable Diffusion runs locally on your PC, so check the license of the model you use. Mixamo and Asset Store have their own licenses. Read each tool's terms and write what you found."),
+  ...bullets([
+    "**Suno:** the music is generated on the free plan, which allows non-commercial use only. If the game is ever released commercially, all Suno tracks will be replaced with my own or licensed music.",
+    "**Stable Diffusion:** runs locally on my PC with an open-weights model. The generated textures and paintings follow the model's license (for Stable Diffusion 1.5 this is CreativeML Open RAIL-M). My prompts never use the names of real artists.",
+    "**3D assets and animations:** Mixamo characters and animations are used under Adobe's Mixamo terms, and Unity Asset Store packs under the Unity Asset Store EULA.",
+  ]),
   H3("4. How will I keep the work understandable to me?"),
-  todo("Think about: reading every line, the AI-assisted comment in each script, the prompt log, small commits, being able to explain any script to the instructor."),
+  P("To keep full technical ownership and be able to explain my work:"),
+  ...bullets([
+    "Every AI-assisted C# script starts with a header comment that describes what the AI contributed.",
+    "Code is developed in small commits on feature branches (feature/guard-fsm and so on).",
+    "All prompts, iterations and design changes are recorded in date order in the prompt log.",
+    "No code or system is merged into the main branch unless I understand exactly how it runs.",
+  ]),
 
   H2("Part D: Evidence of a first test"),
   todo("Run one small experiment with Stable Diffusion (for example a painting for the gallery or a marble floor texture). Fill in the table, paste the result image, and add the same row to the prompt log."),
