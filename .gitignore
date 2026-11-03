@@ -44,3 +44,6 @@ Docs/build/node_modules/
 *.env
 secrets.json
 *.slnx
+
+# Office lock files
+~$*

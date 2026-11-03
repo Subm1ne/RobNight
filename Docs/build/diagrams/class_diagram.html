@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}text{font-family:Arial,Helvetica,sans-serif}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F2A44"/></marker></defs>
+<text x="720" y="36" text-anchor="middle" font-size="26" font-weight="bold" fill="#1F2A44">Main scripts and how they connect</text>
+<g font-size="14" fill="#333">
+<!-- column labels -->
+<text x="160" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#1565C0">PLAYER</text>
+<text x="720" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#455A64">CORE / UI</text>
+<text x="1200" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#C0392B">GUARD AI</text>
+</g>
+<g id="boxes" font-size="14">
+<!-- player -->
+<rect x="40" y="95" width="240" height="95" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/><text x="56" y="120" font-weight="bold" font-size="16">PlayerController</text><text x="56" y="144">move, crouch, sprint, look</text><text x="56" y="164">uses new Input System</text>
+<rect x="40" y="260" width="240" height="95" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/><text x="56" y="285" font-weight="bold" font-size="16">PlayerNoise</text><text x="56" y="309">footsteps, coin throw</text><text x="56" y="329">radius by movement mode</text>
+<rect x="40" y="425" width="240" height="95" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/><text x="56" y="450" font-weight="bold" font-size="16">PlayerVisibility</text><text x="56" y="474">0–1 light level from</text><text x="56" y="494">light zones + flashlight</text>
+<rect x="40" y="590" width="240" height="95" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/><text x="56" y="615" font-weight="bold" font-size="16">Interactor</text><text x="56" y="639">raycast + hold E</text><text x="56" y="659">prompts on HUD</text>
+<!-- core -->
+<rect x="600" y="95" width="240" height="95" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="2"/><text x="616" y="120" font-weight="bold" font-size="16">GameManager</text><text x="616" y="144">dawn timer, artifact count</text><text x="616" y="164">win / lose, restart</text>
+<rect x="600" y="260" width="240" height="95" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="2"/><text x="616" y="285" font-weight="bold" font-size="16">NoiseSystem</text><text x="616" y="309">static event bus:</text><text x="616" y="329">NoiseEvent(pos, radius)</text>
+<rect x="600" y="590" width="240" height="95" rx="8" fill="#FFF3D6" stroke="#B7791F" stroke-width="2"/><text x="616" y="615" font-weight="bold" font-size="16">StealableArtifact</text><text x="616" y="639">steal progress 2.5 s</text><text x="616" y="659">emits noise on finish</text>
+<rect x="600" y="425" width="240" height="95" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="2"/><text x="616" y="450" font-weight="bold" font-size="16">HUDController</text><text x="616" y="474">timer, artifacts, prompts,</text><text x="616" y="494">visibility eye, stamina</text>
+<rect x="600" y="745" width="240" height="85" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="2"/><text x="616" y="770" font-weight="bold" font-size="16">AudioManager</text><text x="616" y="794">music intensity, barks, SFX</text>
+<!-- guard -->
+<rect x="1080" y="95" width="250" height="95" rx="8" fill="#FBE9E7" stroke="#C0392B" stroke-width="2"/><text x="1096" y="120" font-weight="bold" font-size="16">GuardPerception</text><text x="1096" y="144">vision cone raycasts (10 Hz)</text><text x="1096" y="164">hearing · suspicion 0–100</text>
+<rect x="1080" y="300" width="250" height="110" rx="8" fill="#FBE9E7" stroke="#C0392B" stroke-width="2.5"/><text x="1096" y="325" font-weight="bold" font-size="16">GuardBrain (FSM)</text><text x="1096" y="349">current GuardState,</text><text x="1096" y="369">transitions, last known pos,</text><text x="1096" y="389">alert icon, personality data</text>
+<rect x="1080" y="490" width="250" height="95" rx="8" fill="#FBE9E7" stroke="#C0392B" stroke-width="2"/><text x="1096" y="515" font-weight="bold" font-size="16">GuardNavigator</text><text x="1096" y="539">wraps NavMeshAgent:</text><text x="1096" y="559">speed, path, stuck check</text>
+<rect x="1080" y="655" width="250" height="175" rx="8" fill="#FFFFFF" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 4"/><text x="1096" y="680" font-weight="bold" font-size="16">GuardState (abstract)</text><text x="1096" y="702" font-size="13" fill="#555">Enter() · Tick() · Exit()</text><text x="1110" y="728">PatrolState</text><text x="1110" y="750">SuspiciousState</text><text x="1110" y="772">ChaseState</text><text x="1110" y="794">SearchState</text><text x="1096" y="818" font-size="12" fill="#555">GuardProfile = ScriptableObject</text>
+</g>
+<g fill="none" stroke="#1F2A44" stroke-width="2">
+<path d="M160 190 V256" marker-end="url(#a)"/>
+<path d="M280 307 H596" marker-end="url(#a)"/>
+<path d="M840 300 Q960 300 1076 330" marker-end="url(#a)"/>
+<path d="M280 472 H470 V228 H1040 V160 H1076" marker-end="url(#a)"/>
+<path d="M1205 190 V296" marker-end="url(#a)"/>
+<path d="M1205 410 V486" marker-end="url(#a)"/>
+<path d="M1330 355 Q1400 500 1334 700" marker-end="url(#a)"/>
+<path d="M280 637 H596" marker-end="url(#a)"/>
+<path d="M840 637 H885 V325 H844" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<path d="M600 620 Q520 400 600 160" marker-end="url(#a)"/>
+<path d="M1080 330 H990 V120 H844" marker-end="url(#a)"/>
+<path d="M840 175 H930 V472 H844" marker-end="url(#a)"/>
+<path d="M1080 380 Q950 600 844 785" marker-end="url(#a)"/>
+</g>
+<g font-size="13" fill="#1F2A44">
+<text x="170" y="230">footsteps</text>
+<text x="380" y="300">emit NoiseEvent</text>
+<text x="905" y="292">OnNoise</text>
+<text x="480" y="220">light level → vision check</text>
+<text x="1215" y="250">stimuli</text>
+<text x="1215" y="455">MoveTo / speed</text>
+<text x="1372" y="520">states</text>
+<text x="400" y="630">hold E</text>
+<text x="893" y="560" font-size="12" fill="#555">noise</text>
+<text x="500" y="545">stolen</text>
+<text x="850" y="110">player caught</text>
+<text x="936" y="420" font-size="12">UI updates</text>
+<text x="930" y="745">barks, chase music</text>
+</g>
+</svg></body></html>

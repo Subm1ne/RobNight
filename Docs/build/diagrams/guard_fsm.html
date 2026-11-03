@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}text{font-family:Arial,Helvetica,sans-serif}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="820" viewBox="0 0 1450 820">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F2A44"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C0392B"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7791F"/></marker></defs>
+<text x="725" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#1F2A44">Guard Brain – Finite State Machine</text>
+<!-- states -->
+<g text-anchor="middle">
+<rect x="110" y="355" width="240" height="100" rx="18" fill="#E8EDF7" stroke="#1F2A44" stroke-width="2.5"/>
+<text x="230" y="395" font-size="22" font-weight="bold" fill="#1F2A44">PATROL</text><text x="230" y="422" font-size="14" fill="#333">walk waypoints · 1.8 m/s</text><text x="230" y="442" font-size="14" fill="#333">suspicion decays</text>
+<rect x="530" y="120" width="240" height="100" rx="18" fill="#FFF3D6" stroke="#B7791F" stroke-width="2.5"/>
+<text x="650" y="158" font-size="22" font-weight="bold" fill="#7A4F00">SUSPICIOUS  ?</text><text x="650" y="185" font-size="14" fill="#333">stop, look, bark "Who's there?"</text><text x="650" y="205" font-size="14" fill="#333">walk to stimulus · 2.5 m/s</text>
+<rect x="950" y="355" width="240" height="100" rx="18" fill="#FBE9E7" stroke="#C0392B" stroke-width="2.5"/>
+<text x="1070" y="395" font-size="22" font-weight="bold" fill="#C0392B">CHASE  !</text><text x="1070" y="422" font-size="14" fill="#333">run to player · 5.0 m/s</text><text x="1070" y="442" font-size="14" fill="#333">alerts guards within 15 m</text>
+<rect x="530" y="590" width="240" height="100" rx="18" fill="#EDE7F6" stroke="#5E35B1" stroke-width="2.5"/>
+<text x="650" y="628" font-size="22" font-weight="bold" fill="#4527A0">SEARCH</text><text x="650" y="655" font-size="14" fill="#333">go to last known position,</text><text x="650" y="675" font-size="14" fill="#333">check 3 random points nearby</text>
+<rect x="1260" y="370" width="160" height="70" rx="35" fill="#C0392B"/>
+<text x="1340" y="412" font-size="20" font-weight="bold" fill="#fff">CAUGHT</text>
+</g>
+<!-- transitions -->
+<g fill="none" stroke-width="2.5">
+<path d="M190 355 Q200 175 526 155" stroke="#1F2A44" marker-end="url(#a)"/>
+<path d="M560 220 Q470 330 354 380" stroke="#1F2A44" marker-end="url(#a)"/>
+<path d="M770 160 Q1040 160 1066 351" stroke="#1F2A44" marker-end="url(#a)"/>
+<path d="M1110 455 Q1110 650 774 650" stroke="#1F2A44" marker-end="url(#a)"/>
+<path d="M740 590 Q880 480 960 457" stroke="#1F2A44" marker-end="url(#a)"/>
+<path d="M530 650 Q210 650 220 459" stroke="#1F2A44" marker-end="url(#a)"/>
+<path d="M1190 405 H1256" stroke="#C0392B" marker-end="url(#r)"/>
+<path d="M650 755 V694" stroke="#B7791F" stroke-dasharray="8 6" marker-end="url(#o)"/>
+</g>
+<g font-size="15" fill="#1F2A44">
+<text x="205" y="215" text-anchor="end">suspicion ≥ 30</text><text x="205" y="235" text-anchor="end">or heard a noise</text>
+<text x="440" y="285" text-anchor="end">nothing found</text><text x="440" y="305" text-anchor="end">after 6 s</text>
+<text x="880" y="140">suspicion = 100</text><text x="880" y="160" font-size="13" fill="#555">(clear sight of player)</text>
+<text x="960" y="690">lost sight</text><text x="960" y="710">for &gt; 3 s</text>
+<text x="850" y="550">sees player again</text>
+<text x="300" y="560">search timer</text><text x="300" y="580">ends (12 s)</text>
+<text x="1195" y="390" fill="#C0392B" font-size="14">≤ 1.2 m</text>
+<text x="665" y="738" fill="#7A4F00">ally alert (another guard is chasing)</text>
+</g>
+<g font-size="13" fill="#555"><text x="20" y="790">Suspicion meter 0–100: +40/s × player visibility while in the 90° / 12 m vision cone · noise adds up to +30 (by distance) · decays 10/s.</text>
+<text x="20" y="808">Fallback: unreachable NavMesh target → nearest reachable point; stuck &gt; 3 s → re-path to next waypoint; any invalid state → PATROL.</text></g>
+</svg></body></html>
