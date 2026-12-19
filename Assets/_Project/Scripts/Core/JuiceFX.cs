@@ -22,8 +22,11 @@ namespace RobNight
             vig = p.Add<Vignette>(true); vig.intensity.Override(0.36f); vig.smoothness.Override(0.6f); vig.color.Override(new Color(0.45f, 0.02f, 0.02f));
             col = p.Add<ColorAdjustments>(true); col.saturation.Override(-15f); col.colorFilter.Override(new Color(1f, 0.93f, 0.93f));
             ca = p.Add<ChromaticAberration>(true); ca.intensity.Override(0.35f);
-            Pistol.Fired += () => { shake = Mathf.Max(shake, 0.25f); };
+            Pistol.Fired += OnFired;
         }
+
+        void OnFired() => shake = Mathf.Max(shake, 0.25f);
+        void OnDestroy() => Pistol.Fired -= OnFired;
 
         void LateUpdate()
         {

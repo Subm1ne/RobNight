@@ -154,7 +154,8 @@ namespace RobNight
                 "<color=#D6AB61>AI</color>\nGuard bluff model: Qwen2.5 3B (Alibaba Qwen team, Qwen Research License) run locally with Ollama.\n" +
                 "Code and mansion modelling written with AI assistance (Claude, Anthropic); see the project report and prompt log.\n\n" +
                 "<color=#D6AB61>ART</color>\nFurniture, props and textures: Poly Haven (CC0), polyhaven.com\n" +
-                "Guard character and animations: Casino FREE and Apocalypse FREE Low Poly packs by ithappy (Unity Asset Store EULA)\n" +
+                "Guards: Bodyguards and Police officer models; guard animations: Apocalypse FREE by ithappy\n" +
+                "Trees: Big Oak Tree FREE (ALP) and European Forests - Realistic Trees; pistol: SSG226 by Poly Bebop (all Unity Asset Store EULA)\n" +
                 "Fonts: Old Standard TT (Alexey Kryukov) and IM FELL English SC (Igino Marini), SIL Open Font License\n\n" +
                 "<color=#D6AB61>SOUND AND MUSIC</color> (free packs, Unity Asset Store EULA)\n" +
                 "Atmospheric Horror Music by Evan Moxie Kitchener  ·  Dynamic Music  ·  Horror Music Free Starter Kit  ·  Ultimate Horror Collection  ·  " +

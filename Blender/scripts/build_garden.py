@@ -190,10 +190,13 @@ trees = []
 for x, y, k in [(-30, -28, "round"), (30, -28, "round"), (-30, -8, "cone"), (30, -6, "cone"), (-30, 6, "round"), (30, 8, "round"),
                 (-29, 20, "round"), (29, 22, "round"), (-18, 34, "cone"), (-8, 36, "round"), (10, 35, "round"), (20, 34, "cone"),
                 (-14, 22, "round"), (14, 24, "round"), (-24, 30, "round"), (26, 31, "round")]:
-    trees.append(tree(x, y, kind=k))
+    trees.append((tree(x, y, kind=k), x, y, k))
 for x in range(-80, 81, 16):                               # street trees on the far sidewalk
-    if abs(x) > 2: trees.append(tree(x + 4, -48.6, rng.uniform(7, 9)))
-solid += trees
+    if abs(x) > 2: trees.append((tree(x + 4, -48.6, rng.uniform(7, 9)), x + 4, -48.6, "round"))
+# the procedural trees only keep the random sequence stable; Unity places real tree models from trees.tsv
+TREES_TSV = os.path.join(ROOT, "Assets", "_Project", "Data", "trees.tsv")
+open(TREES_TSV, "w").write("".join(f"{k}\t{x:.3f}\t{y:.3f}\t{GZ:.3f}\n" for _, x, y, k in trees))
+for t, *_ in trees: bpy.data.objects.remove(t, do_unlink=True)
 
 # ---------------------------------------------------------------- back garden: pergola and benches
 PG = Boxes()

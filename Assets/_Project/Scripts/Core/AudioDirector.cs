@@ -30,10 +30,11 @@ namespace RobNight
             outside = Src("Outside", NightOutside, true, 0f); calm = Src("Calm", MusicCalm, true, 0f); tension = Src("Tension", MusicTension, true, 0f);
             chase = Src("Chase", MusicChase, true, 0f); menu = Src("Menu", MusicMenu, true, 0f); heart = Src("Heart", Heartbeat, true, 0f); alarm = Src("Alarm", AlarmLoop, true, 0f);
             PlayerController.Step += OnStep;
-            RobNight.Pistol.Fired += () => Play(Pistol, 0.8f);
+            RobNight.Pistol.Fired += OnFired;
         }
 
-        void OnDestroy() { PlayerController.Step -= OnStep; }
+        void OnFired() => Play(Pistol, 0.8f);
+        void OnDestroy() { PlayerController.Step -= OnStep; RobNight.Pistol.Fired -= OnFired; if (I == this) I = null; }
 
         void Start()
         {
