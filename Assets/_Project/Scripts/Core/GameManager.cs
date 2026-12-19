@@ -34,6 +34,7 @@ namespace RobNight
         public int BluffsLost { get; set; }
         public int GuardsDown { get; set; }
         public bool Alarm => Time.time < alarmUntil;
+        public float AlarmLeft => Mathf.Max(0f, alarmUntil - Time.time);
         public string CaughtBy { get; private set; }
         public float RunStartTime { get; private set; }
 
@@ -123,7 +124,7 @@ namespace RobNight
             bool fresh = !Alarm;
             alarmUntil = Time.time + AlarmSeconds;
             foreach (var g in GuardAI.All) g.Alert(at);
-            if (fresh) Toast?.Invoke("ALARM! The guards are on their way.");
+            if (fresh) Toast?.Invoke($"ALARM! Guards are on their way. Hide until it dies down ({AlarmSeconds:0} s).");
         }
 
         public void Caught(GuardAI by)

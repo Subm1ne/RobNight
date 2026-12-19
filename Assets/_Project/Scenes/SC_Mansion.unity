@@ -15093,7 +15093,7 @@ MonoBehaviour:
   Range: 16
   ConeAngle: 46
   Tilt: 38
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: -119.24883
 --- !u!1 &637433920
 GameObject:
@@ -18443,7 +18443,7 @@ MonoBehaviour:
   Range: 13
   ConeAngle: 46
   Tilt: 32
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: 90
 --- !u!1001 &800460828
 PrefabInstance:
@@ -20019,7 +20019,7 @@ MonoBehaviour:
   Range: 13
   ConeAngle: 46
   Tilt: 32
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: 180
 --- !u!1001 &874116448
 PrefabInstance:
@@ -22101,6 +22101,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5367446852912906149, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
@@ -33602,12 +33606,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d07866d2c87e744294b454cfac6193e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobNight.SecurityCamera
-  SweepAngle: 35
-  SweepSpeed: 0.35
+  SweepAngle: 45
+  SweepSpeed: 0.45
   Range: 13
   ConeAngle: 46
   Tilt: 32
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: 180
 --- !u!1001 &1431178182
 PrefabInstance:
@@ -36018,7 +36022,7 @@ MonoBehaviour:
   Range: 16
   ConeAngle: 46
   Tilt: 38
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: 119.24883
 --- !u!1 &1532553941 stripped
 GameObject:
@@ -36042,7 +36046,7 @@ MonoBehaviour:
   Range: 13
   ConeAngle: 46
   Tilt: 32
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: 0
 --- !u!1 &1534180291
 GameObject:
@@ -36441,7 +36445,7 @@ MonoBehaviour:
   Range: 13
   ConeAngle: 46
   Tilt: 32
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: -90
 --- !u!1 &1569261659
 GameObject:
@@ -45915,7 +45919,7 @@ MonoBehaviour:
   Range: 13
   ConeAngle: 46
   Tilt: 32
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: 0
 --- !u!1 &1969922807
 GameObject:
@@ -49369,7 +49373,7 @@ MonoBehaviour:
   Range: 13
   ConeAngle: 46
   Tilt: 32
-  DetectSeconds: 1
+  DetectSeconds: 2.4
   BaseYaw: 0
 --- !u!1 &2121577042
 GameObject:

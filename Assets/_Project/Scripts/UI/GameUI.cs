@@ -93,7 +93,7 @@ namespace RobNight
 
             float sus = 0f; bool chase = false;
             foreach (var g in GuardAI.All) { if (g.State == GuardState.Down) continue; sus = Mathf.Max(sus, g.Suspicion); chase |= g.State == GuardState.Chase; }
-            string eye = chase ? "SPOTTED" : gm.Alarm ? "ALARM RAISED" : sus > 0.3f ? "SUSPICIOUS" : sus > 0.02f ? "NOTICED" : "UNSEEN";
+            string eye = chase ? "SPOTTED" : gm.Alarm ? $"ALARM  ·  hide {Mathf.CeilToInt(gm.AlarmLeft)}s" : sus > 0.3f ? "SUSPICIOUS" : sus > 0.02f ? "NOTICED" : "UNSEEN";
             eyeText.text = eye; eyeText.color = chase || gm.Alarm ? Danger : sus > 0.3f ? Gold : Dim;
             eyeBar.fillAmount = chase ? 1f : sus; eyeBar.color = eyeText.color;
 
@@ -138,12 +138,12 @@ namespace RobNight
             howTo = Page(menu, "How to play",
                 "<color=#D6AB61>THE JOB</color>\nSneak into the Ashcombe mansion, steal at least 5 of the 8 valuables and climb back over the back-garden wall before dawn (05:00). " +
                 "There are four on each floor.\n\n" +
-                "<color=#D6AB61>CONTROLS</color>\nWASD move  ·  Mouse look  ·  Shift run (loud)  ·  C crouch toggle, Ctrl hold\n" +
+                "<color=#D6AB61>CONTROLS</color>\nWASD move  ·  Mouse look  ·  Shift run (loud)  ·  Space jump  ·  C crouch toggle, Ctrl hold\n" +
                 "E hold: steal, pick a lock, climb, hide, leave a hiding place  ·  Left mouse: silenced pistol (3 rounds)\n" +
                 "Q listen: see guards through walls for a few seconds  ·  Tab controls  ·  Esc pause\n\n" +
                 "<color=#D6AB61>HOW GUARDS SEE YOU</color>\nA ring over a guard fills as he grows suspicious: white ? he heard something, amber ? he is coming to look, red ! he has seen you. " +
                 "Light matters: the meter at the bottom left says how lit you are. In shadow and crouched, guards must be close to notice you. " +
-                "Running is loud. Cameras sweep a cone of light; a full ring sounds the alarm. A guard who finds a body raises it too.\n\n" +
+                "Running is loud. Cameras sweep a cone of light; a full ring sounds the alarm. Slip past when the cone turns away, or shoot the camera to break it. An alarm sends every guard to where you were seen: hide until it dies down. A guard who finds a body raises it too.\n\n" +
                 "<color=#D6AB61>WAYS IN</color>\nPick the back door or the front door, climb through the kitchen window, or go up the drainpipe to the balcony. " +
                 "Hide in wardrobes, cabinets and behind curtains, or crouch in the bushes outside.\n\n" +
                 "<color=#D6AB61>WHO'S THERE?</color>\nWhen a guard is sure he saw someone he calls out. Type an excuse and press Enter. " +
@@ -298,7 +298,7 @@ namespace RobNight
 
             toastText = Label(hud, "", 30, Ink, TextAnchor.MiddleCenter, ItalicFont); Corner(toastText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 230), new Vector2(1600, 60));
             toastText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
-            hintText = Label(hud, "WASD move   ·   Shift run   ·   C crouch   ·   E steal / hide / climb   ·   LMB pistol   ·   Q listen   ·   Tab controls   ·   Esc pause",
+            hintText = Label(hud, "WASD move   ·   Shift run   ·   Space jump   ·   C crouch   ·   E steal / hide / climb   ·   LMB pistol   ·   Q listen   ·   Tab controls   ·   Esc pause",
                 21, Dim, TextAnchor.LowerCenter);
             Corner(hintText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1500, 34));
         }
@@ -511,11 +511,11 @@ namespace RobNight
     /// <summary>Hover and keyboard-select feedback for code-built buttons.</summary>
     public class HoverFx : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
     {
-        Text label; Color on, off; bool slide; Image mark; Transform holder;
+        Text label; Color on, off; bool slide; Image mark; RectTransform holder;
 
         public void Init(Text t, Color hover, Color rest, bool slideRight, Image marker)
         {
-            label = t; on = hover; off = rest; slide = slideRight; mark = marker; holder = t.transform.parent;
+            label = t; on = hover; off = rest; slide = slideRight; mark = marker; holder = t.transform.parent as RectTransform;
             label.color = off; if (mark) mark.color = new Color(on.r, on.g, on.b, 0f);
         }
 
@@ -530,11 +530,11 @@ namespace RobNight
             Tween.StopAll(label); if (holder) Tween.StopAll(holder); if (mark) Tween.StopAll(mark);
             if (instant)
             {
-                label.color = hot ? on : off; if (slide && holder) holder.localPosition = Vector3.zero;
+                label.color = hot ? on : off; if (slide && holder) holder.anchoredPosition = Vector2.zero;
                 if (mark) mark.color = new Color(on.r, on.g, on.b, 0f); return;
             }
             Tween.Color(label, hot ? on : off, 0.18f, useUnscaledTime: true);
-            if (slide && holder) Tween.LocalPositionX(holder, hot ? 14f : 0f, 0.18f, Ease.OutQuad, useUnscaledTime: true);
+            if (slide && holder) Tween.UIAnchoredPositionX(holder, hot ? 14f : 0f, 0.18f, Ease.OutQuad, useUnscaledTime: true);
             if (mark) Tween.Alpha(mark, hot ? 1f : 0f, 0.18f, useUnscaledTime: true);
         }
     }

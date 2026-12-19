@@ -13,7 +13,7 @@ namespace RobNight
         public static event System.Action<float> Step;
         public float WalkSpeed = 2.9f, RunSpeed = 5.2f, CrouchSpeed = 1.5f;
         public float StandHeight = 1.75f, CrouchHeight = 1.05f;
-        public float Gravity = -20f, MouseSensitivity = 0.1f;
+        public float Gravity = -20f, MouseSensitivity = 0.1f, JumpHeight = 1.0f;
 
         public bool Crouching { get; private set; }
         /// <summary>Inside a wardrobe or behind curtains: guards cannot see you, you cannot move.</summary>
@@ -22,6 +22,14 @@ namespace RobNight
         public bool Concealed { get; private set; }
         public bool Running { get; private set; }
         public float Speed { get; private set; }
+        bool airborne;
+
+        /// <summary>Jump if standing on the ground and not crouched.</summary>
+        public bool TryJump(bool grounded)
+        {
+            if (!grounded || Crouching || hideSpot != null) return false;
+            yVelocity = Mathf.Sqrt(2f * JumpHeight * -Gravity); airborne = true; return true;
+        }
         public Vector3 HeadPosition => CamPivot.position;
         public Vector3 ChestPosition => transform.position + Vector3.up * (cc.height * 0.6f);
 
@@ -76,7 +84,14 @@ namespace RobNight
             // quick start, near-instant stop: letting go of the keys must not leave the thief drifting
             planar = Vector3.MoveTowards(planar, wish, (wish.sqrMagnitude > planar.sqrMagnitude ? 22f : 60f) * Time.deltaTime);
 
-            if (cc.isGrounded && yVelocity < 0f) yVelocity = -2f;
+            bool grounded = cc.isGrounded;
+            if (grounded && yVelocity < 0f)
+            {
+                if (airborne && yVelocity < -6f) { Noise.Emit(transform.position, 4f); Step?.Invoke(0.9f); }   // a heavy landing is heard
+                airborne = false; yVelocity = -2f;
+            }
+            if (kb.spaceKey.wasPressedThisFrame) TryJump(grounded);
+            if (!grounded) airborne = true;
             yVelocity += Gravity * Time.deltaTime;
             cc.Move((planar + Vector3.up * yVelocity) * Time.deltaTime);
             Speed = new Vector3(cc.velocity.x, 0f, cc.velocity.z).magnitude;
