@@ -395,7 +395,8 @@ for i in (1, 2):
     P.append(kit.slab(-1.8, 12.2 + 0.34 * (i - 1), GROUND_Z - 0.1, 1.8, 12.2 + 0.34 * i, -STEP_R * i, "PorticoStep", "M_StoneGrey"))
 for x in (-2.2, 2.2):
     c = kit.column(3.1, 0.16, "PorticoColumn"); c.location = (x, 11.85, 0); P.append(c)
-P.append(kit.slab(-2.7, 10, 3.1, 2.7, 12.3, 3.3, "PorticoRoof", WHITE))
+P.append(kit.slab(-2.7, 10, 3.1, 2.7, 12.3, 3.3, "PorticoRoof", "M_RoofSlate", WHITE, WHITE))
+# classical pediment: white tympanum under a slate roof (a brick face read as a patch of wall)
 pg = kit.gable(5.6, 1.3, 2.3, "PorticoGable", WHITE); pg.location = (0, 12.3, 3.3); pg.rotation_euler = (0, 0, math.pi); P.append(pg)
 
 # ---------------------------------------------------------------- anchors

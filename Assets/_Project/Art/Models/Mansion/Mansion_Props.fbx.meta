@@ -52,6 +52,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_FireMarble
+    second: {fileID: 2100000, guid: d4f2ffac45ce41c448886a1b77ce410c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_GlassWindow
     second: {fileID: 2100000, guid: 6a413200bf6a09b40877170e3549a749, type: 2}
   - first:

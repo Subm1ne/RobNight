@@ -11,7 +11,7 @@ public static class LightMansion
         root = new GameObject("Lighting").transform;
         foreach (var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None)) if (!l.transform.IsChildOf(root)) Object.DestroyImmediate(l.gameObject);
 
-        var moon = Make("Moon", LightType.Directional, new Color(0.55f, 0.66f, 1f), 0.32f, 0);
+        var moon = Make("Moon", LightType.Directional, new Color(0.55f, 0.66f, 1f), 0.5f, 0);
         moon.transform.rotation = Quaternion.Euler(38, 145, 0); moon.shadows = LightShadows.Soft; moon.shadowStrength = 0.85f;
 
         RenderSettings.ambientMode = AmbientMode.Trilight;

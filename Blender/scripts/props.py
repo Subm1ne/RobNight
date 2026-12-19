@@ -60,7 +60,7 @@ def bookshelf(w, h=2.7, d=0.42, seed=1, name="Bookshelf"):
 
 
 def fireplace(w=2.1, h=1.5, d=0.55, name="Fireplace"):
-    M, I = "M_Marble", "M_IronBlack"; j = 0.36; top = h - 0.55
+    M, I = "M_FireMarble", "M_IronBlack"; j = 0.36; top = h - 0.55
     P = [(M, -w / 2, 0, 0, -w / 2 + j, d, h - 0.16), (M, w / 2 - j, 0, 0, w / 2, d, h - 0.16), (M, -w / 2 + j, 0, top, w / 2 - j, d, h - 0.16),
          (M, -w / 2 - 0.08, -0.06, h - 0.16, w / 2 + 0.08, d, h - 0.08), ("M_WoodDark", -w / 2 - 0.13, -0.11, h - 0.08, w / 2 + 0.13, d, h),
          (M, -w / 2 - 0.18, -0.5, 0, w / 2 + 0.18, d, 0.05),

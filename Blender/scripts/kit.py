@@ -410,6 +410,8 @@ def gable(width, height, depth, name="Gable", wall_mat="M_Brick", roof_mat="M_Ro
     b = [bm.verts.new(p) for p in [(-width / 2, depth, 0), (width / 2, depth, 0), (0, depth, height)]]
     bm.faces.new(a[::-1]); bm.faces.new(b)
     bm.faces.new([a[0], a[1], b[1], b[0]])
+    # give the open prism thickness so the face renders from outside whatever way it was rotated
+    bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=0.04)
     face = new_obj(name + "_Face", bm, [wall_mat])
     rb = bmesh.new()
     o = overhang; s = height / (width / 2)

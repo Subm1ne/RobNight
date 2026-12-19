@@ -29,6 +29,7 @@ public static class BuildMaterials
         made.Add(Textured("M_Grass", "leafy_grass", 3.0f, Color.white));
         made.Add(Textured("M_Gravel", "gravel_floor", 2.0f, Color.white));
         made.Add(Textured("M_Marble", "marble_tiles", 2.0f, Color.white));
+        made.Add(Textured("M_FireMarble", "marble_01", 1.2f, new Color(0.62f, 0.6f, 0.58f)));   // fireplace surround: veined stone, not shiny tiles
         made.Add(Plain("M_IronBlack", new Color(0.03f, 0.03f, 0.035f), 1f, 0.45f));
         made.Add(Plain("M_Brass", new Color(0.78f, 0.57f, 0.25f), 1f, 0.75f));
         made.Add(Plain("M_Crystal", new Color(0.95f, 0.95f, 1f), 0f, 0.98f));
