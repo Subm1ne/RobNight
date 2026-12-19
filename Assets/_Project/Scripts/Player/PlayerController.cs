@@ -9,6 +9,8 @@ namespace RobNight
     public class PlayerController : MonoBehaviour
     {
         public Transform CamPivot;
+        /// <summary>A footstep landed: 0.3 crouched, 0.6 walking, 1 running (sound, camera).</summary>
+        public static event System.Action<float> Step;
         public float WalkSpeed = 2.9f, RunSpeed = 5.2f, CrouchSpeed = 1.5f;
         public float StandHeight = 1.75f, CrouchHeight = 1.05f;
         public float Gravity = -20f, MouseSensitivity = 0.1f;
@@ -92,9 +94,10 @@ namespace RobNight
             noiseTimer -= Time.deltaTime;
             if (Speed > 0.5f && noiseTimer <= 0f)
             {
-                noiseTimer = 0.35f;
+                noiseTimer = Running ? 0.32f : Crouching ? 0.62f : 0.48f;
                 float radius = Running ? 11f : Crouching ? 0f : 3.2f;
                 if (radius > 0f) Noise.Emit(transform.position, radius);
+                Step?.Invoke(Running ? 1f : Crouching ? 0.3f : 0.6f);
             }
 
             if (kb.escapeKey.wasPressedThisFrame) gm.TogglePause();

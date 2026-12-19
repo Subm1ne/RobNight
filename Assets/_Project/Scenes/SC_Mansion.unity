@@ -19222,6 +19222,8 @@ GameObject:
   - component: {fileID: 888829354}
   - component: {fileID: 888829353}
   - component: {fileID: 888829358}
+  - component: {fileID: 888829360}
+  - component: {fileID: 888829359}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -19313,6 +19315,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b25cc7c891b85a4c885cefe7b578f40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobNight.StealthHUD
+--- !u!114 &888829359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888829352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56d024e9675bd5d4dbe617213db08074, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.JuiceFX
+--- !u!114 &888829360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888829352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9ba7695dfbfe524d9778bd80f2cecf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.AudioDirector
+  StepWood:
+  - {fileID: 8300000, guid: 64b4725ef8644c6449d65cde1347376e, type: 3}
+  - {fileID: 8300000, guid: 4d19440128b744b4c8fb200b66089935, type: 3}
+  - {fileID: 8300000, guid: 92d69eb7de9a0d64a8377f3ead804354, type: 3}
+  - {fileID: 8300000, guid: 6bcb04ca876997f42ad3b325f9e06dd6, type: 3}
+  StepStone:
+  - {fileID: 8300000, guid: e508d29ffb279874f97f05aa758b2b3f, type: 3}
+  - {fileID: 8300000, guid: 868c8543c2099774683b38bdb2428e0d, type: 3}
+  - {fileID: 8300000, guid: 93e953a18ccb3ce46ac7171579c5218b, type: 3}
+  - {fileID: 8300000, guid: be3034a79dc569540ba21e4a2f312d7a, type: 3}
+  StepCarpet:
+  - {fileID: 8300000, guid: 5789002365ad171428f7ef2b38beff1e, type: 3}
+  - {fileID: 8300000, guid: e3d606eac4d333644b3f5756a9d7545f, type: 3}
+  - {fileID: 8300000, guid: 5d070f86d314473439439189034221dd, type: 3}
+  - {fileID: 8300000, guid: ff976c642b95bf8428ab4b702cbb2839, type: 3}
+  StepGrass:
+  - {fileID: 8300000, guid: b5574900a0782704cb201eca087b51d9, type: 3}
+  - {fileID: 8300000, guid: b175cc576958723439a885c51961480e, type: 3}
+  - {fileID: 8300000, guid: dfe0f48ff2a686941b316a8901cb17cf, type: 3}
+  - {fileID: 8300000, guid: f68aadbeaf6441643853ea15714a3b8e, type: 3}
+  NightOutside: {fileID: 8300000, guid: ec835cc4f2c182947a98eb4189c6893e, type: 3}
+  ClockTick: {fileID: 8300000, guid: eb76703bf306ed9c3a371fc4de7f59a9, type: 3}
+  MusicCalm: {fileID: 8300000, guid: 14a226f9d20684b27896ee793f3ed68a, type: 3}
+  MusicTension: {fileID: 8300000, guid: f9eed9778cf724d57bf8c9c644bdc7e4, type: 3}
+  MusicChase: {fileID: 8300000, guid: 21f7dc8adb7090d40be052aba8acc87f, type: 3}
+  MusicMenu: {fileID: 8300000, guid: e9f698f435d38624188848110f1d49e8, type: 3}
+  Heartbeat: {fileID: 8300000, guid: ec8385887bb6b4314bafca94c477199e, type: 3}
+  AlarmLoop: {fileID: 8300000, guid: d26c8db7079087b949359a8d04ba6f6a, type: 3}
+  Pistol: {fileID: 8300000, guid: 67ff0f1f4f6f24ad5ac07ccfd34636fd, type: 3}
+  Lockpick1: {fileID: 8300000, guid: 05aef5690d6a599449bde289382197e2, type: 3}
+  Lockpick2: {fileID: 8300000, guid: 67ea3352c26c68e4d9a032cc014a04ce, type: 3}
+  DoorOpen: {fileID: 8300000, guid: f30a6390022a82b4eb8fe7a6bc48ce19, type: 3}
+  GlassBreak: {fileID: 8300000, guid: a3f0cb29347c1d846a3572517526ee4b, type: 3}
+  Pickup: {fileID: 8300000, guid: dc363c776491547728fee7e579866e57, type: 3}
+  BodyFall: {fileID: 8300000, guid: 326203e6dcd57467c92e2bcbf9c25e85, type: 3}
+  Cabinet: {fileID: 8300000, guid: 3b70e2971dc64f342a953aa12d4e350d, type: 3}
+  Climb: {fileID: 8300000, guid: d1e4c5137b32e614a94874600faa23db, type: 3}
+  UiClick: {fileID: 8300000, guid: e49874f19fdb7114bbf776cb9e5f53c0, type: 3}
+  StingSpotted: {fileID: 8300000, guid: 2da3dc1d15dbce34a9f5fb22fae6a70f, type: 3}
+  StingNotice: {fileID: 8300000, guid: dbbfdfe5a6a14436993de064bad747dd, type: 3}
+  Master: 1
 --- !u!1 &897537477
 GameObject:
   m_ObjectHideFlags: 0
