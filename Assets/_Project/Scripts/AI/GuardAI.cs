@@ -1,0 +1,248 @@
+// AI-assisted: written with Claude (Anthropic) for Castamere Games, Dec 2026. Reviewed and play-tested in Unity.
+// Guard brain: finite state machine on a NavMeshAgent. Sight (cone + raycast) and hearing raise suspicion;
+// at full suspicion the guard calls "Who's there?" once (the bluff, judged by the local LLM) or gives chase.
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace RobNight
+{
+    public enum GuardState { Patrol, Investigate, Challenge, Chase, Search }
+
+    [RequireComponent(typeof(NavMeshAgent))]
+    public class GuardAI : MonoBehaviour
+    {
+        public static readonly List<GuardAI> All = new();
+
+        public string GuardName = "Guard";
+        public Transform[] Route;
+        public float ViewDistance = 15f, ViewAngle = 110f;
+        public float WalkSpeed = 1.5f, InvestigateSpeed = 2.3f, ChaseSpeed = 4.4f;
+        public float CatchDistance = 1.25f;
+
+        public GuardState State { get; private set; } = GuardState.Patrol;
+        public float Suspicion { get; private set; }
+        public bool SeesPlayer { get; private set; }
+        public bool BluffUsed { get; private set; }
+
+        NavMeshAgent agent;
+        Animator anim;
+        int routeIndex;
+        float waitTimer, lostTimer, searchTimer, visionTimer, ignoreUntil, lookYaw;
+        Vector3 lastKnown;
+        static readonly int SpeedHash = Animator.StringToHash("Speed");
+
+        void Awake()
+        {
+            agent = GetComponent<NavMeshAgent>();
+            anim = GetComponentInChildren<Animator>();
+        }
+
+        void OnEnable() { All.Add(this); Noise.Emitted += OnNoise; }
+        void OnDisable() { All.Remove(this); Noise.Emitted -= OnNoise; }
+
+        void Update()
+        {
+            var gm = GameManager.I;
+            if (anim) anim.SetFloat(SpeedHash, agent.velocity.magnitude, 0.12f, Time.deltaTime);
+            if (gm == null || gm.State == GameState.Ended) { agent.isStopped = true; return; }
+            agent.isStopped = false;
+            bool playing = gm.State == GameState.Playing;
+
+            visionTimer -= Time.deltaTime;
+            if (visionTimer <= 0f) { visionTimer = 0.1f; SeesPlayer = playing && CanSeePlayer(out _); }
+            if (playing) UpdateSuspicion(gm);
+
+            switch (State)
+            {
+                case GuardState.Patrol: Patrol(); break;
+                case GuardState.Investigate: Investigate(); break;
+                case GuardState.Chase: Chase(gm); break;
+                case GuardState.Search: Search(); break;
+                case GuardState.Challenge: agent.isStopped = true; FacePlayer(); break;
+            }
+        }
+
+        // ------------------------------------------------------------------ perception
+        bool CanSeePlayer(out float distance)
+        {
+            distance = 0f;
+            var p = GameManager.I.Player;
+            if (!p || !p.gameObject.activeInHierarchy) return false;
+            var eye = transform.position + Vector3.up * 1.65f;
+            var to = p.ChestPosition - eye; distance = to.magnitude;
+            float range = ViewDistance * (p.Crouching ? 0.65f : 1f) * (GameManager.I.Alarm ? 1.25f : 1f);
+            if (distance > range) return false;
+            bool close = distance < 1.8f;                       // a guard notices someone brushing past him
+            if (!close && Vector3.Angle(transform.forward, to) > ViewAngle * 0.5f) return false;
+            return Clear(eye, p.ChestPosition, p) || Clear(eye, p.HeadPosition, p);
+        }
+
+        static bool Clear(Vector3 from, Vector3 to, PlayerController p)
+        {
+            if (!Physics.Linecast(from, to, out var hit, ~0, QueryTriggerInteraction.Ignore)) return true;
+            return hit.collider.transform.IsChildOf(p.transform);
+        }
+
+        void UpdateSuspicion(GameManager gm)
+        {
+            if (SeesPlayer && Time.time >= ignoreUntil)
+            {
+                var p = gm.Player;
+                float d = Vector3.Distance(transform.position, p.transform.position);
+                float rate = Mathf.Lerp(2.6f, 0.45f, d / ViewDistance) * (p.Crouching ? 0.55f : 1f) * (p.Running ? 1.5f : 1f) * (gm.Alarm ? 1.6f : 1f);
+                Suspicion = d < 2.2f ? 1f : Mathf.Min(1f, Suspicion + rate * Time.deltaTime);
+                lastKnown = p.transform.position;
+                if (State == GuardState.Patrol && Suspicion >= 0.3f) BeginInvestigate(lastKnown);
+                if (Suspicion >= 1f && (State == GuardState.Patrol || State == GuardState.Investigate || State == GuardState.Search)) Confront();
+            }
+            else if (State != GuardState.Chase) Suspicion = Mathf.Max(0f, Suspicion - 0.1f * Time.deltaTime);
+        }
+
+        void OnNoise(Vector3 at, float radius)
+        {
+            if (GameManager.I == null || GameManager.I.State != GameState.Playing) return;
+            if (State == GuardState.Chase || State == GuardState.Challenge) return;
+            if ((at - transform.position).sqrMagnitude > radius * radius) return;
+            Suspicion = Mathf.Max(Suspicion, 0.35f);
+            BeginInvestigate(at);
+        }
+
+        /// <summary>Alarm from a camera: go and look, faster.</summary>
+        public void Alert(Vector3 at)
+        {
+            if (State == GuardState.Chase || State == GuardState.Challenge) return;
+            Suspicion = Mathf.Max(Suspicion, 0.6f);
+            BeginInvestigate(at); agent.speed = InvestigateSpeed * 1.4f;
+        }
+
+        // ------------------------------------------------------------------ states
+        void Patrol()
+        {
+            agent.speed = WalkSpeed;
+            if (Route == null || Route.Length == 0) return;
+            if (!agent.pathPending && agent.remainingDistance < 0.6f)
+            {
+                waitTimer += Time.deltaTime;
+                LookAround(35f);
+                if (waitTimer > 2.5f) { waitTimer = 0f; routeIndex = (routeIndex + 1) % Route.Length; agent.SetDestination(Route[routeIndex].position); }
+            }
+        }
+
+        void BeginInvestigate(Vector3 at)
+        {
+            bool fresh = State != GuardState.Investigate;
+            State = GuardState.Investigate; lastKnown = at; searchTimer = 0f;
+            agent.speed = InvestigateSpeed; agent.SetDestination(at);
+            if (fresh && GameManager.I.State == GameState.Playing && Near(14f)) GameManager.I.Say($"{GuardName}: \"Hm? What was that?\"");
+        }
+
+        void Investigate()
+        {
+            if (agent.pathPending || agent.remainingDistance > 0.8f) return;
+            searchTimer += Time.deltaTime; LookAround(70f);
+            if (searchTimer > 4f) ReturnToPatrol();
+        }
+
+        void Confront()
+        {
+            var gm = GameManager.I;
+            float d = Vector3.Distance(transform.position, gm.Player.transform.position);
+            if (!BluffUsed && d < 12f && !gm.Alarm && BluffDirector.I != null)
+            {
+                State = GuardState.Challenge; agent.ResetPath();
+                BluffDirector.I.Open(this);
+            }
+            else StartChase();
+        }
+
+        void StartChase()
+        {
+            State = GuardState.Chase; lostTimer = 0f; agent.speed = ChaseSpeed;
+            if (Near(20f)) GameManager.I.Say($"{GuardName}: \"Stop right there!\"");
+        }
+
+        void Chase(GameManager gm)
+        {
+            var p = gm.Player;
+            if (SeesPlayer) { lostTimer = 0f; lastKnown = p.transform.position; }
+            else lostTimer += Time.deltaTime;
+            agent.speed = ChaseSpeed;
+            agent.SetDestination(lostTimer < 1.5f ? p.transform.position : lastKnown);
+            if (gm.State == GameState.Playing && Vector3.Distance(transform.position, p.transform.position) < CatchDistance &&
+                Mathf.Abs(transform.position.y - p.transform.position.y) < 1.5f) gm.Caught(this);
+            if (lostTimer > 7f) { State = GuardState.Search; searchTimer = 0f; agent.speed = InvestigateSpeed; Suspicion = 0.6f; gm.Say($"{GuardName}: \"Where did you go...\""); }
+        }
+
+        void Search()
+        {
+            searchTimer += Time.deltaTime;
+            if (!agent.pathPending && agent.remainingDistance < 0.7f)
+            {
+                var r = lastKnown + Quaternion.Euler(0, Random.Range(0, 360), 0) * Vector3.forward * Random.Range(2f, 7f);
+                if (NavMesh.SamplePosition(r, out var hit, 2f, NavMesh.AllAreas)) agent.SetDestination(hit.position);
+            }
+            if (searchTimer > 14f) ReturnToPatrol();
+        }
+
+        void ReturnToPatrol()
+        {
+            State = GuardState.Patrol; waitTimer = 0f; agent.speed = WalkSpeed;
+            if (Route != null && Route.Length > 0)
+            {
+                routeIndex = NearestRoutePoint();
+                agent.SetDestination(Route[routeIndex].position);
+            }
+        }
+
+        // ------------------------------------------------------------------ bluff outcome (called by BluffDirector)
+        public void ResolveBluff(BluffVerdict verdict)
+        {
+            BluffUsed = true;
+            switch (verdict)
+            {
+                case BluffVerdict.Believe:
+                    Suspicion = 0f; ignoreUntil = Time.time + 15f; ReturnToPatrol(); GameManager.I.BluffsWon++; break;
+                case BluffVerdict.Suspicious:
+                    Suspicion = 0.5f; ignoreUntil = Time.time + 4f; BeginInvestigate(lastKnown); agent.speed = WalkSpeed; GameManager.I.BluffsWon++; break;
+                default:
+                    GameManager.I.BluffsLost++; StartChase(); break;
+            }
+        }
+
+        // ------------------------------------------------------------------ helpers
+        bool Near(float d) { var p = GameManager.I.Player; return p && p.gameObject.activeInHierarchy && Vector3.Distance(p.transform.position, transform.position) < d; }
+
+        int NearestRoutePoint()
+        {
+            int best = 0; float bd = float.MaxValue;
+            for (int i = 0; i < Route.Length; i++) { float d = (Route[i].position - transform.position).sqrMagnitude; if (d < bd) { bd = d; best = i; } }
+            return best;
+        }
+
+        void LookAround(float amplitude)
+        {
+            lookYaw += Time.deltaTime * 40f;
+            transform.Rotate(0f, Mathf.Sin(lookYaw * Mathf.Deg2Rad * 2f) * amplitude * Time.deltaTime * 0.8f, 0f);
+        }
+
+        void FacePlayer()
+        {
+            var p = GameManager.I.Player; if (!p) return;
+            var d = p.transform.position - transform.position; d.y = 0f;
+            if (d.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(d);
+        }
+
+        public void Begin()
+        {
+            if (Route != null && Route.Length > 0)
+            {
+                routeIndex = Random.Range(0, Route.Length);
+                agent.Warp(Route[routeIndex].position);
+                agent.SetDestination(Route[(routeIndex + 1) % Route.Length].position);
+            }
+        }
+
+        void Start() => Begin();
+    }
+}
