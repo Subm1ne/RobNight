@@ -52,6 +52,7 @@ namespace RobNight
             if (gm == null || gm.State != GameState.Playing) return;
             var kb = Keyboard.current; var mouse = Mouse.current;
             if (kb == null || mouse == null) return;
+            if (LockpickGame.Active) return;   // hands busy with the lock; the minigame reads the keys
 
             // look
             var md = mouse.delta.ReadValue() * MouseSensitivity * GameSettings.MouseScale * (1f - Pistol.Aim * 0.45f);

@@ -9,7 +9,7 @@ public static class Step3Test {
     p.Place(new Vector3(0, -0.45f, -12.5f), 0); await Task.Delay(300);
     var cc = p.GetComponent<CharacterController>(); for (int i = 0; i < 40; i++) { cc.Move(Vector3.forward * 0.1f); await Task.Delay(10); }
     s += $"blocked z={p.transform.position.z:F2} (door at -9.91)\n";
-    door.Interact(p); await Task.Delay(1200);
+    door.Open(); await Task.Delay(1200);
     for (int i = 0; i < 40; i++) { cc.Move(Vector3.forward * 0.1f); await Task.Delay(10); }
     s += $"after open z={p.transform.position.z:F2}\n";
     // passages

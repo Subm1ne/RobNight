@@ -139,12 +139,12 @@ namespace RobNight
                 "<color=#D6AB61>THE JOB</color>\nSneak into the Ashcombe mansion, steal at least 5 of the 8 valuables and climb back over the back-garden wall before dawn (05:00). " +
                 "There are four on each floor.\n\n" +
                 "<color=#D6AB61>CONTROLS</color>\nWASD move  ·  Mouse look  ·  Shift run (loud)  ·  Space jump  ·  C crouch toggle, Ctrl hold\n" +
-                "E hold: steal, pick a lock, climb, hide, leave a hiding place  ·  Left mouse: silenced pistol (3 rounds)\n" +
+                "E hold: steal, climb, hide, leave a hiding place  ·  Left mouse: silenced pistol (8 per magazine)  ·  Right mouse aim  ·  R reload\n" +
                 "Q listen: see guards through walls for a few seconds  ·  Tab controls  ·  Esc pause\n\n" +
                 "<color=#D6AB61>HOW GUARDS SEE YOU</color>\nA ring over a guard fills as he grows suspicious: white ? he heard something, amber ? he is coming to look, red ! he has seen you. " +
                 "Light matters: the meter at the bottom left says how lit you are. In shadow and crouched, guards must be close to notice you. " +
                 "Running is loud. Cameras sweep a cone of light; a full ring sounds the alarm. Slip past when the cone turns away, or shoot the camera to break it. An alarm sends every guard to where you were seen: hide until it dies down. A guard who finds a body raises it too.\n\n" +
-                "<color=#D6AB61>WAYS IN</color>\nPick the back door or the front door, climb through the kitchen window, or go up the drainpipe to the balcony. " +
+                "<color=#D6AB61>WAYS IN</color>\nPick the lock of the back or front door (press E, then E again each time the pick is in the gold notch; a miss scrapes loudly), climb through the kitchen window, or go up the drainpipe to the balcony. " +
                 "Hide in wardrobes, cabinets and behind curtains, or crouch in the bushes outside.\n\n" +
                 "<color=#D6AB61>WHO'S THERE?</color>\nWhen a guard is sure he saw someone he calls out. Type an excuse and press Enter. " +
                 "A local AI model plays the guard and decides if he believes you: a good lie sends him back to his rounds, a bad one starts a chase.", 25);

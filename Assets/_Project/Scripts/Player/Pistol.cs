@@ -53,7 +53,7 @@ namespace RobNight
         void Update()
         {
             var gm = GameManager.I; var mouse = Mouse.current;
-            bool armed = gm && gm.State == GameState.Playing && !player.Hidden;
+            bool armed = gm && gm.State == GameState.Playing && !player.Hidden && !LockpickGame.Active;
             if (pivot) { bool vis = armed || (gm && gm.State == GameState.Paused); pivot.gameObject.SetActive(vis); if (handsRig) handsRig.gameObject.SetActive(vis); }
             cool -= Time.deltaTime;
             bool aiming = armed && mouse != null && mouse.rightButton.isPressed && !player.Running && !IsReloading;
