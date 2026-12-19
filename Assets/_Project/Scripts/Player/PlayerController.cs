@@ -14,6 +14,10 @@ namespace RobNight
         public float Gravity = -20f, MouseSensitivity = 0.1f;
 
         public bool Crouching { get; private set; }
+        /// <summary>Inside a wardrobe or behind curtains: guards cannot see you, you cannot move.</summary>
+        public bool Hidden => hideSpot != null;
+        /// <summary>Crouched inside a bush: guards cannot see you unless they are right next to you.</summary>
+        public bool Concealed { get; private set; }
         public bool Running { get; private set; }
         public float Speed { get; private set; }
         public Vector3 HeadPosition => CamPivot.position;
@@ -23,6 +27,8 @@ namespace RobNight
         Vector3 planar;
         float pitch, yVelocity, noiseTimer, bob;
         bool crouchToggle;
+        HideSpot hideSpot;
+        float hideYaw;
 
         void Awake() { cc = GetComponent<CharacterController>(); }
 
@@ -34,7 +40,19 @@ namespace RobNight
             if (kb == null || mouse == null) return;
 
             // look
-            var md = mouse.delta.ReadValue() * MouseSensitivity;
+            var md = mouse.delta.ReadValue() * MouseSensitivity * GameSettings.MouseScale;
+            if (hideSpot != null)
+            {
+                // peeking out of the hiding place: limited look, E leaves
+                hideYaw = Mathf.Clamp(hideYaw + md.x, -55f, 55f);
+                transform.rotation = Quaternion.Euler(0f, hideSpot.Yaw + hideYaw, 0f);
+                pitch = Mathf.Clamp(pitch - md.y, -35f, 35f);
+                CamPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+                Speed = 0f; Concealed = false;
+                if (kb.eKey.wasPressedThisFrame) hideSpot.Exit(this);
+                if (kb.escapeKey.wasPressedThisFrame) gm.TogglePause();
+                return;
+            }
             transform.Rotate(0f, md.x, 0f);
             pitch = Mathf.Clamp(pitch - md.y, -82f, 82f);
 
@@ -60,6 +78,7 @@ namespace RobNight
             yVelocity += Gravity * Time.deltaTime;
             cc.Move((planar + Vector3.up * yVelocity) * Time.deltaTime);
             Speed = new Vector3(cc.velocity.x, 0f, cc.velocity.z).magnitude;
+            Concealed = Crouching && Bush.Contains(transform.position);
 
             // body and camera height
             float h = Mathf.MoveTowards(cc.height, Crouching ? CrouchHeight : StandHeight, 4f * Time.deltaTime);
@@ -80,6 +99,16 @@ namespace RobNight
 
             if (kb.escapeKey.wasPressedThisFrame) gm.TogglePause();
         }
+
+        public void EnterHide(HideSpot spot)
+        {
+            hideSpot = spot; hideYaw = 0f; pitch = 0f; planar = Vector3.zero;
+            cc.enabled = false;
+            transform.SetPositionAndRotation(spot.Inside, Quaternion.Euler(0f, spot.Yaw, 0f));
+            CamPivot.localPosition = new Vector3(0f, StandHeight - 0.13f, 0f);
+        }
+
+        public void LeaveHide(Vector3 at, float yaw) { hideSpot = null; Place(at, yaw); }
 
         /// <summary>Instant teleport (spawn), keeps the CharacterController in sync.</summary>
         public void Place(Vector3 position, float yaw)

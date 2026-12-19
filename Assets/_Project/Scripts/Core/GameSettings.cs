@@ -14,6 +14,12 @@ namespace RobNight
             set { PlayerPrefs.SetInt("rn.difficulty", (int)value); PlayerPrefs.Save(); }
         }
 
+        public static float MouseScale
+        {
+            get => PlayerPrefs.GetFloat("rn.mouse", 1f);
+            set { PlayerPrefs.SetFloat("rn.mouse", value); PlayerPrefs.Save(); }
+        }
+
         /// <summary>Multiplies guard view distance.</summary>
         public static float SightScale => Difficulty switch { Difficulty.Easy => 0.8f, Difficulty.Hard => 1.15f, _ => 1f };
         /// <summary>Multiplies how fast suspicion and camera detection build up.</summary>

@@ -21,7 +21,7 @@ namespace RobNight
         RectTransform root;
         CanvasGroup rootGroup;
         readonly Dictionary<Object, Marker> markers = new();
-        Text lightText; Image lightFill;
+        Text lightText; Image lightFill; Text gearText;
         RectTransform tipBox; CanvasGroup tipGroup; Text tipTitle, tipBody;
         readonly Queue<(string, string)> tips = new();
         float tipTimer;
@@ -50,6 +50,11 @@ namespace RobNight
             barBg.rectTransform.pivot = new Vector2(0, 0); barBg.rectTransform.sizeDelta = new Vector2(0, 5); barBg.rectTransform.anchoredPosition = Vector2.zero;
             lightFill = NewImage("Fill", barBg.rectTransform, White); Fill(lightFill.rectTransform);
             lightFill.type = Image.Type.Filled; lightFill.fillMethod = Image.FillMethod.Horizontal; lightFill.sprite = Square();
+
+            // gear, bottom right: ammo and the Q listen cooldown
+            gearText = Label(root, "", 22, White, TextAnchor.LowerRight);
+            gearText.rectTransform.anchorMin = gearText.rectTransform.anchorMax = gearText.rectTransform.pivot = new Vector2(1, 0);
+            gearText.rectTransform.anchoredPosition = new Vector2(-40, 80); gearText.rectTransform.sizeDelta = new Vector2(420, 70);
 
             // tip box, top right
             tipBox = NewRect("Tip", root); tipBox.anchorMin = tipBox.anchorMax = tipBox.pivot = new Vector2(1, 1);
@@ -105,6 +110,11 @@ namespace RobNight
             lightText.text = lv < 0.3f ? "IN SHADOW" : lv < 0.72f ? "DIM LIGHT" : "IN THE LIGHT";
             lightText.color = lightFill.color = lv < 0.3f ? White * new Color(1, 1, 1, 0.75f) : lv < 0.72f ? White : Amber;
 
+            var pistol = gm.Player ? gm.Player.GetComponent<Pistol>() : null;
+            string q = FocusVision.Active ? "<color=#F2AD33>LISTENING</color>" : FocusVision.Cooldown01 > 0f ? $"recovering {Mathf.CeilToInt(FocusVision.Cooldown01 * 16f)}s" : "ready";
+            gearText.supportRichText = true;
+            gearText.text = (pistol ? $"PISTOL  {new string('|', pistol.Ammo)}{new string('.', Mathf.Max(0, 3 - pistol.Ammo))}   (left mouse)\n" : "") + $"Q  LISTEN  {q}";
+
             Triggers(gm);
             UpdateTips();
         }
@@ -120,6 +130,7 @@ namespace RobNight
             if (sus > 0.05f) Tip("sus", "SOMEONE NOTICED YOU", "A \"?\" above a guard fills up while he can see you. Break his line of sight before it is full, or he calls out.");
             if (investigate) Tip("inv", "HE IS COMING TO LOOK", "The guard stops, stares, then walks to where he saw or heard you. Move away quietly, do not run.");
             if (chase) Tip("chase", "YOU'VE BEEN SPOTTED", "Run, break line of sight around a corner and keep moving. He gives up after a few seconds without seeing you.");
+            if (t > 25f) Tip("listen", "LISTEN (Q)", "Press Q to listen: guards nearby show through walls for a few seconds. Then you need a moment before you can do it again.");
             if (cameras != null) foreach (var c in cameras) if (c && c.Heat > 0.05f) { Tip("cam", "CAMERA", "Cameras sweep with a light cone. Stay inside it too long and the alarm goes off for every guard."); break; }
         }
 

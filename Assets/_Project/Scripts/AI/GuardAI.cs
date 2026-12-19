@@ -7,7 +7,7 @@ using UnityEngine.AI;
 
 namespace RobNight
 {
-    public enum GuardState { Patrol, Investigate, Challenge, Chase, Search }
+    public enum GuardState { Patrol, Investigate, Challenge, Chase, Search, Down }
 
     [RequireComponent(typeof(NavMeshAgent))]
     public class GuardAI : MonoBehaviour
@@ -24,6 +24,9 @@ namespace RobNight
         public float Suspicion { get; private set; }
         public bool SeesPlayer { get; private set; }
         public bool BluffUsed { get; private set; }
+        public bool BodyFound { get; private set; }
+        Light flashlight;
+        bool sawHide;
 
         NavMeshAgent agent;
         Animator anim;
@@ -36,6 +39,11 @@ namespace RobNight
         {
             agent = GetComponent<NavMeshAgent>();
             anim = GetComponentInChildren<Animator>();
+            // hand torch: a moving pool of light that shows where the guard is looking (and lights you up)
+            var fl = new GameObject("Flashlight"); fl.transform.SetParent(transform, false);
+            fl.transform.localPosition = new Vector3(0.25f, 1.35f, 0.35f); fl.transform.localRotation = Quaternion.Euler(12f, 0f, 0f);
+            flashlight = fl.AddComponent<Light>(); flashlight.type = LightType.Spot; flashlight.color = new Color(1f, 0.93f, 0.8f);
+            flashlight.intensity = 6f; flashlight.range = 14f; flashlight.spotAngle = 48f; flashlight.innerSpotAngle = 22f; flashlight.shadows = LightShadows.None;
         }
 
         void OnEnable() { All.Add(this); Noise.Emitted += OnNoise; }
@@ -44,13 +52,14 @@ namespace RobNight
         void Update()
         {
             var gm = GameManager.I;
+            if (State == GuardState.Down) return;
             if (anim) anim.SetFloat(SpeedHash, agent.velocity.magnitude, 0.12f, Time.deltaTime);
             if (gm == null || gm.State == GameState.Ended) { agent.isStopped = true; return; }
             agent.isStopped = false;
             bool playing = gm.State == GameState.Playing;
 
             visionTimer -= Time.deltaTime;
-            if (visionTimer <= 0f) { visionTimer = 0.1f; SeesPlayer = playing && CanSeePlayer(out _); }
+            if (visionTimer <= 0f) { visionTimer = 0.1f; SeesPlayer = playing && CanSeePlayer(out _); if (playing) LookForBodies(gm); }
             if (playing) UpdateSuspicion(gm);
 
             switch (State)
@@ -68,12 +77,13 @@ namespace RobNight
         {
             distance = 0f;
             var p = GameManager.I.Player;
-            if (!p || !p.gameObject.activeInHierarchy) return false;
+            if (!p || !p.gameObject.activeInHierarchy || p.Hidden) return false;
             var eye = transform.position + Vector3.up * 1.65f;
             var to = p.ChestPosition - eye; distance = to.magnitude;
             // shadows and crouching shrink how far a guard can pick you out; an alarm sharpens everyone
             float range = ViewDistance * GameSettings.SightScale * Mathf.Lerp(0.45f, 1f, LightMeter.Level) * (p.Crouching ? 0.7f : 1f) * (GameManager.I.Alarm ? 1.25f : 1f);
             if (distance > range) return false;
+            if (p.Concealed && distance > 1.4f) return false;   // crouched in a bush
             bool close = distance < 1.5f;                       // a guard notices someone brushing past him
             if (!close && Vector3.Angle(transform.forward, to) > ViewAngle * 0.5f) return false;
             return Clear(eye, p.ChestPosition, p) || Clear(eye, p.HeadPosition, p);
@@ -105,7 +115,7 @@ namespace RobNight
         void OnNoise(Vector3 at, float radius)
         {
             if (GameManager.I == null || GameManager.I.State != GameState.Playing) return;
-            if (State == GuardState.Chase || State == GuardState.Challenge) return;
+            if (State == GuardState.Chase || State == GuardState.Challenge || State == GuardState.Down) return;
             if ((at - transform.position).sqrMagnitude > radius * radius) return;
             Suspicion = Mathf.Max(Suspicion, 0.35f);
             BeginInvestigate(at);
@@ -114,6 +124,7 @@ namespace RobNight
         /// <summary>Alarm from a camera: go and look, faster.</summary>
         public void Alert(Vector3 at)
         {
+            if (State == GuardState.Down) return;
             if (State == GuardState.Chase || State == GuardState.Challenge) return;
             Suspicion = Mathf.Max(Suspicion, 0.6f);
             BeginInvestigate(at); agent.speed = InvestigateSpeed * 1.4f;
@@ -176,11 +187,13 @@ namespace RobNight
         void Chase(GameManager gm)
         {
             var p = gm.Player;
-            if (SeesPlayer) { lostTimer = 0f; lastKnown = p.transform.position; }
+            if (p.Hidden && lostTimer < 0.4f) sawHide = true;          // he watched you climb in
+            if (!p.Hidden) sawHide = false;
+            if (SeesPlayer || sawHide) { lostTimer = 0f; lastKnown = p.transform.position; }
             else lostTimer += Time.deltaTime;
             agent.speed = ChaseSpeed;
             agent.SetDestination(lostTimer < 1.5f ? p.transform.position : lastKnown);
-            if (gm.State == GameState.Playing && Vector3.Distance(transform.position, p.transform.position) < CatchDistance &&
+            if (gm.State == GameState.Playing && Vector3.Distance(transform.position, p.transform.position) < CatchDistance + (sawHide ? 1.2f : 0f) &&
                 Mathf.Abs(transform.position.y - p.transform.position.y) < 1.5f) gm.Caught(this);
             if (lostTimer > 7f) { State = GuardState.Search; searchTimer = 0f; agent.speed = InvestigateSpeed; Suspicion = 0.6f; gm.Say($"{GuardName}: \"Where did you go...\""); }
         }
@@ -203,6 +216,40 @@ namespace RobNight
             {
                 routeIndex = NearestRoutePoint();
                 agent.SetDestination(Route[routeIndex].position);
+            }
+        }
+
+        // ------------------------------------------------------------------ silenced pistol
+        public void TakeDown()
+        {
+            if (State == GuardState.Down) return;
+            State = GuardState.Down; Suspicion = 0f; SeesPlayer = false;
+            agent.ResetPath(); agent.enabled = false;
+            if (anim) anim.enabled = false;
+            foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false;
+            if (flashlight) flashlight.intensity = 2f;
+            // fall backwards onto the floor
+            var body = transform;
+            PrimeTween.Tween.Rotation(body, body.rotation * Quaternion.Euler(-88f, 0f, 0f), 0.45f, PrimeTween.Ease.InQuad);
+            PrimeTween.Tween.PositionY(body, body.position.y + 0.12f, 0.45f, PrimeTween.Ease.InQuad);
+            GameManager.I.GuardsDown++;
+            GameManager.I.Say($"{GuardName} is down.");
+            StealthHUD.Tip("body", "BODIES ARE FOUND", "If another guard sees him lying there, every guard is alerted. Shoot only when you must.");
+        }
+
+        void LookForBodies(GameManager gm)
+        {
+            var eye = transform.position + Vector3.up * 1.65f;
+            foreach (var other in All)
+            {
+                if (other == this || other.State != GuardState.Down || other.BodyFound) continue;
+                var to = other.transform.position + Vector3.up * 0.3f - eye;
+                if (to.magnitude > 12f || Vector3.Angle(transform.forward, to) > ViewAngle * 0.5f) continue;
+                if (Physics.Linecast(eye, other.transform.position + Vector3.up * 0.3f, out var hit, ~0, QueryTriggerInteraction.Ignore) &&
+                    !hit.collider.transform.IsChildOf(other.transform)) continue;
+                other.BodyFound = true;
+                gm.Say($"{GuardName}: \"{other.GuardName} is down! Lock the house!\"");
+                gm.RaiseAlarm(other.transform.position);
             }
         }
 

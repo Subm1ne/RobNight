@@ -10,6 +10,7 @@ namespace RobNight
         public float BaseYaw;
         Light cone;
         float seen, cooldown, phase;
+        public bool Broken { get; private set; }
         static readonly Color Idle = new(0.75f, 0.85f, 1f), Hot = new(1f, 0.15f, 0.1f);
 
         void Start()
@@ -23,6 +24,7 @@ namespace RobNight
 
         void Update()
         {
+            if (Broken) return;
             float yaw = BaseYaw + Mathf.Sin((Time.time + phase) * SweepSpeed) * SweepAngle;
             transform.rotation = Quaternion.Euler(Tilt, yaw, 0f);
             var gm = GameManager.I;
@@ -36,6 +38,13 @@ namespace RobNight
                 cooldown = 12f; seen = 0f;
                 gm.RaiseAlarm(gm.Player.transform.position);
             }
+        }
+
+        public void Break()
+        {
+            Broken = true; seen = 0f; cone.enabled = false;
+            transform.rotation = Quaternion.Euler(70f, BaseYaw, 0f);
+            GameManager.I.Say("Camera knocked out.");
         }
 
         /// <summary>0..1 how close this camera is to raising the alarm (HUD markers).</summary>

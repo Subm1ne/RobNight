@@ -22,6 +22,7 @@ namespace RobNight
             var gm = GameManager.I;
             if (gm == null || gm.State != GameState.Playing) { if (gm != null && gm.State != GameState.Paused) Progress = 0f; return; }
             if (!cam) cam = player.CamPivot.GetComponentInChildren<Camera>();
+            if (player.Hidden) { Current = null; Progress = 0f; return; }
             var target = Find();
             if (target != Current) { Current = target; Progress = 0f; }
             var kb = Keyboard.current;

@@ -753,6 +753,96 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.884558, y: 0.6243239, z: 0.6211486}
   m_Center: {x: -0.0020796661, y: 0.31212884, z: 0.00092053437}
+--- !u!1 &42763792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 42763793}
+  - component: {fileID: 42763795}
+  - component: {fileID: 42763794}
+  m_Layer: 0
+  m_Name: Drainpipe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &42763793
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42763792}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.6, y: 2, z: 15.5}
+  m_LocalScale: {x: 0.11, y: 2.6, z: 0.11}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &42763794
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42763792}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 4683ea4e85f1e6d4fab02e6b648546d2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &42763795
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42763792}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &61058333
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,6 +1058,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1386641223}
     - targetCorrespondingSourceObject: {fileID: 6324898403095174161, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 67966922}
@@ -1419,6 +1512,166 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
   m_PrefabInstance: {fileID: 77363727}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &90526802
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 90526803}
+  - component: {fileID: 90526805}
+  - component: {fileID: 90526804}
+  m_Layer: 0
+  m_Name: Curtain_ArtRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &90526803
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90526802}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: -8.37, y: 5.06, z: 9.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &90526804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90526802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: -8.37, y: 3.96, z: 9.38}
+  Yaw: 180
+  ExitPoint: {x: -8.37, y: 4.0016665, z: 8.58}
+--- !u!65 &90526805
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90526802}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &94479006
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 94479007}
+  - component: {fileID: 94479010}
+  - component: {fileID: 94479009}
+  - component: {fileID: 94479008}
+  m_Layer: 0
+  m_Name: BackDoor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &94479007
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94479006}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -9.91}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 511139540}
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &94479008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94479006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65d608b8914f29429f2e2a78d487077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.LockedDoor
+  Label: back door
+  PickSeconds: 3.5
+  Leaves:
+  - {fileID: 511139540}
+  OpenAngles:
+  - -100
+--- !u!208 &94479009
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94479006}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.7, y: 1.3, z: 0.25}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 1.3, z: 0}
+  m_TimeToStationary: 0.5
+--- !u!65 &94479010
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94479006}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.4, y: 2.6, z: 0.3}
+  m_Center: {x: 0, y: 1.3, z: 0}
 --- !u!1 &94683344
 GameObject:
   m_ObjectHideFlags: 0
@@ -1711,6 +1964,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5365257517875895225, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
   m_PrefabInstance: {fileID: 8745245624443770074}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &107714280
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 107714281}
+  - component: {fileID: 107714283}
+  - component: {fileID: 107714282}
+  m_Layer: 0
+  m_Name: Curtain_Salon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &107714281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 107714280}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 15.13, y: 1.1, z: 12.382608}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &107714282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 107714280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 15.13, y: 0, z: 12.382608}
+  Yaw: 180
+  ExitPoint: {x: 13.65, y: -0.49000016, z: 12.483334}
+--- !u!65 &107714283
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 107714280}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &107836065
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2246,6 +2569,77 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4716825, y: 0.8585816, z: 0.59947175}
   m_Center: {x: 0.1092359, y: 0.42335328, z: 0.56432045}
+--- !u!1 &141540979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 141540980}
+  - component: {fileID: 141540982}
+  - component: {fileID: 141540981}
+  m_Layer: 0
+  m_Name: Balcony_Out
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &141540980
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141540979}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -6.4, y: 4.9, z: 11.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &141540981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141540979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eb0b06ef23cd84d888bf5984963b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Passage
+  Text: climb out onto the balcony
+  Seconds: 1
+  Destination: {x: -6.4, y: 3.93, z: 13.7}
+  DestinationYaw: 0
+  NoiseRadius: 2
+--- !u!65 &141540982
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141540979}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3, y: 1.6, z: 0.5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &144879885
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2510,16 +2904,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 147307191}
+      addedObject: {fileID: 1005751369}
     - targetCorrespondingSourceObject: {fileID: 1744358041977366726, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 147307190}
+      addedObject: {fileID: 147307198}
     - targetCorrespondingSourceObject: {fileID: 2210462867921665279, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 147307189}
+      addedObject: {fileID: 1099308915}
     - targetCorrespondingSourceObject: {fileID: 5397560384257571321, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 147307188}
+      addedObject: {fileID: 147307195}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
 --- !u!4 &147307183 stripped
 Transform:
@@ -2546,90 +2940,32 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
   m_PrefabInstance: {fileID: 147307182}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &147307188
-BoxCollider:
+--- !u!114 &147307195
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147307184}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2802587, y: 1.243233, z: 0.9851106}
-  m_Center: {x: 0.41136137, y: 0.531456, z: 0.07345519}
---- !u!65 &147307189
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147307185}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1790006, y: 1.1667069, z: 1.4679273}
-  m_Center: {x: -0.19847918, y: 0.28864232, z: -0.49252656}
---- !u!65 &147307190
-BoxCollider:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!114 &147307198
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147307186}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.368564, y: 1.1867384, z: 1.3858663}
-  m_Center: {x: -0.28048235, y: 0.49110857, z: -0.384447}
---- !u!65 &147307191
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147307187}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5596548, y: 1.7123067, z: 1.290088}
-  m_Center: {x: 0.16416949, y: 0.82602805, z: -0.21820034}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8194089
 --- !u!1 &152924519
 GameObject:
   m_ObjectHideFlags: 0
@@ -2798,6 +3134,59 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &160422515
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 160422516}
+  m_Layer: 0
+  m_Name: Gameplay_Extras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &160422516
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160422515}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2059527151}
+  - {fileID: 94479007}
+  - {fileID: 2057058866}
+  - {fileID: 1319263276}
+  - {fileID: 42763793}
+  - {fileID: 2011509434}
+  - {fileID: 769862972}
+  - {fileID: 1772402883}
+  - {fileID: 141540980}
+  - {fileID: 107714281}
+  - {fileID: 702393303}
+  - {fileID: 1350972802}
+  - {fileID: 1184436837}
+  - {fileID: 789578021}
+  - {fileID: 1892757090}
+  - {fileID: 1605973505}
+  - {fileID: 1607915221}
+  - {fileID: 1382137825}
+  - {fileID: 90526803}
+  - {fileID: 1917735979}
+  - {fileID: 859296162}
+  - {fileID: 1125292087}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &169620711
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4229,16 +4618,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 223912835}
+      addedObject: {fileID: 2031528835}
     - targetCorrespondingSourceObject: {fileID: 1744358041977366726, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 223912834}
+      addedObject: {fileID: 223912842}
     - targetCorrespondingSourceObject: {fileID: 2210462867921665279, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 223912833}
+      addedObject: {fileID: 1846239803}
     - targetCorrespondingSourceObject: {fileID: 5397560384257571321, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 223912832}
+      addedObject: {fileID: 223912839}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
 --- !u!4 &223912827 stripped
 Transform:
@@ -4265,90 +4654,32 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
   m_PrefabInstance: {fileID: 223912826}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &223912832
-BoxCollider:
+--- !u!114 &223912839
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 223912828}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2802587, y: 1.243233, z: 0.9851106}
-  m_Center: {x: 0.41136137, y: 0.53145695, z: 0.07345519}
---- !u!65 &223912833
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 223912829}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1790006, y: 1.1667069, z: 1.4679273}
-  m_Center: {x: -0.19847918, y: 0.2886428, z: -0.49252704}
---- !u!65 &223912834
-BoxCollider:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!114 &223912842
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 223912830}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.368564, y: 1.1867384, z: 1.3858663}
-  m_Center: {x: -0.28048235, y: 0.49110714, z: -0.38444737}
---- !u!65 &223912835
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 223912831}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5596548, y: 1.7123067, z: 1.290088}
-  m_Center: {x: 0.16416949, y: 0.82602805, z: -0.2182013}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8194089
 --- !u!1001 &242957673
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6374,6 +6705,39 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &303691085
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 303691086}
+  m_Layer: 0
+  m_Name: Leaf1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &303691086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303691085}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.9, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 909943968}
+  - {fileID: 878399165}
+  m_Father: {fileID: 2059527151}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &306968271
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8987,6 +9351,96 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 419157660}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &438571202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 438571203}
+  - component: {fileID: 438571205}
+  - component: {fileID: 438571204}
+  m_Layer: 0
+  m_Name: Sphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &438571203
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438571202}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.78, y: 1.05, z: 0.06}
+  m_LocalScale: {x: 0.07, y: 0.07, z: 0.07}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 665831884}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &438571204
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438571202}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 1afa0bba8f35cfd439d7ffe97d7ef89d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &438571205
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438571202}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &440039943
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9854,6 +10308,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1733612740}
     - targetCorrespondingSourceObject: {fileID: 6324898403095174161, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 485100006}
@@ -10197,16 +10654,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 488162186}
+      addedObject: {fileID: 1287349802}
     - targetCorrespondingSourceObject: {fileID: 1744358041977366726, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 488162185}
+      addedObject: {fileID: 488162193}
     - targetCorrespondingSourceObject: {fileID: 2210462867921665279, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 488162184}
+      addedObject: {fileID: 1661224640}
     - targetCorrespondingSourceObject: {fileID: 5397560384257571321, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 488162183}
+      addedObject: {fileID: 488162190}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
 --- !u!4 &488162178 stripped
 Transform:
@@ -10233,90 +10690,32 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
   m_PrefabInstance: {fileID: 488162177}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &488162183
-BoxCollider:
+--- !u!114 &488162190
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 488162179}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2802587, y: 1.243233, z: 0.9851106}
-  m_Center: {x: 0.41136327, y: 0.531456, z: 0.073456146}
---- !u!65 &488162184
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 488162180}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1790006, y: 1.1667069, z: 1.4679273}
-  m_Center: {x: -0.19847918, y: 0.28864327, z: -0.49252698}
---- !u!65 &488162185
-BoxCollider:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!114 &488162193
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 488162181}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.368564, y: 1.1867384, z: 1.3858663}
-  m_Center: {x: -0.28048044, y: 0.49110714, z: -0.384447}
---- !u!65 &488162186
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 488162182}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5596548, y: 1.7123067, z: 1.290088}
-  m_Center: {x: 0.1641714, y: 0.8260278, z: -0.21820058}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8194089
 --- !u!4 &493408602 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -4912787306651610176, guid: 607507fdb8a4e804789cff1ec51de6ce, type: 3}
@@ -10519,6 +10918,39 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &511139539
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 511139540}
+  m_Layer: 0
+  m_Name: Leaf0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &511139540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 511139539}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.7, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1122501026}
+  - {fileID: 615694114}
+  m_Father: {fileID: 94479007}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &513565508
 GameObject:
   m_ObjectHideFlags: 0
@@ -10847,16 +11279,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 520047103}
+      addedObject: {fileID: 1784722296}
     - targetCorrespondingSourceObject: {fileID: 1744358041977366726, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 520047102}
+      addedObject: {fileID: 520047110}
     - targetCorrespondingSourceObject: {fileID: 2210462867921665279, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 520047101}
+      addedObject: {fileID: 933641635}
     - targetCorrespondingSourceObject: {fileID: 5397560384257571321, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 520047100}
+      addedObject: {fileID: 520047107}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
 --- !u!4 &520047095 stripped
 Transform:
@@ -10883,90 +11315,32 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
   m_PrefabInstance: {fileID: 520047094}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &520047100
-BoxCollider:
+--- !u!114 &520047107
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 520047096}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2802587, y: 1.243233, z: 0.9851107}
-  m_Center: {x: 0.4113585, y: 0.53145504, z: 0.07345515}
---- !u!65 &520047101
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 520047097}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1790009, y: 1.1667069, z: 1.4679275}
-  m_Center: {x: -0.19847725, y: 0.2886442, z: -0.49252608}
---- !u!65 &520047102
-BoxCollider:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!114 &520047110
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 520047098}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.3685641, y: 1.1867383, z: 1.3858663}
-  m_Center: {x: -0.28048143, y: 0.49110806, z: -0.38444704}
---- !u!65 &520047103
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 520047099}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5596551, y: 1.7123067, z: 1.2900882}
-  m_Center: {x: 0.16417138, y: 0.8260276, z: -0.21819937}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.819409
 --- !u!1001 &520525616
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11355,6 +11729,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1600741549}
     - targetCorrespondingSourceObject: {fileID: 6324898403095174161, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 534072644}
@@ -11914,6 +12291,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1348679483}
     - targetCorrespondingSourceObject: {fileID: 6324898403095174161, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 554781753}
@@ -12922,6 +13302,96 @@ Transform:
   - {fileID: 349839035}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &615694113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 615694114}
+  - component: {fileID: 615694116}
+  - component: {fileID: 615694115}
+  m_Layer: 0
+  m_Name: Sphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &615694114
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615694113}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.28, y: 1.05, z: -0.06}
+  m_LocalScale: {x: 0.07, y: 0.07, z: 0.07}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 511139540}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &615694115
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615694113}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 1afa0bba8f35cfd439d7ffe97d7ef89d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &615694116
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615694113}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &621094088
 GameObject:
   m_ObjectHideFlags: 0
@@ -14154,6 +14624,39 @@ CapsuleCollider:
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!1 &665831883
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 665831884}
+  m_Layer: 0
+  m_Name: Leaf0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &665831884
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 665831883}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.9, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1961132949}
+  - {fileID: 438571203}
+  m_Father: {fileID: 2059527151}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &674973903
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14864,6 +15367,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -7654505876063883464, guid: 607507fdb8a4e804789cff1ec51de6ce, type: 3}
   m_PrefabInstance: {fileID: 1878160256}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &702393302
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 702393303}
+  - component: {fileID: 702393305}
+  - component: {fileID: 702393304}
+  m_Layer: 0
+  m_Name: Curtain_Parlor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &702393303
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702393302}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 9.63, y: 1.1, z: 9.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &702393304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702393302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 9.63, y: 0, z: 9.38}
+  Yaw: 180
+  ExitPoint: {x: 10.15, y: 0.034999847, z: 8.58}
+--- !u!65 &702393305
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702393302}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &705887408
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15875,6 +16448,77 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.7311773, y: 1.118264, z: 0.92508423}
   m_Center: {x: 0, y: 0.5597604, z: -0.0013414323}
+--- !u!1 &769862971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 769862972}
+  - component: {fileID: 769862974}
+  - component: {fileID: 769862973}
+  m_Layer: 0
+  m_Name: Pipe_Down
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &769862972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769862971}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7, y: 4.6, z: 15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &769862973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769862971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eb0b06ef23cd84d888bf5984963b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Passage
+  Text: climb down the drainpipe
+  Seconds: 1.6
+  Destination: {x: -8.1, y: -0.5483335, z: 16.3}
+  DestinationYaw: 0
+  NoiseRadius: 3
+--- !u!65 &769862974
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769862971}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8, y: 1.2, z: 0.8}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &770157285
 GameObject:
   m_ObjectHideFlags: 0
@@ -16356,6 +17000,76 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.5400112, y: 0.52323735, z: 0.97284704}
   m_Center: {x: -0.000002026558, y: 0.26354423, z: -0.000000029802322}
+--- !u!1 &789578020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 789578021}
+  - component: {fileID: 789578023}
+  - component: {fileID: 789578022}
+  m_Layer: 0
+  m_Name: Curtain_Billiard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &789578021
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789578020}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 8.37, y: 1.1, z: -9.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &789578022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789578020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 8.37, y: 0, z: -9.38}
+  Yaw: -0
+  ExitPoint: {x: 8.37, y: 0.034999847, z: -8.58}
+--- !u!65 &789578023
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789578020}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &793599479 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3199966372900849099, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
@@ -17478,6 +18192,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.58369017, y: 0.21919969, z: 0.14609729}
   m_Center: {x: 0.24290887, y: 0.1036626, z: -0.0019609258}
+--- !u!1 &840210049 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+  m_PrefabInstance: {fileID: 1840234697}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &846920535
 GameObject:
   m_ObjectHideFlags: 0
@@ -17853,6 +18572,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4370314641319744549, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
   m_PrefabInstance: {fileID: 8745245624443770074}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &859296161
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 859296162}
+  - component: {fileID: 859296164}
+  - component: {fileID: 859296163}
+  m_Layer: 0
+  m_Name: Curtain_GuestEast
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &859296162
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859296161}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -19.380001, y: 5.06, z: -2.37}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &859296163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859296161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: -19.380001, y: 3.96, z: -2.37}
+  Yaw: 90
+  ExitPoint: {x: -18.580002, y: 4.0016665, z: -2.37}
+--- !u!65 &859296164
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859296161}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &861865097 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5367446852912906149, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
@@ -18033,6 +18822,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7146621614836610964, guid: 1f9d2852bcabe73439083c0fcbc3c370, type: 3}
   m_PrefabInstance: {fileID: 877690391}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &878399164
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 878399165}
+  - component: {fileID: 878399167}
+  - component: {fileID: 878399166}
+  m_Layer: 0
+  m_Name: Sphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &878399165
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878399164}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.78, y: 1.05, z: 0.06}
+  m_LocalScale: {x: 0.07, y: 0.07, z: 0.07}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 303691086}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &878399166
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878399164}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 1afa0bba8f35cfd439d7ffe97d7ef89d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &878399167
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878399164}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &881008614
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18688,6 +19567,96 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &909943967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 909943968}
+  - component: {fileID: 909943970}
+  - component: {fileID: 909943969}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &909943968
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909943967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.45, y: 1.45, z: 0}
+  m_LocalScale: {x: 0.88, y: 2.88, z: 0.07}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 303691086}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &909943969
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909943967}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 8f3d7aa5fee030e489556fc3bbcb74a2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &909943970
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909943967}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &913999032
 GameObject:
   m_ObjectHideFlags: 0
@@ -19094,6 +20063,19 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &933641635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520047097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 1.1174271
 --- !u!1001 &933849013
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20368,6 +21350,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4749675021677068825, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
   m_PrefabInstance: {fileID: 8745245624443770074}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1005751369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 147307187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
 --- !u!1001 &1006867290
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21733,6 +22728,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1989447938}
     - targetCorrespondingSourceObject: {fileID: 638357140892245068, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1058531772}
@@ -22257,6 +23255,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.42202008, y: 0.6901995, z: 0.06710173}
   m_Center: {x: -0.20756462, y: 0.003652811, z: 0.014828656}
+--- !u!114 &1087987316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840210049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: wardrobe
+  Inside: {x: -7, y: 0, z: -0.6693326}
+  Yaw: 180
+  ExitPoint: {x: -7.3500004, y: 0.034999847, z: -1.8836653}
 --- !u!1001 &1088921725
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22526,6 +23540,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1689412354}
     - targetCorrespondingSourceObject: {fileID: 638357140892245068, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1096711489}
@@ -22772,6 +23789,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7043362, y: 3.8705554, z: 0.38649315}
   m_Center: {x: 0, y: 1.9352777, z: 0}
+--- !u!114 &1099308915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 147307185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 1.1174269
 --- !u!1001 &1108805037
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22846,16 +23876,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1108805046}
+      addedObject: {fileID: 1108805044}
     - targetCorrespondingSourceObject: {fileID: 1744358041977366726, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1108805045}
+      addedObject: {fileID: 1108805053}
     - targetCorrespondingSourceObject: {fileID: 2210462867921665279, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1108805044}
+      addedObject: {fileID: 1108805043}
     - targetCorrespondingSourceObject: {fileID: 5397560384257571321, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1108805043}
+      addedObject: {fileID: 1108805050}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
 --- !u!4 &1108805038 stripped
 Transform:
@@ -22882,90 +23912,58 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
   m_PrefabInstance: {fileID: 1108805037}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &1108805043
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1108805039}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2802587, y: 1.2432328, z: 0.9851107}
-  m_Center: {x: 0.41135755, y: 0.5314562, z: 0.07345611}
---- !u!65 &1108805044
-BoxCollider:
+--- !u!114 &1108805043
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1108805040}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1790009, y: 1.166707, z: 1.4679275}
-  m_Center: {x: -0.19847727, y: 0.28864276, z: -0.49252656}
---- !u!65 &1108805045
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1108805041}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.3685642, y: 1.1867384, z: 1.3858664}
-  m_Center: {x: -0.28048044, y: 0.49110767, z: -0.38444656}
---- !u!65 &1108805046
-BoxCollider:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 1.1174272
+--- !u!114 &1108805044
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1108805042}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5596551, y: 1.7123067, z: 1.2900882}
-  m_Center: {x: 0.16417044, y: 0.8260278, z: -0.21820009}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!114 &1108805050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108805039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!114 &1108805053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108805041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.819409
 --- !u!1001 &1114111239
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23044,6 +24042,166 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1624542785305432551, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
   m_PrefabInstance: {fileID: 1114111239}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1122501025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1122501026}
+  - component: {fileID: 1122501028}
+  - component: {fileID: 1122501027}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1122501026
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122501025}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.7, y: 1.3, z: 0}
+  m_LocalScale: {x: 1.38, y: 2.58, z: 0.07}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 511139540}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1122501027
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122501025}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 8f3d7aa5fee030e489556fc3bbcb74a2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1122501028
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122501025}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1125292086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1125292087}
+  - component: {fileID: 1125292089}
+  - component: {fileID: 1125292088}
+  m_Layer: 0
+  m_Name: Curtain_GuestWest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1125292087
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125292086}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 19.380001, y: 5.06, z: -3.63}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1125292088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125292086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 19.380001, y: 3.96, z: -3.63}
+  Yaw: 270
+  ExitPoint: {x: 18.580002, y: 4.0016665, z: -3.3833332}
+--- !u!65 &1125292089
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125292086}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1137401831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23768,6 +24926,76 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1184436836
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1184436837}
+  - component: {fileID: 1184436839}
+  - component: {fileID: 1184436838}
+  m_Layer: 0
+  m_Name: Curtain_Dining
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1184436837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184436836}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -13.62, y: 1.1, z: 11.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1184436838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184436836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: -13.62, y: 0, z: 11.72}
+  Yaw: 270
+  ExitPoint: {x: -14.42, y: 0.034999847, z: 11.316667}
+--- !u!65 &1184436839
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184436836}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1185076089
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25135,16 +26363,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1241963758}
+      addedObject: {fileID: 1770427301}
     - targetCorrespondingSourceObject: {fileID: 1744358041977366726, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1241963757}
+      addedObject: {fileID: 1241963765}
     - targetCorrespondingSourceObject: {fileID: 2210462867921665279, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1241963756}
+      addedObject: {fileID: 1241963755}
     - targetCorrespondingSourceObject: {fileID: 5397560384257571321, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1241963755}
+      addedObject: {fileID: 1241963762}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
 --- !u!4 &1241963750 stripped
 Transform:
@@ -25171,90 +26399,45 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1296000473159595515, guid: 58dbd41042f342b4dab53ad172784937, type: 3}
   m_PrefabInstance: {fileID: 1241963749}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &1241963755
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241963751}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2802587, y: 1.243233, z: 0.9851107}
-  m_Center: {x: 0.4113585, y: 0.53145504, z: 0.0734561}
---- !u!65 &1241963756
-BoxCollider:
+--- !u!114 &1241963755
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1241963752}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1790009, y: 1.1667069, z: 1.4679275}
-  m_Center: {x: -0.19847725, y: 0.28864324, z: -0.49252704}
---- !u!65 &1241963757
-BoxCollider:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 1.1174271
+--- !u!114 &1241963762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241963751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!114 &1241963765
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1241963753}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.3685641, y: 1.1867383, z: 1.3858663}
-  m_Center: {x: -0.28048143, y: 0.49110854, z: -0.38444704}
---- !u!65 &1241963758
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241963754}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5596551, y: 1.7123067, z: 1.2900882}
-  m_Center: {x: 0.16417138, y: 0.82602775, z: -0.21819937}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.819409
 --- !u!1001 &1248852488
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26301,6 +27484,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.3993493, y: 1.0050213, z: 1.3993493}
   m_Center: {x: 0, y: 0.5011923, z: 0.00000005960466}
+--- !u!114 &1287349802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488162182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
 --- !u!1001 &1290140805
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27152,6 +28348,77 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -4897164629165671538, guid: 11fc00bc9e1ba6045823187bf670681e, type: 3}
   m_PrefabInstance: {fileID: 1307273975}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1319263275
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1319263276}
+  - component: {fileID: 1319263278}
+  - component: {fileID: 1319263277}
+  m_Layer: 0
+  m_Name: Window_In
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1319263276
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319263275}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -19.25, y: 1.1, z: -8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1319263277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319263275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eb0b06ef23cd84d888bf5984963b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Passage
+  Text: climb out of the kitchen window
+  Seconds: 1
+  Destination: {x: -20.818563, y: -0.49000016, z: -9.465847}
+  DestinationYaw: -90
+  NoiseRadius: 2
+--- !u!65 &1319263278
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319263275}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 1.4, z: 1.3}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1326717422
 GameObject:
   m_ObjectHideFlags: 0
@@ -27386,6 +28653,97 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3864931, y: 1.6750419, z: 0.80678916}
   m_Center: {x: 0.000000014901159, y: 0.44259736, z: 0.40339455}
+--- !u!1 &1348679482 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+  m_PrefabInstance: {fileID: 554781739}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1348679483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348679482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: cabinet
+  Inside: {x: -12.539903, y: 0, z: 1.8000003}
+  Yaw: 90
+  ExitPoint: {x: -11.433332, y: 0.034999847, z: 1.8000003}
+--- !u!1 &1350972801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1350972802}
+  - component: {fileID: 1350972804}
+  - component: {fileID: 1350972803}
+  m_Layer: 0
+  m_Name: Curtain_Lounge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1350972802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350972801}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: -8.37, y: 1.1, z: 9.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1350972803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350972801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: -8.37, y: 0, z: 9.38}
+  Yaw: 180
+  ExitPoint: {x: -7.2333336, y: 0.034999847, z: 8.58}
+--- !u!65 &1350972804
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350972801}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1351447118
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27962,6 +29320,76 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1382137824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1382137825}
+  - component: {fileID: 1382137827}
+  - component: {fileID: 1382137826}
+  m_Layer: 0
+  m_Name: Curtain_HallVoid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1382137825
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382137824}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 4.3799996, y: 5.06, z: 11.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1382137826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382137824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 4.3799996, y: 3.96, z: 11.72}
+  Yaw: 270
+  ExitPoint: {x: 3.5680141, y: 3.9433331, z: 12.427142}
+--- !u!65 &1382137827
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382137824}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1383881221
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28239,6 +29667,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.42202, y: 0.6901995, z: 0.06710172}
   m_Center: {x: -0.2075641, y: 0.003652811, z: 0.014828652}
+--- !u!1 &1386641222 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+  m_PrefabInstance: {fileID: 67966908}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1386641223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386641222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: cabinet
+  Inside: {x: -3.45, y: 0, z: -6.489902}
+  Yaw: 90
+  ExitPoint: {x: -1.7891201, y: 0.034999847, z: -6.533333}
 --- !u!4 &1389675165 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 300995798912926044, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
@@ -29827,6 +31276,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2044847344}
     - targetCorrespondingSourceObject: {fileID: 638357140892245068, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1457921002}
@@ -32385,6 +33837,27 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1600741548 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+  m_PrefabInstance: {fileID: 534072630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1600741549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600741548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: cabinet
+  Inside: {x: 11, y: 3.96, z: -5.560098}
+  Yaw: 0
+  ExitPoint: {x: 11, y: 4.0016665, z: -4.5751963}
 --- !u!1 &1603554657
 GameObject:
   m_ObjectHideFlags: 0
@@ -32398,6 +33871,8 @@ GameObject:
   - component: {fileID: 1603554659}
   - component: {fileID: 1603554658}
   - component: {fileID: 1603554662}
+  - component: {fileID: 1603554664}
+  - component: {fileID: 1603554663}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -32492,6 +33967,108 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobNight.LightMeter
   FullBright: 8
+--- !u!114 &1603554663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603554657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb35ed056194b34f9f52ed398d0b9a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.FocusVision
+  Duration: 4
+  CooldownSeconds: 12
+  Range: 35
+  SeenReveal: 3
+--- !u!114 &1603554664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603554657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6901a8d8198e4c640a5477695fdd71dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Pistol
+  Ammo: 3
+  Range: 60
+  Cooldown: 0.7
+  NoiseRadius: 5
+--- !u!1 &1605973504
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1605973505}
+  - component: {fileID: 1605973507}
+  - component: {fileID: 1605973506}
+  m_Layer: 0
+  m_Name: Curtain_MasterBedroom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1605973505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605973504}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 15.13, y: 5.06, z: 12.382608}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1605973506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605973504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 15.13, y: 3.96, z: 12.382608}
+  Yaw: 180
+  ExitPoint: {x: 15.13, y: 4.0016665, z: 11.582608}
+--- !u!65 &1605973507
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605973504}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1607598240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32574,6 +34151,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7146621614836610964, guid: 1f9d2852bcabe73439083c0fcbc3c370, type: 3}
   m_PrefabInstance: {fileID: 1607598240}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1607915220
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1607915221}
+  - component: {fileID: 1607915223}
+  - component: {fileID: 1607915222}
+  m_Layer: 0
+  m_Name: Curtain_Dressing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1607915221
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607915220}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 9.63, y: 5.06, z: 9.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1607915222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607915220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 9.63, y: 3.96, z: 9.38}
+  Yaw: 180
+  ExitPoint: {x: 9.63, y: 4.0016665, z: 8.58}
+--- !u!65 &1607915223
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607915220}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1622326373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33641,6 +35288,19 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &1661224640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488162180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 1.1174269
 --- !u!1001 &1670738673
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34221,6 +35881,27 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1689412353 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+  m_PrefabInstance: {fileID: 1096711478}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1689412354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689412353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: wardrobe
+  Inside: {x: 6.7193327, y: 3.96, z: 8.650001}
+  Yaw: 180
+  ExitPoint: {x: 7.6810236, y: 4.0016665, z: 7.184142}
 --- !u!1001 &1695141648
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34753,6 +36434,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1937257910}
     - targetCorrespondingSourceObject: {fileID: 6324898403095174161, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1725159527}
@@ -35105,6 +36789,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
   m_PrefabInstance: {fileID: 1732442820}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1733612739 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+  m_PrefabInstance: {fileID: 485099992}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1733612740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733612739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: cabinet
+  Inside: {x: 11.5100975, y: 0, z: 1.6500005}
+  Yaw: 0
+  ExitPoint: {x: 11.446088, y: 0.034999847, z: 3.3158047}
 --- !u!1001 &1751924313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35639,6 +37344,90 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4962447115570518915, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
   m_PrefabInstance: {fileID: 1770143358}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1770427301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241963754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
+--- !u!1 &1772402882
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1772402883}
+  - component: {fileID: 1772402885}
+  - component: {fileID: 1772402884}
+  m_Layer: 0
+  m_Name: Balcony_In
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1772402883
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772402882}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -6.4, y: 4.9, z: 12.25}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1772402884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772402882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eb0b06ef23cd84d888bf5984963b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Passage
+  Text: force the balcony window and slip inside
+  Seconds: 2.5
+  Destination: {x: -6.533333, y: 4.0016665, z: 9.333333}
+  DestinationYaw: 180
+  NoiseRadius: 4
+--- !u!65 &1772402885
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772402882}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3, y: 1.6, z: 0.5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!65 &1774355686
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35660,6 +37449,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.2877901, y: 0.0028509945, z: 0.04079602}
   m_Center: {x: 0.00000029802322, y: 0.0002150163, z: -0.019013513}
+--- !u!114 &1784722296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520047099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
 --- !u!4 &1787590476 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 771943622064546163, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
@@ -37121,6 +38923,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1087987316}
     - targetCorrespondingSourceObject: {fileID: 638357140892245068, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1840234708}
@@ -37494,6 +39299,19 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &1846239803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223912829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 1.1174269
 --- !u!1001 &1850571379
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38354,6 +40172,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3079972315902626601, guid: 4e8b05aee9c16184eac49b8a3231dfa4, type: 3}
   m_PrefabInstance: {fileID: 1892352755}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1892757089
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1892757090}
+  - component: {fileID: 1892757092}
+  - component: {fileID: 1892757091}
+  m_Layer: 0
+  m_Name: Curtain_Library
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1892757090
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892757089}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 14.87, y: 1.1, z: -9.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1892757091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892757089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: 14.87, y: 0, z: -9.38}
+  Yaw: -0
+  ExitPoint: {x: 14.87, y: 0.034999847, z: -8.58}
+--- !u!65 &1892757092
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892757089}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1895774941
 GameObject:
   m_ObjectHideFlags: 0
@@ -38872,6 +40760,76 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.42202005, y: 0.6901995, z: 0.06710176}
   m_Center: {x: 0.20756404, y: 0.003652811, z: 0.014828671}
+--- !u!1 &1917735978
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1917735979}
+  - component: {fileID: 1917735981}
+  - component: {fileID: 1917735980}
+  m_Layer: 0
+  m_Name: Curtain_Office
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1917735979
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917735978}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -13.62, y: 5.06, z: 11.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1917735980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917735978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: curtains
+  Inside: {x: -13.62, y: 3.96, z: 11.72}
+  Yaw: 270
+  ExitPoint: {x: -14.42, y: 4.0016665, z: 11.316667}
+--- !u!65 &1917735981
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917735978}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 2.2, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &1919957957 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4744558960847869800, guid: 607507fdb8a4e804789cff1ec51de6ce, type: 3}
@@ -39438,6 +41396,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400664678695763001, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
   m_PrefabInstance: {fileID: 8745245624443770074}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1937257909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: aec9f868687f07e429ce59f43c0103d1, type: 3}
+  m_PrefabInstance: {fileID: 1725159513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1937257910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1937257909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: cabinet
+  Inside: {x: 11.5100975, y: 0, z: -8.049999}
+  Yaw: 0
+  ExitPoint: {x: 11.433333, y: 0.034999847, z: -6.3891196}
 --- !u!1 &1945376950
 GameObject:
   m_ObjectHideFlags: 0
@@ -39849,6 +41828,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -4897164629165671538, guid: 11fc00bc9e1ba6045823187bf670681e, type: 3}
   m_PrefabInstance: {fileID: 1958940246}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1961132948
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1961132949}
+  - component: {fileID: 1961132951}
+  - component: {fileID: 1961132950}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1961132949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961132948}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.45, y: 1.45, z: 0}
+  m_LocalScale: {x: 0.88, y: 2.88, z: 0.07}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 665831884}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1961132950
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961132948}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 8f3d7aa5fee030e489556fc3bbcb74a2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1961132951
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961132948}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &1961685311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40775,6 +42844,27 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1989447937 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+  m_PrefabInstance: {fileID: 1058531761}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1989447938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1989447937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: wardrobe
+  Inside: {x: 6.6693325, y: 3.96, z: 6.95}
+  Yaw: 90
+  ExitPoint: {x: 7.8836656, y: 4.0016665, z: 6.95}
 --- !u!1001 &1989531557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41680,6 +43770,77 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: 04ddacf1360470d4cbb8c9462c0ef610, type: 3}
   m_PrefabInstance: {fileID: 2010201297}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2011509433
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2011509434}
+  - component: {fileID: 2011509436}
+  - component: {fileID: 2011509435}
+  m_Layer: 0
+  m_Name: Pipe_Up
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2011509434
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011509433}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.6, y: 0.6, z: 15.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2011509435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011509433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eb0b06ef23cd84d888bf5984963b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Passage
+  Text: climb the drainpipe to the balcony
+  Seconds: 2.2
+  Destination: {x: -6.4, y: 3.93, z: 13.7}
+  DestinationYaw: 180
+  NoiseRadius: 3
+--- !u!65 &2011509436
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011509433}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1.6, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &2012011148
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42022,6 +44183,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7043362, y: 3.8705554, z: 0.38649315}
   m_Center: {x: 0, y: 1.9352777, z: 0}
+--- !u!114 &2031528835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223912831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93db6ebaab311c445affb80d3bc899d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Bush
+  Radius: 0.8
 --- !u!1 &2043405445
 GameObject:
   m_ObjectHideFlags: 0
@@ -42162,6 +44336,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: 278ba0791bbbb9847baad1af8de7a275, type: 3}
   m_PrefabInstance: {fileID: 2044288364}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2044847343 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8771091787928289351, guid: 2ca816fd9bdcf534182617fc44b6ad22, type: 3}
+  m_PrefabInstance: {fileID: 1457920991}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2044847344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044847343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aed87d08e822ea4898f7b15164576fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.HideSpot
+  Label: wardrobe
+  Inside: {x: 18, y: 3.96, z: 0.76933277}
+  Yaw: 180
+  ExitPoint: {x: 18, y: 4.0016665, z: -0.46666718}
 --- !u!1001 &2049778889
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42257,6 +44452,170 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1649436, y: 0.88929147, z: 0.4965431}
   m_Center: {x: -0.006410718, y: 0.44414625, z: -0.0054272413}
+--- !u!1 &2057058865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2057058866}
+  - component: {fileID: 2057058868}
+  - component: {fileID: 2057058867}
+  m_Layer: 0
+  m_Name: Window_Out
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2057058866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2057058865}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -20.25, y: 0.9, z: -8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2057058867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2057058865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2eb0b06ef23cd84d888bf5984963b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.Passage
+  Text: climb in through the unlatched kitchen window
+  Seconds: 1.3
+  Destination: {x: -18.55, y: 0.034999847, z: -8}
+  DestinationYaw: 90
+  NoiseRadius: 2
+--- !u!65 &2057058868
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2057058865}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 1.4, z: 1.3}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2059527150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2059527151}
+  - component: {fileID: 2059527154}
+  - component: {fileID: 2059527153}
+  - component: {fileID: 2059527152}
+  m_Layer: 0
+  m_Name: FrontDoor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2059527151
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059527150}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 11.91}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 665831884}
+  - {fileID: 303691086}
+  m_Father: {fileID: 160422516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2059527152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059527150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65d608b8914f29429f2e2a78d487077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.LockedDoor
+  Label: front door
+  PickSeconds: 6
+  Leaves:
+  - {fileID: 665831884}
+  - {fileID: 303691086}
+  OpenAngles:
+  - -100
+  - 100
+--- !u!208 &2059527153
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059527150}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.9, y: 1.45, z: 0.25}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 1.45, z: 0}
+  m_TimeToStationary: 0.5
+--- !u!65 &2059527154
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059527150}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.8, y: 2.9, z: 0.3}
+  m_Center: {x: 0, y: 1.45, z: 0}
 --- !u!1001 &2062636681
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43972,6 +46331,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -36
       objectReference: {fileID: 0}
+    - target: {fileID: 6195958927365878664, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43994,3 +46357,4 @@ SceneRoots:
   - {fileID: 604260913}
   - {fileID: 1326717423}
   - {fileID: 1457450958}
+  - {fileID: 160422516}

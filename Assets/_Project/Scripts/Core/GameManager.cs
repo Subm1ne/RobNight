@@ -32,6 +32,7 @@ namespace RobNight
         public int TotalValuables { get; set; }
         public int BluffsWon { get; set; }
         public int BluffsLost { get; set; }
+        public int GuardsDown { get; set; }
         public bool Alarm => Time.time < alarmUntil;
         public string CaughtBy { get; private set; }
         public float RunStartTime { get; private set; }
