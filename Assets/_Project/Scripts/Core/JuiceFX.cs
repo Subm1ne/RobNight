@@ -28,7 +28,7 @@ namespace RobNight
         void LateUpdate()
         {
             var gm = GameManager.I; if (!gm || !gm.Player) return;
-            if (!cam) { cam = gm.Player.CamPivot.GetComponentInChildren<Camera>(true); if (cam) { camT = cam.transform; baseFov = cam.fieldOfView; } }
+            if (!cam) { cam = gm.Player.CamPivot.GetComponentInChildren<Camera>(true); if (cam) { camT = cam.transform; baseFov = 1f; } }
             float dt = Time.unscaledDeltaTime;
 
             bool hunted = false; float sus = 0f;
@@ -52,7 +52,7 @@ namespace RobNight
                 shake = Mathf.MoveTowards(shake, 0f, dt * 1.8f);
                 float s = shake * shake * 0.06f;
                 camT.localPosition = new Vector3((Mathf.PerlinNoise(Time.time * 25f, 0f) - 0.5f) * s, (Mathf.PerlinNoise(0f, Time.time * 25f) - 0.5f) * s, 0f);
-                if (cam && baseFov > 0f) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, baseFov + (gm.Player.Running && playing ? 6f : 0f), dt * 6f);
+                if (cam && baseFov > 0f) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, GameSettings.Fov + (gm.Player.Running && playing ? 6f : 0f), dt * 6f);
             }
         }
     }

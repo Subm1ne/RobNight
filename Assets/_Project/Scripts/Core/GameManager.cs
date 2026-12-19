@@ -52,6 +52,7 @@ namespace RobNight
 
         void Start()
         {
+            GameSettings.Apply();
             TotalValuables = FindObjectsByType<Valuable>().Length;
             if (skipMenuOnLoad) { skipMenuOnLoad = false; StartRun(); }
             else EnterMenu();

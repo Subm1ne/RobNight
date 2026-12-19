@@ -35,7 +35,7 @@ namespace RobNight
         void Awake()
         {
             I = this;
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font = GameUI.BodyFont;
             var go = new GameObject("StealthHUD", typeof(Canvas), typeof(CanvasScaler), typeof(CanvasGroup));
             go.transform.SetParent(transform, false);
             var canvas = go.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 5;

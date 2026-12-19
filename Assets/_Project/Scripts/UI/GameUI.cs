@@ -1,5 +1,6 @@
 // AI-assisted: written with Claude (Anthropic) for Castamere Games, Dec 2026. Reviewed and play-tested in Unity.
-// All screens, built in code: main menu (how to play, credits), HUD, pause, bluff dialogue, end screen.
+// All screens, built in code: main menu (how to play, settings, credits), HUD, pause, bluff dialogue, end screen.
+// Victorian look: Old Standard TT and IM FELL English SC (both SIL OFL), parchment ink, gold hairlines and diamonds.
 using System.Collections.Generic;
 using PrimeTween;
 using UnityEngine;
@@ -14,19 +15,26 @@ namespace RobNight
     {
         public PlayerInteractor Interactor;
 
-        static readonly Color Ink = new(0.93f, 0.89f, 0.8f), Gold = new(0.86f, 0.68f, 0.36f), Dim = new(0.65f, 0.62f, 0.56f),
-                              Panel = new(0.03f, 0.03f, 0.05f, 0.82f), Danger = new(0.92f, 0.22f, 0.16f);
-        Font font;
-        RectTransform root, menu, menuMain, howTo, credits, hud, pause, end, bluff;
-        Text clockText, lootText, eyeText, promptText, toastText, subtitle, hintText, endTitle, endBody;
+        public static readonly Color Ink = new(0.93f, 0.88f, 0.77f), Gold = new(0.84f, 0.67f, 0.38f), Dim = new(0.6f, 0.56f, 0.49f),
+                                     Panel = new(0.035f, 0.03f, 0.028f, 0.9f), Danger = new(0.86f, 0.2f, 0.14f);
+
+        static Font body, title, italic;
+        static readonly System.Globalization.CultureInfo IC = System.Globalization.CultureInfo.InvariantCulture;
+        public static Font BodyFont => body ??= Load("OldStandard-Regular");
+        public static Font TitleFont => title ??= Load("IMFeENsc28P");
+        public static Font ItalicFont => italic ??= Load("OldStandard-Italic");
+        static Font Load(string n) { var f = Resources.Load<Font>("Fonts/" + n); return f ? f : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); }
+
+        RectTransform root, menu, menuMain, howTo, credits, settings, hud, pause, pauseMain, end, bluff;
+        Text clockText, lootText, eyeText, promptText, toastText, hintText, endTitle, endBody, menuDifficulty;
         Text bluffGuard, bluffLine, bluffStatus; InputField bluffInput; Image bluffTimer, holdFill, eyeBar;
         Image fade;
+        RectTransform settingsReturn;
         float toastUntil, hintUntil;
         readonly Queue<string> toasts = new();
 
         void Awake()
         {
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (!FindAnyObjectByType<EventSystem>())
             {
                 var es = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -38,7 +46,7 @@ namespace RobNight
             var scaler = canvasGo.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 0.5f;
             root = (RectTransform)canvasGo.transform;
-            BuildMenu(); BuildHud(); BuildPause(); BuildEnd(); BuildBluff();
+            BuildMenu(); BuildHud(); BuildPause(); BuildEnd(); BuildBluff(); BuildSettings();
             fade = Img(root, "Fade", Color.black); Stretch(fade.rectTransform); fade.raycastTarget = false;
         }
 
@@ -56,10 +64,12 @@ namespace RobNight
             hud.gameObject.SetActive(s == GameState.Playing || s == GameState.Bluff || s == GameState.Paused);
             pause.gameObject.SetActive(s == GameState.Paused);
             end.gameObject.SetActive(s == GameState.Ended);
+            settings.gameObject.SetActive(false);
             if (s == GameState.Menu) ShowMenuPage(menuMain);
+            if (s == GameState.Paused) { pauseMain.gameObject.SetActive(true); Reveal(pauseMain); }
             if (s == GameState.Playing && hintUntil == 0f)
             {
-                hintUntil = Time.time + 18f;
+                hintUntil = Time.time + 20f;
                 toasts.Enqueue("Get inside. Steal at least " + GameManager.I.Quota + " valuables and climb back over the garden wall before dawn.");
             }
             if (s == GameState.Ended) FillEnd();
@@ -68,16 +78,22 @@ namespace RobNight
         void Update()
         {
             var gm = GameManager.I; if (gm == null) return;
-            if (gm.State == GameState.Paused && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) gm.TogglePause();
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                if (settings.gameObject.activeSelf) CloseSettings();
+                else if (gm.State == GameState.Paused) gm.TogglePause();
+                else if (gm.State == GameState.Menu && !menuMain.gameObject.activeSelf) ShowMenuPage(menuMain);
+            }
+            if (menuDifficulty) menuDifficulty.text = "Difficulty:  " + GameSettings.Difficulty;
             if (!hud.gameObject.activeSelf) return;
 
-            clockText.text = gm.Clock + (gm.TimeLeft < 60f ? "   DAWN IS COMING" : "");
+            clockText.text = gm.Clock + (gm.TimeLeft < 60f ? "    dawn is coming" : "");
             clockText.color = gm.TimeLeft < 60f ? Danger : Ink;
-            lootText.text = $"Loot  {gm.Stolen}/{gm.TotalValuables}   (need {gm.Quota})      ${gm.LootValue:N0}";
+            lootText.text = $"Valuables  {gm.Stolen} / {gm.TotalValuables}   ·   need {gm.Quota}   ·   ${gm.LootValue:N0}";
 
             float sus = 0f; bool chase = false;
-            foreach (var g in GuardAI.All) { sus = Mathf.Max(sus, g.Suspicion); chase |= g.State == GuardState.Chase; }
-            string eye = chase ? "SPOTTED" : gm.Alarm ? "ALARM" : sus > 0.3f ? "SUSPICIOUS" : sus > 0.02f ? "NOTICED" : "HIDDEN";
+            foreach (var g in GuardAI.All) { if (g.State == GuardState.Down) continue; sus = Mathf.Max(sus, g.Suspicion); chase |= g.State == GuardState.Chase; }
+            string eye = chase ? "SPOTTED" : gm.Alarm ? "ALARM RAISED" : sus > 0.3f ? "SUSPICIOUS" : sus > 0.02f ? "NOTICED" : "UNSEEN";
             eyeText.text = eye; eyeText.color = chase || gm.Alarm ? Danger : sus > 0.3f ? Gold : Dim;
             eyeBar.fillAmount = chase ? 1f : sus; eyeBar.color = eyeText.color;
 
@@ -89,7 +105,7 @@ namespace RobNight
 
             if (Time.unscaledTime > toastUntil)
             {
-                if (toasts.Count > 0) { toastText.text = toasts.Dequeue(); toastUntil = Time.unscaledTime + 3.2f; Tween.Alpha(toastText, 0f, 1f, 0.25f, useUnscaledTime: true); }
+                if (toasts.Count > 0) { toastText.text = toasts.Dequeue(); toastUntil = Time.unscaledTime + 3.4f; Tween.Alpha(toastText, 0f, 1f, 0.3f, useUnscaledTime: true); }
                 else toastText.text = "";
             }
             hintText.gameObject.SetActive(Time.time < hintUntil || (Keyboard.current != null && Keyboard.current.tabKey.isPressed));
@@ -99,144 +115,274 @@ namespace RobNight
         void BuildMenu()
         {
             menu = Rect(root, "Menu"); Stretch(menu);
-            var shade = Img(menu, "Shade", new Color(0, 0, 0, 0.35f)); Stretch(shade.rectTransform);
+            var shade = Img(menu, "Shade", Color.white); Stretch(shade.rectTransform); shade.sprite = Ramp(); shade.color = new Color(0, 0, 0, 0.92f);
             menuMain = Rect(menu, "Main"); Stretch(menuMain);
-            var title = Label(menuMain, "ROB NIGHT", 120, Gold, TextAnchor.MiddleLeft); Place(title.rectTransform, new Vector2(0.07f, 0.62f), new Vector2(1100, 160));
-            title.fontStyle = FontStyle.Bold;
-            var sub = Label(menuMain, "One night. One mansion. Every guard awake.", 34, Ink, TextAnchor.MiddleLeft); Place(sub.rectTransform, new Vector2(0.07f, 0.535f), new Vector2(1100, 60));
-            float y = 0.42f;
-            Button(menuMain, "Begin the heist", new Vector2(0.07f, y), () => GameManager.I.StartRun());
-            Button(menuMain, "How to play", new Vector2(0.07f, y -= 0.075f), () => ShowMenuPage(howTo));
-            Button(menuMain, "Credits", new Vector2(0.07f, y -= 0.075f), () => ShowMenuPage(credits));
-            Button(menuMain, "Quit", new Vector2(0.07f, y -= 0.075f), () => GameManager.I.Quit());
-            var foot = Label(menuMain, "Castamere Games  -  Game Studio: AI in Game Development, 2026", 22, Dim, TextAnchor.MiddleLeft);
-            Place(foot.rectTransform, new Vector2(0.07f, 0.06f), new Vector2(1200, 40));
+
+            var t = Label(menuMain, "Rob Night", 168, Gold, TextAnchor.LowerLeft, TitleFont); Corner(t.rectTransform, new Vector2(0, 0.5f), new Vector2(150, 285), new Vector2(1100, 200));
+            t.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(3, -3);
+            Rule(menuMain, new Vector2(0, 0.5f), new Vector2(158, 178), 520);
+            var sub = Label(menuMain, "One night. One mansion. Every guard awake.", 32, Ink, TextAnchor.UpperLeft, ItalicFont);
+            Corner(sub.rectTransform, new Vector2(0, 0.5f), new Vector2(154, 150), new Vector2(1100, 50));
+
+            float y = 40f;
+            MenuItem(menuMain, "Begin the heist", new Vector2(150, y), () => GameManager.I.StartRun());
+            MenuItem(menuMain, "How to play", new Vector2(150, y -= 74), () => ShowMenuPage(howTo));
+            MenuItem(menuMain, "Settings", new Vector2(150, y -= 74), () => OpenSettings(menuMain));
+            MenuItem(menuMain, "Credits", new Vector2(150, y -= 74), () => ShowMenuPage(credits));
+            MenuItem(menuMain, "Quit", new Vector2(150, y -= 74), () => GameManager.I.Quit());
+            menuDifficulty = Label(menuMain, "", 24, Dim, TextAnchor.UpperLeft, ItalicFont); Corner(menuDifficulty.rectTransform, new Vector2(0, 0.5f), new Vector2(176, y - 70), new Vector2(600, 36));
+
+            var foot = Label(menuMain, "Castamere Games   ·   Game Studio: AI in Game Development, 2026", 21, Dim, TextAnchor.LowerLeft);
+            Corner(foot.rectTransform, new Vector2(0, 0), new Vector2(154, 50), new Vector2(1200, 34));
 
             howTo = Page(menu, "How to play",
-                "GOAL\nSneak into the Ashcombe mansion, steal at least 5 of the 8 valuables and climb back over the garden wall before dawn (05:00).\n\n" +
-                "CONTROLS\nW A S D  move          Mouse  look\nShift  run (loud: guards hear it)\nC  crouch toggle  /  Ctrl  hold   (quiet, harder to see)\n" +
-                "E  hold to steal or climb          Tab  show controls          Esc  pause\n\n" +
-                "GUARDS\nThe eye at the top shows how suspicious the guards are. Cameras sweep with a light cone: stay out of it or the alarm goes off.\n\n" +
-                "WHO'S THERE?\nWhen a guard is sure he saw someone, he calls out once. Type an excuse and press Enter. " +
-                "A local AI model plays the guard and decides if he believes you: a good lie sends him back to his rounds, a bad one starts a chase.");
+                "<color=#D6AB61>THE JOB</color>\nSneak into the Ashcombe mansion, steal at least 5 of the 8 valuables and climb back over the back-garden wall before dawn (05:00). " +
+                "There are four on each floor.\n\n" +
+                "<color=#D6AB61>CONTROLS</color>\nWASD move  ·  Mouse look  ·  Shift run (loud)  ·  C crouch toggle, Ctrl hold\n" +
+                "E hold: steal, pick a lock, climb, hide, leave a hiding place  ·  Left mouse: silenced pistol (3 rounds)\n" +
+                "Q listen: see guards through walls for a few seconds  ·  Tab controls  ·  Esc pause\n\n" +
+                "<color=#D6AB61>HOW GUARDS SEE YOU</color>\nA ring over a guard fills as he grows suspicious: white ? he heard something, amber ? he is coming to look, red ! he has seen you. " +
+                "Light matters: the meter at the bottom left says how lit you are. In shadow and crouched, guards must be close to notice you. " +
+                "Running is loud. Cameras sweep a cone of light; a full ring sounds the alarm. A guard who finds a body raises it too.\n\n" +
+                "<color=#D6AB61>WAYS IN</color>\nPick the back door or the front door, climb through the kitchen window, or go up the drainpipe to the balcony. " +
+                "Hide in wardrobes, cabinets and behind curtains, or crouch in the bushes outside.\n\n" +
+                "<color=#D6AB61>WHO'S THERE?</color>\nWhen a guard is sure he saw someone he calls out. Type an excuse and press Enter. " +
+                "A local AI model plays the guard and decides if he believes you: a good lie sends him back to his rounds, a bad one starts a chase.", 25);
             credits = Page(menu, "Credits",
-                "Castamere Games  -  design, code, level\nBuilt with Unity 6 (URP), Blender, ProBuilder, AI Navigation, PrimeTween.\n\n" +
-                "AI model: Qwen2.5 3B (Alibaba Qwen team, Qwen Research License) run locally with Ollama.\n\n" +
-                "Furniture, props and textures: Poly Haven (CC0)  -  polyhaven.com\n" +
-                "Guard character: Casino FREE Low Poly Asset Pack by ithappy (Unity Asset Store, Standard EULA)\n" +
-                "Guard animations: Apocalypse FREE Low Poly Asset Pack by ithappy (Unity Asset Store, Standard EULA)\n\n" +
-                "Code and mansion modelling written with AI assistance (Claude, Anthropic); see the project report and prompt log.");
+                "<color=#D6AB61>CASTAMERE GAMES</color>\nMuhammed  -  design, code, level, mansion modelling\n" +
+                "Built with Unity 6 (URP), Blender, AI Navigation, PrimeTween.\n\n" +
+                "<color=#D6AB61>AI</color>\nGuard bluff model: Qwen2.5 3B (Alibaba Qwen team, Qwen Research License) run locally with Ollama.\n" +
+                "Code and mansion modelling written with AI assistance (Claude, Anthropic); see the project report and prompt log.\n\n" +
+                "<color=#D6AB61>ART</color>\nFurniture, props and textures: Poly Haven (CC0), polyhaven.com\n" +
+                "Guard character and animations: Casino FREE and Apocalypse FREE Low Poly packs by ithappy (Unity Asset Store EULA)\n" +
+                "Fonts: Old Standard TT (Alexey Kryukov) and IM FELL English SC (Igino Marini), SIL Open Font License\n\n" +
+                "<color=#D6AB61>SOUND AND MUSIC</color> (free packs, Unity Asset Store EULA)\n" +
+                "Atmospheric Horror Music by Evan Moxie Kitchener  ·  Dynamic Music  ·  Horror Music Free Starter Kit  ·  Ultimate Horror Collection  ·  " +
+                "Arya of Terror Noir Mystery Stingers  ·  SOUNDS4U Footsteps  ·  The Sound Guild Footsteps Vol. 02  ·  Footsteps Small Sound Pack  ·  " +
+                "44.1 General Library  ·  FREE SOUND PACK  ·  Shapeforms Audio  ·  Basic RPG Sounds  ·  Small Sound Kit  ·  Doors Small Sound Pack  ·  " +
+                "Western Demo Audio  ·  Soundbits Free SFX  ·  Zombie Sound Pack  ·  Free UI Click Sound Pack", 24);
         }
 
-        RectTransform Page(RectTransform parent, string heading, string body)
+        RectTransform Page(RectTransform parent, string heading, string bodyText, int size)
         {
             var p = Rect(parent, heading); Stretch(p);
-            var box = Img(p, "Box", Panel); Place(box.rectTransform, new Vector2(0.5f, 0.52f), new Vector2(1300, 760));
-            var h = Label(box.rectTransform, heading.ToUpperInvariant(), 52, Gold, TextAnchor.UpperLeft); Inset(h.rectTransform, 60, 40, 60, 640);
-            var b = Label(box.rectTransform, body, 28, Ink, TextAnchor.UpperLeft); Inset(b.rectTransform, 60, 130, 60, 40);
-            Button(p, "Back", new Vector2(0.5f - 0.17f, 0.1f), () => ShowMenuPage(menuMain));
+            var box = Frame(p, new Vector2(0.5f, 0.53f), new Vector2(1440, 820));
+            var h = Label(box, heading, 62, Gold, TextAnchor.UpperLeft, TitleFont); Inset(h.rectTransform, 70, 44, 70, 700);
+            Rule(box, new Vector2(0, 1), new Vector2(72, -122), 300);
+            var b = Label(box, bodyText, size, Ink, TextAnchor.UpperLeft); Inset(b.rectTransform, 70, 150, 70, 40); b.supportRichText = true; b.lineSpacing = 1.15f;
+            MenuItem(p, "Back", new Vector2(0, 0), () => ShowMenuPage(menuMain), new Vector2(0.5f, 0.05f), centered: true);
             return p;
         }
 
         void ShowMenuPage(RectTransform page)
         {
             menuMain.gameObject.SetActive(page == menuMain); howTo.gameObject.SetActive(page == howTo); credits.gameObject.SetActive(page == credits);
+            Reveal(page);
+        }
+
+        // ---------------------------------------------------------------- settings
+        void BuildSettings()
+        {
+            settings = Rect(root, "Settings"); Stretch(settings);
+            var shade = Img(settings, "Shade", new Color(0, 0, 0, 0.55f)); Stretch(shade.rectTransform);
+            var box = Frame(settings, new Vector2(0.5f, 0.53f), new Vector2(1100, 860));
+            var h = Label(box, "Settings", 62, Gold, TextAnchor.UpperLeft, TitleFont); Inset(h.rectTransform, 70, 44, 70, 740);
+            Rule(box, new Vector2(0, 1), new Vector2(72, -122), 300);
+
+            float y = -170f;
+            Selector(box, "Difficulty", ref y, new[] { "Easy", "Normal", "Hard" }, () => (int)GameSettings.Difficulty, v => GameSettings.Difficulty = (Difficulty)v,
+                "Easy: guards see less and notice slower.  Hard: the opposite.");
+            Selector(box, "Graphics quality", ref y, GameSettings.QualityNames, () => GameSettings.Quality, v => GameSettings.Quality = v, "Low turns off ambient occlusion and lowers resolution scale.");
+            Selector(box, "Anti-aliasing", ref y, GameSettings.AANames, () => GameSettings.AntiAliasing, v => GameSettings.AntiAliasing = v, "Smooths jagged edges. SMAA is sharp; TAA is smoothest.");
+            Selector(box, "Display", ref y, new[] { "Windowed", "Fullscreen" }, () => GameSettings.Fullscreen ? 1 : 0, v => GameSettings.Fullscreen = v == 1, null);
+            var res = GameSettings.Resolutions; var resNames = new string[res.Count];
+            for (int i = 0; i < res.Count; i++) resNames[i] = res[i].width + " x " + res[i].height;
+            if (resNames.Length > 0)
+                Selector(box, "Resolution", ref y, resNames, () =>
+                {
+                    int i = GameSettings.ResolutionIndex; if (i >= 0 && i < res.Count) return i;
+                    for (int k = 0; k < res.Count; k++) if (res[k].width == Screen.width && res[k].height == Screen.height) return k;
+                    return res.Count - 1;
+                }, v => GameSettings.ResolutionIndex = v, null);
+            SliderRow(box, "Brightness", ref y, -1f, 1f, () => GameSettings.Brightness, v => GameSettings.Brightness = v, v => (v >= 0 ? "+" : "") + v.ToString("0.0", IC));
+            SliderRow(box, "Field of view", ref y, 60f, 95f, () => GameSettings.Fov, v => GameSettings.Fov = v, v => v.ToString("0"));
+            SliderRow(box, "Mouse sensitivity", ref y, 0.3f, 2.5f, () => GameSettings.MouseScale, v => GameSettings.MouseScale = v, v => v.ToString("0.0", IC) + "x");
+            SliderRow(box, "Volume", ref y, 0f, 1f, () => GameSettings.Volume, v => GameSettings.Volume = v, v => Mathf.RoundToInt(v * 100) + "%");
+            MenuItem(settings, "Back", Vector2.zero, CloseSettings, new Vector2(0.5f, 0.045f), centered: true);
+            settings.gameObject.SetActive(false);
+        }
+
+        void OpenSettings(RectTransform from)
+        {
+            settingsReturn = from; from.gameObject.SetActive(false);
+            settings.gameObject.SetActive(true); settings.SetAsLastSibling(); fade.transform.SetAsLastSibling(); Reveal(settings);
+        }
+
+        void CloseSettings()
+        {
+            settings.gameObject.SetActive(false);
+            if (settingsReturn) { settingsReturn.gameObject.SetActive(true); Reveal(settingsReturn); }
+        }
+
+        void Selector(RectTransform box, string name, ref float y, string[] values, System.Func<int> get, System.Action<int> set, string help)
+        {
+            var row = RowLabel(box, name, y, help);
+            var val = Label(row, "", 30, Ink, TextAnchor.MiddleCenter); Corner(val.rectTransform, new Vector2(1, 0.5f), new Vector2(-150, 0), new Vector2(300, 50));
+            val.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            void Refresh() => val.text = values[Mathf.Clamp(get(), 0, values.Length - 1)];
+            Arrow(row, "<", new Vector2(-320, 0), () => { set((get() - 1 + values.Length) % values.Length); Refresh(); Tween.PunchScale(val.transform, Vector3.one * 0.12f, 0.2f, useUnscaledTime: true); });
+            Arrow(row, ">", new Vector2(-10, 0), () => { set((get() + 1) % values.Length); Refresh(); Tween.PunchScale(val.transform, Vector3.one * 0.12f, 0.2f, useUnscaledTime: true); });
+            Refresh();
+            y -= help != null ? 78f : 60f;
+        }
+
+        void SliderRow(RectTransform box, string name, ref float y, float min, float max, System.Func<float> get, System.Action<float> set, System.Func<float, string> fmt)
+        {
+            var row = RowLabel(box, name, y);
+            var val = Label(row, "", 26, Ink, TextAnchor.MiddleRight); Corner(val.rectTransform, new Vector2(1, 0.5f), new Vector2(0, 0), new Vector2(110, 50));
+            var sr = Rect(row, "Slider"); Corner(sr, new Vector2(1, 0.5f), new Vector2(-130, 0), new Vector2(330, 30));
+            var hit = sr.gameObject.AddComponent<Image>(); hit.color = new Color(0, 0, 0, 0); // whole bar is clickable
+            var bg = Img(sr, "Track", new Color(1, 1, 1, 0.14f)); Corner(bg.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(330, 3));
+            var fillArea = Rect(sr, "FillArea"); Stretch(fillArea); fillArea.offsetMin = new Vector2(0, 13.5f); fillArea.offsetMax = new Vector2(0, -13.5f);
+            var fill = Img(fillArea, "Fill", Gold); Stretch(fill.rectTransform);
+            var handleArea = Rect(sr, "HandleArea"); Stretch(handleArea); handleArea.offsetMin = new Vector2(8, 15); handleArea.offsetMax = new Vector2(-8, -15);
+            var handle = Img(handleArea, "Handle", Gold); handle.rectTransform.sizeDelta = new Vector2(16, 16); handle.raycastTarget = false; handle.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            var s = sr.gameObject.AddComponent<Slider>(); s.minValue = min; s.maxValue = max; s.fillRect = fill.rectTransform; s.handleRect = handle.rectTransform;
+            s.targetGraphic = handle; s.direction = Slider.Direction.LeftToRight;
+            s.SetValueWithoutNotify(get()); val.text = fmt(get());
+            s.onValueChanged.AddListener(v => { set(v); val.text = fmt(v); });
+            y -= 62f;
+        }
+
+        RectTransform RowLabel(RectTransform box, string name, float y, string help = null)
+        {
+            var row = Rect(box, name); row.anchorMin = new Vector2(0, 1); row.anchorMax = new Vector2(1, 1); row.pivot = new Vector2(0.5f, 0.5f);
+            row.offsetMin = new Vector2(80, y - 25); row.offsetMax = new Vector2(-80, y + 25);
+            var l = Label(row, name, 30, Ink, TextAnchor.MiddleLeft); Corner(l.rectTransform, new Vector2(0, 0.5f), new Vector2(0, help != null ? 8 : 0), new Vector2(420, 40));
+            if (help != null) { var hl = Label(row, help, 18, Dim, TextAnchor.UpperLeft, ItalicFont); Corner(hl.rectTransform, new Vector2(0, 0.5f), new Vector2(0, -26), new Vector2(520, 28)); }
+            return row;
+        }
+
+        void Arrow(RectTransform row, string glyph, Vector2 pos, UnityEngine.Events.UnityAction onClick)
+        {
+            var bg = Img(row, "Arrow", new Color(1, 1, 1, 0f)); Corner(bg.rectTransform, new Vector2(1, 0.5f), pos, new Vector2(50, 50));
+            bg.rectTransform.pivot = new Vector2(1, 0.5f);
+            var b = bg.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None; b.onClick.AddListener(onClick);
+            var holder = Rect(bg.rectTransform, "Holder"); Stretch(holder);
+            var t = Label(holder, glyph, 34, Gold, TextAnchor.MiddleCenter, TitleFont); Stretch(t.rectTransform);
+            bg.gameObject.AddComponent<HoverFx>().Init(t, Ink, Gold, false, null);
         }
 
         // ---------------------------------------------------------------- HUD
         void BuildHud()
         {
             hud = Rect(root, "HUD"); Stretch(hud);
-            clockText = Label(hud, "23:00", 40, Ink, TextAnchor.UpperLeft); Corner(clockText.rectTransform, new Vector2(0, 1), new Vector2(40, -30), new Vector2(700, 60));
-            lootText = Label(hud, "", 28, Gold, TextAnchor.UpperLeft); Corner(lootText.rectTransform, new Vector2(0, 1), new Vector2(40, -82), new Vector2(900, 44));
+            clockText = Label(hud, "23:00", 46, Ink, TextAnchor.UpperLeft, TitleFont); Corner(clockText.rectTransform, new Vector2(0, 1), new Vector2(40, -26), new Vector2(700, 60));
+            clockText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
+            lootText = Label(hud, "", 26, Gold, TextAnchor.UpperLeft); Corner(lootText.rectTransform, new Vector2(0, 1), new Vector2(42, -84), new Vector2(900, 40));
+            lootText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
 
-            eyeText = Label(hud, "HIDDEN", 30, Dim, TextAnchor.MiddleCenter); Corner(eyeText.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -38), new Vector2(400, 44));
-            var barBg = Img(hud, "EyeBg", new Color(1, 1, 1, 0.12f)); Corner(barBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -72), new Vector2(280, 6));
-            eyeBar = Img(barBg.rectTransform, "Eye", Dim); Stretch(eyeBar.rectTransform); eyeBar.type = Image.Type.Filled; eyeBar.fillMethod = Image.FillMethod.Horizontal; eyeBar.sprite = WhiteSprite();
+            eyeText = Label(hud, "UNSEEN", 30, Dim, TextAnchor.MiddleCenter, TitleFont); Corner(eyeText.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(400, 44));
+            eyeText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
+            var barBg = Img(hud, "EyeBg", new Color(1, 1, 1, 0.12f)); Corner(barBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -70), new Vector2(300, 3));
+            eyeBar = Img(barBg.rectTransform, "Eye", Dim); Stretch(eyeBar.rectTransform); eyeBar.type = Image.Type.Filled; eyeBar.fillMethod = Image.FillMethod.Horizontal;
+            eyeBar.sprite = WhiteSprite();
+            Diamond(hud, new Vector2(0.5f, 1), new Vector2(-158, -70), 8, Gold); Diamond(hud, new Vector2(0.5f, 1), new Vector2(158, -70), 8, Gold);
 
-            var dot = Img(hud, "Crosshair", new Color(1, 1, 1, 0.55f)); Corner(dot.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(5, 5));
+            var dot = Img(hud, "Crosshair", new Color(1, 1, 1, 0.5f)); Corner(dot.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4, 4));
             promptText = Label(hud, "", 30, Ink, TextAnchor.MiddleCenter); Corner(promptText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -90), new Vector2(1400, 50));
-            var holdBg = Img(hud, "HoldBg", new Color(1, 1, 1, 0.15f)); Corner(holdBg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -128), new Vector2(360, 8));
+            promptText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
+            var holdBg = Img(hud, "HoldBg", new Color(1, 1, 1, 0.15f)); Corner(holdBg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -124), new Vector2(320, 4));
             holdFill = Img(holdBg.rectTransform, "Hold", Gold); Stretch(holdFill.rectTransform); holdFill.type = Image.Type.Filled; holdFill.fillMethod = Image.FillMethod.Horizontal; holdFill.sprite = WhiteSprite();
 
-            toastText = Label(hud, "", 32, Ink, TextAnchor.MiddleCenter); Corner(toastText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 230), new Vector2(1600, 60));
+            toastText = Label(hud, "", 30, Ink, TextAnchor.MiddleCenter, ItalicFont); Corner(toastText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 230), new Vector2(1600, 60));
             toastText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
-            hintText = Label(hud, "WASD move    Mouse look    Shift run (loud)    C / Ctrl crouch    E hold: steal / climb    Tab controls    Esc pause",
-                24, Dim, TextAnchor.LowerLeft);
-            Corner(hintText.rectTransform, new Vector2(0, 0), new Vector2(40, 34), new Vector2(1800, 40));
+            hintText = Label(hud, "WASD move   ·   Shift run   ·   C crouch   ·   E steal / hide / climb   ·   LMB pistol   ·   Q listen   ·   Tab controls   ·   Esc pause",
+                21, Dim, TextAnchor.LowerCenter);
+            Corner(hintText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1500, 34));
         }
 
         // ---------------------------------------------------------------- pause and end
         void BuildPause()
         {
             pause = Rect(root, "Pause"); Stretch(pause);
-            var shade = Img(pause, "Shade", new Color(0, 0, 0, 0.6f)); Stretch(shade.rectTransform);
-            var t = Label(pause, "PAUSED", 90, Gold, TextAnchor.MiddleCenter); Place(t.rectTransform, new Vector2(0.5f, 0.68f), new Vector2(900, 130));
-            Button(pause, "Resume", new Vector2(0.5f - 0.085f, 0.5f), () => GameManager.I.TogglePause());
-            Button(pause, "Restart the night", new Vector2(0.5f - 0.085f, 0.425f), () => GameManager.I.Restart());
-            Button(pause, "Main menu", new Vector2(0.5f - 0.085f, 0.35f), () => GameManager.I.BackToMenu());
-            Button(pause, "Quit", new Vector2(0.5f - 0.085f, 0.275f), () => GameManager.I.Quit());
+            var shade = Img(pause, "Shade", new Color(0, 0, 0, 0.7f)); Stretch(shade.rectTransform);
+            pauseMain = Rect(pause, "Main"); Stretch(pauseMain);
+            var t = Label(pauseMain, "Paused", 120, Gold, TextAnchor.MiddleCenter, TitleFont); Place(t.rectTransform, new Vector2(0.5f, 0.7f), new Vector2(900, 150));
+            Rule(pauseMain, new Vector2(0.5f, 0.62f), new Vector2(-150, 0), 300);
+            float y = 0.52f;
+            MenuItem(pauseMain, "Resume", Vector2.zero, () => GameManager.I.TogglePause(), new Vector2(0.5f, y), true);
+            MenuItem(pauseMain, "Settings", Vector2.zero, () => OpenSettings(pauseMain), new Vector2(0.5f, y -= 0.07f), true);
+            MenuItem(pauseMain, "Restart the night", Vector2.zero, () => GameManager.I.Restart(), new Vector2(0.5f, y -= 0.07f), true);
+            MenuItem(pauseMain, "Main menu", Vector2.zero, () => GameManager.I.BackToMenu(), new Vector2(0.5f, y -= 0.07f), true);
+            MenuItem(pauseMain, "Quit", Vector2.zero, () => GameManager.I.Quit(), new Vector2(0.5f, y -= 0.07f), true);
         }
 
         void BuildEnd()
         {
             end = Rect(root, "End"); Stretch(end);
-            var shade = Img(end, "Shade", new Color(0, 0, 0, 0.72f)); Stretch(shade.rectTransform);
-            endTitle = Label(end, "", 110, Gold, TextAnchor.MiddleCenter); Place(endTitle.rectTransform, new Vector2(0.5f, 0.7f), new Vector2(1600, 150));
-            endBody = Label(end, "", 32, Ink, TextAnchor.UpperCenter); Place(endBody.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(1400, 260));
-            Button(end, "Play again", new Vector2(0.5f - 0.085f, 0.3f), () => GameManager.I.Restart());
-            Button(end, "Main menu", new Vector2(0.5f - 0.085f, 0.225f), () => GameManager.I.BackToMenu());
-            Button(end, "Quit", new Vector2(0.5f - 0.085f, 0.15f), () => GameManager.I.Quit());
+            var shade = Img(end, "Shade", new Color(0, 0, 0, 0.78f)); Stretch(shade.rectTransform);
+            endTitle = Label(end, "", 140, Gold, TextAnchor.MiddleCenter, TitleFont); Place(endTitle.rectTransform, new Vector2(0.5f, 0.72f), new Vector2(1600, 170));
+            Rule(end, new Vector2(0.5f, 0.62f), new Vector2(-200, 0), 400);
+            endBody = Label(end, "", 30, Ink, TextAnchor.UpperCenter); Place(endBody.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(1400, 240)); endBody.supportRichText = true;
+            MenuItem(end, "Play again", Vector2.zero, () => GameManager.I.Restart(), new Vector2(0.5f, 0.3f), true);
+            MenuItem(end, "Main menu", Vector2.zero, () => GameManager.I.BackToMenu(), new Vector2(0.5f, 0.23f), true);
+            MenuItem(end, "Quit", Vector2.zero, () => GameManager.I.Quit(), new Vector2(0.5f, 0.16f), true);
         }
 
         void FillEnd()
         {
             var gm = GameManager.I;
             int m = Mathf.FloorToInt(gm.Elapsed / 60f), s = Mathf.FloorToInt(gm.Elapsed % 60f);
-            string stats = $"Valuables  {gm.Stolen} / {gm.TotalValuables}        Haul  ${gm.LootValue:N0}        Time  {m}:{s:00}\nBluffs that worked  {gm.BluffsWon}        Bluffs that failed  {gm.BluffsLost}";
+            string stats = $"<color=#D6AB61>Valuables</color>  {gm.Stolen} / {gm.TotalValuables}      <color=#D6AB61>Haul</color>  ${gm.LootValue:N0}      <color=#D6AB61>Time</color>  {m}:{s:00}\n" +
+                           $"<color=#D6AB61>Bluffs that worked</color>  {gm.BluffsWon}      <color=#D6AB61>Bluffs that failed</color>  {gm.BluffsLost}      <color=#D6AB61>Guards down</color>  {gm.GuardsDown}";
             switch (gm.Reason)
             {
                 case EndReason.Escaped:
-                    endTitle.text = gm.Stolen == gm.TotalValuables ? "A PERFECT NIGHT" : "YOU GOT AWAY"; endTitle.color = Gold;
-                    endBody.text = "Over the wall and into the dark before anyone noticed.\n\n" + stats; break;
+                    endTitle.text = gm.Stolen == gm.TotalValuables ? "A Perfect Night" : "You Got Away"; endTitle.color = Gold;
+                    endBody.text = "<i>Over the wall and into the dark before anyone noticed.</i>\n\n" + stats; break;
                 case EndReason.Caught:
-                    endTitle.text = "CAUGHT"; endTitle.color = Danger;
-                    endBody.text = $"{gm.CaughtBy} grabbed you by the collar.\n\n" + stats; break;
+                    endTitle.text = "Caught"; endTitle.color = Danger;
+                    endBody.text = $"<i>{gm.CaughtBy} grabbed you by the collar.</i>\n\n" + stats; break;
                 default:
-                    endTitle.text = "DAWN BROKE"; endTitle.color = Danger;
-                    endBody.text = "The sun came up and the staff arrived. The heist is over.\n\n" + stats; break;
+                    endTitle.text = "Dawn Broke"; endTitle.color = Danger;
+                    endBody.text = "<i>The sun came up and the staff arrived. The heist is over.</i>\n\n" + stats; break;
             }
-            Tween.Scale(endTitle.transform, 1.15f, 1f, 0.6f, Ease.OutCubic, useUnscaledTime: true);
+            Tween.Scale(endTitle.transform, 1.2f, 1f, 0.9f, Ease.OutCubic, useUnscaledTime: true);
+            Tween.Alpha(endTitle, 0f, 1f, 0.9f, useUnscaledTime: true);
+            Tween.Alpha(endBody, 0f, 1f, 0.8f, startDelay: 0.5f, useUnscaledTime: true);
         }
 
         // ---------------------------------------------------------------- bluff dialogue
         void BuildBluff()
         {
             bluff = Rect(root, "Bluff"); Stretch(bluff);
-            var shade = Img(bluff, "Shade", new Color(0, 0, 0, 0.35f)); Stretch(shade.rectTransform);
-            var box = Img(bluff, "Box", Panel); Corner(box.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 300), new Vector2(1200, 330));
-            bluffGuard = Label(box.rectTransform, "", 26, Gold, TextAnchor.UpperLeft); Inset(bluffGuard.rectTransform, 40, 26, 40, 260);
-            bluffLine = Label(box.rectTransform, "", 44, Ink, TextAnchor.UpperLeft); Inset(bluffLine.rectTransform, 40, 66, 40, 180);
-            var field = Img(box.rectTransform, "Input", new Color(1, 1, 1, 0.08f)); Inset(field.rectTransform, 40, 160, 40, 100);
+            var shade = Img(bluff, "Shade", new Color(0, 0, 0, 0.3f)); Stretch(shade.rectTransform);
+            var box = Frame(bluff, new Vector2(0.5f, 0), new Vector2(1200, 340)); box.anchoredPosition = new Vector2(0, 300);
+            bluffGuard = Label(box, "", 28, Gold, TextAnchor.UpperLeft, TitleFont); Inset(bluffGuard.rectTransform, 44, 28, 44, 270);
+            bluffLine = Label(box, "", 46, Ink, TextAnchor.UpperLeft, ItalicFont); Inset(bluffLine.rectTransform, 44, 70, 44, 180);
+            var field = Img(box, "Input", new Color(1, 1, 1, 0.06f)); Inset(field.rectTransform, 44, 160, 44, 104);
+            var line = Img(field.rectTransform, "Underline", Gold); line.rectTransform.anchorMin = Vector2.zero; line.rectTransform.anchorMax = new Vector2(1, 0);
+            line.rectTransform.pivot = new Vector2(0.5f, 0); line.rectTransform.sizeDelta = new Vector2(0, 2); line.rectTransform.anchoredPosition = Vector2.zero;
             var txt = Label(field.rectTransform, "", 32, Ink, TextAnchor.MiddleLeft); Inset(txt.rectTransform, 18, 0, 18, 0); txt.supportRichText = false;
-            var ph = Label(field.rectTransform, "Type your excuse and press Enter...", 32, Dim, TextAnchor.MiddleLeft); Inset(ph.rectTransform, 18, 0, 18, 0); ph.fontStyle = FontStyle.Italic;
+            var ph = Label(field.rectTransform, "Type your excuse and press Enter...", 32, Dim, TextAnchor.MiddleLeft, ItalicFont); Inset(ph.rectTransform, 18, 0, 18, 0);
             bluffInput = field.gameObject.AddComponent<InputField>(); bluffInput.textComponent = txt; bluffInput.placeholder = ph; bluffInput.characterLimit = 120;
-            bluffInput.lineType = InputField.LineType.SingleLine;
+            bluffInput.lineType = InputField.LineType.SingleLine; bluffInput.caretColor = Gold; bluffInput.selectionColor = new Color(0.84f, 0.67f, 0.38f, 0.35f);
             bluffInput.onSubmit.AddListener(v => { if (bluffInput.interactable) BluffDirector.I.Submit(v); });
-            var tb = Img(box.rectTransform, "TimerBg", new Color(1, 1, 1, 0.1f)); Inset(tb.rectTransform, 40, 250, 40, 72);
+            var tb = Img(box, "TimerBg", new Color(1, 1, 1, 0.1f)); Inset(tb.rectTransform, 44, 254, 44, 82);
             bluffTimer = Img(tb.rectTransform, "Timer", Gold); Stretch(bluffTimer.rectTransform); bluffTimer.type = Image.Type.Filled; bluffTimer.fillMethod = Image.FillMethod.Horizontal; bluffTimer.sprite = WhiteSprite();
-            bluffStatus = Label(box.rectTransform, "", 24, Dim, TextAnchor.UpperLeft); Inset(bluffStatus.rectTransform, 40, 274, 40, 16);
+            bluffStatus = Label(box, "", 23, Dim, TextAnchor.UpperLeft, ItalicFont); Inset(bluffStatus.rectTransform, 44, 278, 44, 18);
             bluff.gameObject.SetActive(false);
         }
 
         public void ShowBluffPrompt(string guard, string line)
         {
             bluff.gameObject.SetActive(true);
-            bluffGuard.text = guard.ToUpperInvariant(); bluffLine.text = line; bluffLine.color = Ink;
-            bluffInput.text = ""; bluffInput.interactable = true; bluffStatus.text = "Answer in the dark. Say something he'd believe.";
+            bluffGuard.text = guard; bluffLine.text = line; bluffLine.color = Ink;
+            bluffInput.text = ""; bluffInput.interactable = true; bluffStatus.text = "Answer from the dark. Say something he would believe.";
             bluffTimer.transform.parent.gameObject.SetActive(true);
             EventSystem.current?.SetSelectedGameObject(bluffInput.gameObject); bluffInput.ActivateInputField();
-            Tween.Scale(bluff.GetChild(1), 0.92f, 1f, 0.2f, Ease.OutBack, useUnscaledTime: true);
+            Tween.Scale(bluff.GetChild(1), 0.92f, 1f, 0.25f, Ease.OutBack, useUnscaledTime: true);
         }
 
         public void SetBluffTimer(float t01) { bluffTimer.fillAmount = t01; bluffTimer.color = t01 < 0.3f ? Danger : Gold; }
@@ -250,21 +396,38 @@ namespace RobNight
 
         public void ShowBluffReply(string guard, BluffResult r)
         {
-            bluffLine.text = "\"" + r.Line + "\"";
+            bluffLine.text = "\u201C" + r.Line + "\u201D";
             bluffLine.color = r.Verdict == BluffVerdict.Believe ? Gold : r.Verdict == BluffVerdict.Suspicious ? Ink : Danger;
-            string what = r.Verdict == BluffVerdict.Believe ? "He believes you." : r.Verdict == BluffVerdict.Suspicious ? "He is not convinced. He will keep an eye out." : "He doesn't buy it. RUN!";
+            string what = r.Verdict == BluffVerdict.Believe ? "He believes you." : r.Verdict == BluffVerdict.Suspicious ? "He is not convinced. He will keep an eye out." : "He doesn't buy it. Run!";
             bluffStatus.text = what + (r.Fallback ? "   (offline guard)" : "");
+            Tween.PunchScale(bluffLine.transform, Vector3.one * 0.06f, 0.3f, useUnscaledTime: true);
         }
 
         public void HideBluff() => bluff.gameObject.SetActive(false);
 
         // ---------------------------------------------------------------- tiny UI kit
-        static Sprite white;
+        static Sprite white, ramp;
         static Sprite WhiteSprite()
         {
             if (white) return white;
             var tex = Texture2D.whiteTexture;
             return white = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
+        }
+
+        /// <summary>Left-to-right alpha ramp, for the menu's dark side panel.</summary>
+        static Sprite Ramp()
+        {
+            if (ramp) return ramp;
+            var tex = new Texture2D(256, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int x = 0; x < 256; x++) { float a = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(40, 230, x)); tex.SetPixel(x, 0, new Color(1, 1, 1, a)); }
+            tex.Apply();
+            return ramp = Sprite.Create(tex, new Rect(0, 0, 256, 1), new Vector2(0.5f, 0.5f));
+        }
+
+        static void Reveal(RectTransform r)
+        {
+            var g = r.GetComponent<CanvasGroup>(); if (!g) g = r.gameObject.AddComponent<CanvasGroup>();
+            Tween.Alpha(g, 0f, 1f, 0.35f, useUnscaledTime: true);
         }
 
         static RectTransform Rect(Transform parent, string name)
@@ -277,28 +440,101 @@ namespace RobNight
             var r = Rect(parent, name); var i = r.gameObject.AddComponent<Image>(); i.color = c; return i;
         }
 
-        Text Label(Transform parent, string text, int size, Color c, TextAnchor align)
+        /// <summary>Dark panel with a gold hairline border and a diamond on each corner.</summary>
+        RectTransform Frame(RectTransform parent, Vector2 anchor, Vector2 size)
+        {
+            var bg = Img(parent, "Frame", Panel); Place(bg.rectTransform, anchor, size);
+            Border(bg.rectTransform, 0f, 1.5f, new Color(0.84f, 0.67f, 0.38f, 0.6f));
+            Border(bg.rectTransform, 12f, 1f, new Color(0.84f, 0.67f, 0.38f, 0.2f));
+            foreach (var c in new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 0), new Vector2(1, 1) }) Diamond(bg.rectTransform, c, Vector2.zero, 12, Gold);
+            return bg.rectTransform;
+        }
+
+        static void Border(RectTransform box, float inset, float w, Color c)
+        {
+            void Line(Vector2 min, Vector2 max, Vector2 offMin, Vector2 offMax)
+            {
+                var l = Img(box, "Border", c); l.raycastTarget = false; var r = l.rectTransform;
+                r.anchorMin = min; r.anchorMax = max; r.offsetMin = offMin; r.offsetMax = offMax;
+            }
+            Line(new Vector2(0, 1), new Vector2(1, 1), new Vector2(inset, -inset - w), new Vector2(-inset, -inset));
+            Line(new Vector2(0, 0), new Vector2(1, 0), new Vector2(inset, inset), new Vector2(-inset, inset + w));
+            Line(new Vector2(0, 0), new Vector2(0, 1), new Vector2(inset, inset), new Vector2(inset + w, -inset));
+            Line(new Vector2(1, 0), new Vector2(1, 1), new Vector2(-inset - w, inset), new Vector2(-inset, -inset));
+        }
+
+        static void Diamond(RectTransform parent, Vector2 anchor, Vector2 pos, float size, Color c)
+        {
+            var d = Img(parent, "Diamond", c); d.raycastTarget = false;
+            var r = d.rectTransform; r.anchorMin = r.anchorMax = anchor; r.pivot = new Vector2(0.5f, 0.5f); r.anchoredPosition = pos; r.sizeDelta = new Vector2(size, size);
+            r.localRotation = Quaternion.Euler(0, 0, 45);
+        }
+
+        /// <summary>A thin gold rule with a diamond at its right end.</summary>
+        static void Rule(RectTransform parent, Vector2 anchor, Vector2 pos, float width)
+        {
+            var l = Img(parent, "Rule", new Color(0.84f, 0.67f, 0.38f, 0.7f)); l.raycastTarget = false;
+            var r = l.rectTransform; r.anchorMin = r.anchorMax = anchor; r.pivot = new Vector2(0, 0.5f); r.anchoredPosition = pos; r.sizeDelta = new Vector2(width, 1.5f);
+            Diamond(parent, anchor, pos + new Vector2(width + 10, 0), 7, Gold);
+        }
+
+        Text Label(Transform parent, string text, int size, Color c, TextAnchor align, Font f = null)
         {
             var r = Rect(parent, "Text"); var t = r.gameObject.AddComponent<Text>();
-            t.font = font; t.text = text; t.fontSize = size; t.color = c; t.alignment = align; t.raycastTarget = false;
+            t.font = f ? f : BodyFont; t.text = text; t.fontSize = size; t.color = c; t.alignment = align; t.raycastTarget = false;
             t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow; t.lineSpacing = 1.1f;
             return t;
         }
 
-        void Button(Transform parent, string text, Vector2 anchor, UnityEngine.Events.UnityAction onClick)
+        /// <summary>A text button: ink at rest; on hover it turns gold, slides right and shows a diamond marker.</summary>
+        void MenuItem(Transform parent, string text, Vector2 pos, UnityEngine.Events.UnityAction onClick, Vector2? anchor = null, bool centered = false)
         {
             var bg = Img(parent, "Button", new Color(1, 1, 1, 0f));
-            var r = bg.rectTransform; r.anchorMin = r.anchorMax = anchor; r.pivot = new Vector2(0, 0.5f); r.sizeDelta = new Vector2(560, 62);
-            var b = bg.gameObject.AddComponent<Button>();
-            var colors = b.colors; colors.normalColor = new Color(1, 1, 1, 0f); colors.highlightedColor = new Color(0.86f, 0.68f, 0.36f, 0.22f);
-            colors.pressedColor = new Color(0.86f, 0.68f, 0.36f, 0.4f); colors.selectedColor = colors.normalColor; b.colors = colors;
-            b.onClick.AddListener(onClick);
-            var t = Label(r, text, 38, Ink, TextAnchor.MiddleLeft); Inset(t.rectTransform, 22, 0, 10, 0);
+            var r = bg.rectTransform; r.anchorMin = r.anchorMax = anchor ?? new Vector2(0, 0.5f); r.pivot = centered ? new Vector2(0.5f, 0.5f) : new Vector2(0, 0.5f);
+            r.sizeDelta = new Vector2(centered ? 460 : 560, 64); r.anchoredPosition = pos;
+            var b = bg.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None; b.onClick.AddListener(onClick);
+            var holder = Rect(r, "Holder"); Stretch(holder);
+            var t = Label(holder, text, 44, Ink, centered ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft, TitleFont); Inset(t.rectTransform, centered ? 0 : 26, 0, 0, 0);
+            var mark = Img(holder, "Mark", Gold); mark.raycastTarget = false;
+            var mr = mark.rectTransform; mr.anchorMin = mr.anchorMax = new Vector2(centered ? 0.5f : 0f, 0.5f); mr.sizeDelta = new Vector2(10, 10);
+            mr.anchoredPosition = centered ? new Vector2(-t.preferredWidth * 0.5f - 26, 0) : new Vector2(6, 0); mr.localRotation = Quaternion.Euler(0, 0, 45);
+            bg.gameObject.AddComponent<HoverFx>().Init(t, Gold, Ink, !centered, mark);
         }
 
         static void Stretch(RectTransform r) { r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero; }
-        static void Place(RectTransform r, Vector2 anchor, Vector2 size) { r.anchorMin = r.anchorMax = anchor; r.pivot = new Vector2(anchor.x < 0.3f ? 0 : 0.5f, 0.5f); r.sizeDelta = size; r.anchoredPosition = Vector2.zero; }
+        static void Place(RectTransform r, Vector2 anchor, Vector2 size) { r.anchorMin = r.anchorMax = anchor; r.pivot = new Vector2(anchor.x < 0.3f ? 0 : 0.5f, anchor.y <= 0f ? 0f : 0.5f); r.sizeDelta = size; r.anchoredPosition = Vector2.zero; }
         static void Corner(RectTransform r, Vector2 anchor, Vector2 pos, Vector2 size) { r.anchorMin = r.anchorMax = r.pivot = anchor; r.anchoredPosition = pos; r.sizeDelta = size; }
         static void Inset(RectTransform r, float l, float t, float rr, float b) { r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = new Vector2(l, b); r.offsetMax = new Vector2(-rr, -t); }
+    }
+
+    /// <summary>Hover and keyboard-select feedback for code-built buttons.</summary>
+    public class HoverFx : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
+    {
+        Text label; Color on, off; bool slide; Image mark; Transform holder;
+
+        public void Init(Text t, Color hover, Color rest, bool slideRight, Image marker)
+        {
+            label = t; on = hover; off = rest; slide = slideRight; mark = marker; holder = t.transform.parent;
+            label.color = off; if (mark) mark.color = new Color(on.r, on.g, on.b, 0f);
+        }
+
+        void OnDisable() { if (label) Set(false, true); }
+        public void OnPointerEnter(PointerEventData e) => Set(true);
+        public void OnPointerExit(PointerEventData e) => Set(false);
+        public void OnSelect(BaseEventData e) => Set(true);
+        public void OnDeselect(BaseEventData e) => Set(false);
+
+        void Set(bool hot, bool instant = false)
+        {
+            Tween.StopAll(label); if (holder) Tween.StopAll(holder); if (mark) Tween.StopAll(mark);
+            if (instant)
+            {
+                label.color = hot ? on : off; if (slide && holder) holder.localPosition = Vector3.zero;
+                if (mark) mark.color = new Color(on.r, on.g, on.b, 0f); return;
+            }
+            Tween.Color(label, hot ? on : off, 0.18f, useUnscaledTime: true);
+            if (slide && holder) Tween.LocalPositionX(holder, hot ? 14f : 0f, 0.18f, Ease.OutQuad, useUnscaledTime: true);
+            if (mark) Tween.Alpha(mark, hot ? 1f : 0f, 0.18f, useUnscaledTime: true);
+        }
     }
 }
