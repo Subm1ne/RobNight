@@ -113,7 +113,7 @@ namespace RobNight
             var pistol = gm.Player ? gm.Player.GetComponent<Pistol>() : null;
             string q = FocusVision.Active ? "<color=#F2AD33>LISTENING</color>" : FocusVision.Cooldown01 > 0f ? $"recovering {Mathf.CeilToInt(FocusVision.Cooldown01 * 16f)}s" : "ready";
             gearText.supportRichText = true;
-            gearText.text = (pistol ? $"PISTOL  {new string('|', pistol.Ammo)}{new string('.', Mathf.Max(0, 3 - pistol.Ammo))}   (left mouse)\n" : "") + $"Q  LISTEN  {q}";
+            gearText.text = (pistol ? $"PISTOL  {new string('|', pistol.Ammo)}{new string('.', Mathf.Max(0, 3 - pistol.Ammo))}   (LMB shoot, RMB aim)\n" : "") + $"Q  LISTEN  {q}";
 
             Triggers(gm);
             UpdateTips();
@@ -131,7 +131,7 @@ namespace RobNight
             if (investigate) Tip("inv", "HE IS COMING TO LOOK", "The guard stops, stares, then walks to where he saw or heard you. Move away quietly, do not run.");
             if (chase) Tip("chase", "YOU'VE BEEN SPOTTED", "Run, break line of sight around a corner and keep moving. He gives up after a few seconds without seeing you.");
             if (t > 25f) Tip("listen", "LISTEN (Q)", "Press Q to listen: guards nearby show through walls for a few seconds. Then you need a moment before you can do it again.");
-            if (cameras != null) foreach (var c in cameras) if (c && c.Heat > 0.05f) { Tip("cam", "CAMERA", "Stay in its light cone too long and the alarm goes off. Wait until it sweeps away, or shoot it (left mouse) to break it. The kitchen window and the drainpipe avoid the back door."); break; }
+            if (cameras != null) foreach (var c in cameras) if (c && c.Heat > 0.05f) { Tip("cam", "CAMERA", "The blue patch on the floor is what it sees right now; it turns red as it fills up. Stay in it too long and the alarm goes off. Wait until it sweeps away, or shoot it (left mouse) to break it. The kitchen window and the drainpipe avoid the back door."); break; }
         }
 
         void UpdateTips()

@@ -55,7 +55,7 @@ namespace RobNight
                 shake = Mathf.MoveTowards(shake, 0f, dt * 1.8f);
                 float s = shake * shake * 0.06f;
                 camT.localPosition = new Vector3((Mathf.PerlinNoise(Time.time * 25f, 0f) - 0.5f) * s, (Mathf.PerlinNoise(0f, Time.time * 25f) - 0.5f) * s, 0f);
-                if (cam && baseFov > 0f) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, GameSettings.Fov + (gm.Player.Running && playing ? 6f : 0f), dt * 6f);
+                if (cam && baseFov > 0f) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, GameSettings.Fov + (gm.Player.Running && playing ? 6f : 0f) - Pistol.Aim * 24f, dt * 10f);
             }
         }
     }

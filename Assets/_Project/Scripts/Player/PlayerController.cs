@@ -50,7 +50,7 @@ namespace RobNight
             if (kb == null || mouse == null) return;
 
             // look
-            var md = mouse.delta.ReadValue() * MouseSensitivity * GameSettings.MouseScale;
+            var md = mouse.delta.ReadValue() * MouseSensitivity * GameSettings.MouseScale * (1f - Pistol.Aim * 0.45f);
             if (hideSpot != null)
             {
                 // peeking out of the hiding place: limited look, E leaves
@@ -79,7 +79,7 @@ namespace RobNight
             if (kb.dKey.isPressed) input.x += 1; if (kb.aKey.isPressed) input.x -= 1;
             input = Vector2.ClampMagnitude(input, 1f);
             Running = kb.leftShiftKey.isPressed && input.y > 0.1f && !Crouching;
-            float target = Crouching ? CrouchSpeed : Running ? RunSpeed : WalkSpeed;
+            float target = (Crouching ? CrouchSpeed : Running ? RunSpeed : WalkSpeed) * (1f - Pistol.Aim * 0.35f);
             var wish = (transform.right * input.x + transform.forward * input.y) * target;
             // quick start, near-instant stop: letting go of the keys must not leave the thief drifting
             planar = Vector3.MoveTowards(planar, wish, (wish.sqrMagnitude > planar.sqrMagnitude ? 22f : 60f) * Time.deltaTime);

@@ -37004,6 +37004,7 @@ MonoBehaviour:
   CrouchHeight: 1.05
   Gravity: -20
   MouseSensitivity: 0.1
+  JumpHeight: 1
 --- !u!4 &1603554660
 Transform:
   m_ObjectHideFlags: 0
@@ -37097,8 +37098,18 @@ MonoBehaviour:
   HiddenParts:
   - Magazine
   - Bullet
+  HandsPrefab: {fileID: 2113642497015149370, guid: af8e4dfd103bc8745811d0ab7eb41228, type: 3}
+  HandsScale: 0.6
+  HandsRoot: {x: 0, y: -0.2, z: 0}
+  GripRPos: {x: 0, y: -0.08, z: -0.08}
+  GripREuler: {x: -22, y: 0, z: -90}
+  GripLPos: {x: -0.04, y: -0.09, z: -0.05}
+  GripLEuler: {x: -17, y: 11, z: 90}
   SuppressorPos: {x: 0, y: 0.022, z: 0.16}
   MuzzlePos: {x: 0, y: 0.022, z: 0.26}
+  HipPos: {x: 0.12, y: -0.1, z: 0.22}
+  HipEuler: {x: 0, y: -4, z: 0}
+  AdsPos: {x: 0, y: -0.023, z: 0.2}
 --- !u!1 &1605973504
 GameObject:
   m_ObjectHideFlags: 0

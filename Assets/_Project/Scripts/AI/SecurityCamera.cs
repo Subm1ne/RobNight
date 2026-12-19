@@ -20,6 +20,7 @@ namespace RobNight
             cone = go.AddComponent<Light>();
             cone.type = LightType.Spot; cone.range = Range; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.6f;
             cone.intensity = 2.2f; cone.color = Idle; cone.shadows = LightShadows.None;
+            if (!GetComponent<CameraFootprint>()) gameObject.AddComponent<CameraFootprint>();
         }
 
         void Update()

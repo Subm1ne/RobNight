@@ -155,7 +155,7 @@ namespace RobNight
                 "Code and mansion modelling written with AI assistance (Claude, Anthropic); see the project report and prompt log.\n\n" +
                 "<color=#D6AB61>ART</color>\nFurniture, props and textures: Poly Haven (CC0), polyhaven.com\n" +
                 "Guards: Bodyguards and Police officer models; guard animations: Apocalypse FREE by ithappy\n" +
-                "Trees: Big Oak Tree FREE (ALP) and European Forests - Realistic Trees; pistol: SSG226 by Poly Bebop (all Unity Asset Store EULA)\n" +
+                "Trees: Big Oak Tree FREE (ALP) and European Forests - Realistic Trees; pistol: SSG226 by Poly Bebop; hands: mid/high poly rigged weapons pack (all Unity Asset Store EULA)\n" +
                 "Fonts: Old Standard TT (Alexey Kryukov) and IM FELL English SC (Igino Marini), SIL Open Font License\n\n" +
                 "<color=#D6AB61>SOUND AND MUSIC</color> (free packs, Unity Asset Store EULA)\n" +
                 "Atmospheric Horror Music by Evan Moxie Kitchener  ·  Dynamic Music  ·  Horror Music Free Starter Kit  ·  Ultimate Horror Collection  ·  " +
@@ -298,7 +298,7 @@ namespace RobNight
 
             toastText = Label(hud, "", 30, Ink, TextAnchor.MiddleCenter, ItalicFont); Corner(toastText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 230), new Vector2(1600, 60));
             toastText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
-            hintText = Label(hud, "WASD move   ·   Shift run   ·   Space jump   ·   C crouch   ·   E steal / hide / climb   ·   LMB pistol   ·   Q listen   ·   Tab controls   ·   Esc pause",
+            hintText = Label(hud, "WASD move   ·   Shift run   ·   Space jump   ·   C crouch   ·   E steal / hide / climb   ·   LMB shoot   ·   RMB aim   ·   Q listen   ·   Tab controls   ·   Esc pause",
                 21, Dim, TextAnchor.LowerCenter);
             Corner(hintText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1500, 34));
         }
