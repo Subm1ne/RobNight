@@ -18342,6 +18342,7 @@ GameObject:
   - component: {fileID: 888829355}
   - component: {fileID: 888829354}
   - component: {fileID: 888829353}
+  - component: {fileID: 888829358}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -18421,6 +18422,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &888829358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888829352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b25cc7c891b85a4c885cefe7b578f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.StealthHUD
 --- !u!1 &897537477
 GameObject:
   m_ObjectHideFlags: 0
@@ -32384,6 +32397,7 @@ GameObject:
   - component: {fileID: 1603554661}
   - component: {fileID: 1603554659}
   - component: {fileID: 1603554658}
+  - component: {fileID: 1603554662}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -32432,8 +32446,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1603554657}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.44, z: -24}
+  m_LocalRotation: {x: 0, y: 0.1736482, z: 0, w: 0.9848078}
+  m_LocalPosition: {x: -16, y: -0.49, z: -36}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -32465,6 +32479,19 @@ CharacterController:
   m_SkinWidth: 0.04
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.875, z: 0}
+--- !u!114 &1603554662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603554657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2e41cde441c2f440bcaf6acd860b852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.LightMeter
+  FullBright: 8
 --- !u!1001 &1607598240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37925,6 +37952,14 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 607507fdb8a4e804789cff1ec51de6ce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -866608393580018930, guid: 607507fdb8a4e804789cff1ec51de6ce, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -866608393580018930, guid: 607507fdb8a4e804789cff1ec51de6ce, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -27
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 607507fdb8a4e804789cff1ec51de6ce, type: 3}
       propertyPath: m_Name
@@ -43928,6 +43963,14 @@ PrefabInstance:
     - target: {fileID: 658982764222062647, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
       propertyPath: m_Name
       value: PF_Mansion
+      objectReference: {fileID: 0}
+    - target: {fileID: 3955823999916568888, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -16
+      objectReference: {fileID: 0}
+    - target: {fileID: 3955823999916568888, guid: add2fb686a5bdf341a3897a2c213db1d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -36
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

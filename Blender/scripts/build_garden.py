@@ -247,7 +247,7 @@ for x, y in ((-6.2, 10.4), (6.2, 10.4)): light("Flood", x, y, 3.2)
 for x in (-20.6, 20.6): light("Flood", x, 0.0, 3.2)
 
 # patrol hints for guards outside
-for i, (x, y) in enumerate([(0, -27), (-26, -24), (-26, 13), (0, 22), (26, 13), (26, -24)]):
+for i, (x, y) in enumerate([(0, -27), (-26, -24), (-26, 13), (-6, 27), (26, 13), (26, -24)]):
     anchor(f"Patrol_Garden_{i:02d}", x, y, GZ)
 
 # ---------------------------------------------------------------- export

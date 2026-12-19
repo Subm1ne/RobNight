@@ -34,6 +34,7 @@ namespace RobNight
         public int BluffsLost { get; set; }
         public bool Alarm => Time.time < alarmUntil;
         public string CaughtBy { get; private set; }
+        public float RunStartTime { get; private set; }
 
         public event Action<GameState> StateChanged;
         public event Action<string> Toast;
@@ -95,7 +96,7 @@ namespace RobNight
         {
             MenuCamera.gameObject.SetActive(false);
             Player.gameObject.SetActive(true);
-            TimeLeft = NightSeconds; Elapsed = 0f;
+            TimeLeft = NightSeconds; Elapsed = 0f; RunStartTime = Time.time;
             SetState(GameState.Playing);
         }
 

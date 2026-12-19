@@ -16,7 +16,7 @@ namespace RobNight
 
         public string GuardName = "Guard";
         public Transform[] Route;
-        public float ViewDistance = 15f, ViewAngle = 110f;
+        public float ViewDistance = 14f, ViewAngle = 100f;
         public float WalkSpeed = 1.5f, InvestigateSpeed = 2.3f, ChaseSpeed = 4.4f;
         public float CatchDistance = 1.25f;
 
@@ -28,7 +28,7 @@ namespace RobNight
         NavMeshAgent agent;
         Animator anim;
         int routeIndex;
-        float waitTimer, lostTimer, searchTimer, visionTimer, ignoreUntil, lookYaw;
+        float waitTimer, lostTimer, searchTimer, visionTimer, ignoreUntil, lookYaw, noticeTimer;
         Vector3 lastKnown;
         static readonly int SpeedHash = Animator.StringToHash("Speed");
 
@@ -71,9 +71,10 @@ namespace RobNight
             if (!p || !p.gameObject.activeInHierarchy) return false;
             var eye = transform.position + Vector3.up * 1.65f;
             var to = p.ChestPosition - eye; distance = to.magnitude;
-            float range = ViewDistance * (p.Crouching ? 0.65f : 1f) * (GameManager.I.Alarm ? 1.25f : 1f);
+            // shadows and crouching shrink how far a guard can pick you out; an alarm sharpens everyone
+            float range = ViewDistance * GameSettings.SightScale * Mathf.Lerp(0.45f, 1f, LightMeter.Level) * (p.Crouching ? 0.7f : 1f) * (GameManager.I.Alarm ? 1.25f : 1f);
             if (distance > range) return false;
-            bool close = distance < 1.8f;                       // a guard notices someone brushing past him
+            bool close = distance < 1.5f;                       // a guard notices someone brushing past him
             if (!close && Vector3.Angle(transform.forward, to) > ViewAngle * 0.5f) return false;
             return Clear(eye, p.ChestPosition, p) || Clear(eye, p.HeadPosition, p);
         }
@@ -86,17 +87,19 @@ namespace RobNight
 
         void UpdateSuspicion(GameManager gm)
         {
-            if (SeesPlayer && Time.time >= ignoreUntil)
+            if (SeesPlayer && Time.time >= ignoreUntil && Time.time >= gm.RunStartTime + 4f)
             {
                 var p = gm.Player;
                 float d = Vector3.Distance(transform.position, p.transform.position);
-                float rate = Mathf.Lerp(2.6f, 0.45f, d / ViewDistance) * (p.Crouching ? 0.55f : 1f) * (p.Running ? 1.5f : 1f) * (gm.Alarm ? 1.6f : 1f);
-                Suspicion = d < 2.2f ? 1f : Mathf.Min(1f, Suspicion + rate * Time.deltaTime);
+                // close, lit, standing, running = fast; far, dark, crouched = slow (see the How to play page)
+                float rate = Mathf.Lerp(1.0f, 0.18f, d / ViewDistance) * LightMeter.Exposure * GameSettings.AwarenessScale
+                             * (p.Crouching ? 0.6f : 1f) * (p.Running ? 1.4f : 1f) * (gm.Alarm ? 1.5f : 1f);
+                Suspicion = d < 1.3f ? 1f : Mathf.Min(1f, Suspicion + rate * Time.deltaTime);
                 lastKnown = p.transform.position;
                 if (State == GuardState.Patrol && Suspicion >= 0.3f) BeginInvestigate(lastKnown);
                 if (Suspicion >= 1f && (State == GuardState.Patrol || State == GuardState.Investigate || State == GuardState.Search)) Confront();
             }
-            else if (State != GuardState.Chase) Suspicion = Mathf.Max(0f, Suspicion - 0.1f * Time.deltaTime);
+            else if (State != GuardState.Chase) Suspicion = Mathf.Max(0f, Suspicion - (State == GuardState.Patrol ? 0.2f : 0.12f) * Time.deltaTime);
         }
 
         void OnNoise(Vector3 at, float radius)
@@ -133,12 +136,20 @@ namespace RobNight
         {
             bool fresh = State != GuardState.Investigate;
             State = GuardState.Investigate; lastKnown = at; searchTimer = 0f;
-            agent.speed = InvestigateSpeed; agent.SetDestination(at);
+            agent.speed = InvestigateSpeed;
+            // a fresh noticing first stops and stares for a moment: the thief's window to slip away
+            if (fresh) { noticeTimer = 1.4f; agent.ResetPath(); } else agent.SetDestination(at);
             if (fresh && GameManager.I.State == GameState.Playing && Near(14f)) GameManager.I.Say($"{GuardName}: \"Hm? What was that?\"");
         }
 
         void Investigate()
         {
+            if (noticeTimer > 0f)
+            {
+                noticeTimer -= Time.deltaTime; FaceTowards(lastKnown);
+                if (noticeTimer <= 0f) agent.SetDestination(lastKnown);
+                return;
+            }
             if (agent.pathPending || agent.remainingDistance > 0.8f) return;
             searchTimer += Time.deltaTime; LookAround(70f);
             if (searchTimer > 4f) ReturnToPatrol();
@@ -224,6 +235,12 @@ namespace RobNight
         {
             lookYaw += Time.deltaTime * 40f;
             transform.Rotate(0f, Mathf.Sin(lookYaw * Mathf.Deg2Rad * 2f) * amplitude * Time.deltaTime * 0.8f, 0f);
+        }
+
+        void FaceTowards(Vector3 at)
+        {
+            var d = at - transform.position; d.y = 0f;
+            if (d.sqrMagnitude > 0.01f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(d), 240f * Time.deltaTime);
         }
 
         void FacePlayer()

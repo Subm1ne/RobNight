@@ -53,7 +53,8 @@ namespace RobNight
             Running = kb.leftShiftKey.isPressed && input.y > 0.1f && !Crouching;
             float target = Crouching ? CrouchSpeed : Running ? RunSpeed : WalkSpeed;
             var wish = (transform.right * input.x + transform.forward * input.y) * target;
-            planar = Vector3.MoveTowards(planar, wish, (wish.sqrMagnitude > planar.sqrMagnitude ? 18f : 24f) * Time.deltaTime);
+            // quick start, near-instant stop: letting go of the keys must not leave the thief drifting
+            planar = Vector3.MoveTowards(planar, wish, (wish.sqrMagnitude > planar.sqrMagnitude ? 22f : 60f) * Time.deltaTime);
 
             if (cc.isGrounded && yVelocity < 0f) yVelocity = -2f;
             yVelocity += Gravity * Time.deltaTime;

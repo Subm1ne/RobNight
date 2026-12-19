@@ -410,7 +410,7 @@ for r, (x0, y0, x1, y1, f) in ROOMS.items():
     anchor(f"Anchor_Room_{r}", ((x0 + x1) / 2, cy, f * H + 0.05))
 for i, (room, (x, y)) in enumerate(VALUABLES, 1):
     anchor(f"Valuable_Slot_{i:02d}", (x, y, ROOMS[room][4] * H + 0.05))
-anchor("Anchor_PlayerStart", (0, 24, GROUND_Z + 0.05))
+anchor("Anchor_PlayerStart", (16, 36, GROUND_Z + 0.05))  # back-garden corner, out of the patrol line
 anchor("Anchor_Exit", (0, 24, GROUND_Z + 0.05))
 anchor("Anchor_BackDoor", (0, 11.2, 0.05))
 anchor("Anchor_FrontDoor", (0, -13.6, 0.05))

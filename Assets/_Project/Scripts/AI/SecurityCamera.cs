@@ -6,7 +6,7 @@ namespace RobNight
 {
     public class SecurityCamera : MonoBehaviour
     {
-        public float SweepAngle = 35f, SweepSpeed = 0.35f, Range = 13f, ConeAngle = 46f, Tilt = 32f, DetectSeconds = 1.0f;
+        public float SweepAngle = 35f, SweepSpeed = 0.35f, Range = 13f, ConeAngle = 46f, Tilt = 32f, DetectSeconds = 1.6f;
         public float BaseYaw;
         Light cone;
         float seen, cooldown, phase;
@@ -28,7 +28,7 @@ namespace RobNight
             var gm = GameManager.I;
             if (gm == null || gm.State != GameState.Playing) return;
             cooldown -= Time.deltaTime;
-            if (Sees(gm.Player)) seen += Time.deltaTime; else seen = Mathf.Max(0f, seen - Time.deltaTime * 0.5f);
+            if (Sees(gm.Player)) seen += Time.deltaTime * GameSettings.AwarenessScale * LightMeter.Exposure; else seen = Mathf.Max(0f, seen - Time.deltaTime * 0.5f);
             float heat = Mathf.Clamp01(seen / DetectSeconds);
             cone.color = Color.Lerp(Idle, Hot, gm.Alarm ? 1f : heat);
             if (seen >= DetectSeconds && cooldown <= 0f)
@@ -37,6 +37,9 @@ namespace RobNight
                 gm.RaiseAlarm(gm.Player.transform.position);
             }
         }
+
+        /// <summary>0..1 how close this camera is to raising the alarm (HUD markers).</summary>
+        public float Heat => Mathf.Clamp01(seen / DetectSeconds);
 
         bool Sees(PlayerController p)
         {
