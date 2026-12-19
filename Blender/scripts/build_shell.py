@@ -1,261 +1,454 @@
-# Written with Claude: assembles the Rob Night mansion shell from kit.py pieces, checks the layout,
-# exports Mansion_Shell.fbx and renders night previews (exterior + grand hall).
-# World: X east, Y north (back), Z up; front facade faces -Y. Origin = grand hall centre, ground floor.
-import math, os, random, sys
+# Written with Claude: assembles the Rob Night mansion shell (v2: 40 x 25 m, 20 rooms on two floors, octagonal
+# turret, front porch with balcony, back portico, dormers, chimneys, quoins, window hoods, interior trims) from
+# kit.py pieces, checks the layout and exports Mansion_Shell.fbx.
+# World: X east, Y north (back), Z up; front facade faces -Y. Origin = grand hall front centre, ground floor level.
+import math, os, random, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import importlib, kit; importlib.reload(kit)
-import bpy
-from mathutils import Vector
+import bmesh, bpy
+from mathutils import Matrix, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 EXPORT = os.path.join(ROOT, "Blender", "export", "Mansion_Shell.fbx")
 UNITY_DST = os.path.join(ROOT, "Assets", "_Project", "Art", "Models", "Mansion", "Mansion_Shell.fbx")
-PREV = os.path.join(ROOT, "Blender", "previews")
 random.seed(7)
 
-H = 3.6            # floor-to-floor
-SLAB = 0.2         # floor slab thickness (upper floor slab spans z = H - SLAB .. H)
-EXT_T = 0.3        # exterior wall thickness
-INT_T = 0.2        # interior wall thickness
-DOOR_W, DOOR_H = 1.2, 2.4
+H = 3.96                 # floor-to-floor = 22 risers of 0.18
+SLAB = 0.2               # upper floor slab spans z = H - SLAB .. H
+EXT_T, INT_T = 0.3, 0.2
+STEP_R, STEP_T = 0.18, 0.28
+NSTEP = round(H / STEP_R)
+GROUND_Z = -0.54         # garden level, three risers below the ground floor
+DOOR_W, DOOR_H = 1.2, 2.5
+GALLERY_Y = 3.0          # front edge of the upper gallery; the stairs land here
 
-# ---------------------------------------------------------------- rooms (x0, y0, x1, y1, floor)
+# ---------------------------------------------------------------- rooms: name -> (x0, y0, x1, y1, floor)
 ROOMS = {
-    "Hall":    (-5, -8, 5, 4, 0),
-    "Dining":  (-13, -8, -5, 0, 0),
-    "Library": (-13, 0, -5, 8, 0),
-    "Salon":   (5, -8, 13, 0, 0),
-    "Kitchen": (5, 0, 13, 8, 0),
-    "Service": (-5, 4, 5, 8, 0),
-    "Gallery": (-5, 1.6, 5, 4, 1),
-    "Bedroom": (-13, -8, -5, 4, 1),
-    "Office":  (5, -8, 13, 4, 1),
-    "Corridor": (-13, 4, 13, 8, 1),
+    "Hall": (-6, -10, 6, 6, 0), "Service": (-6, 6, 6, 10, 0),
+    "Salon": (-20, -10, -12, 0, 0), "Parlor": (-12, -10, -6, 0, 0), "Library": (-20, 0, -12, 10, 0), "Billiard": (-12, 0, -6, 10, 0),
+    "Dining": (12, -10, 20, 0, 0), "Lounge": (6, -10, 12, 0, 0), "Kitchen": (12, 0, 20, 10, 0), "Security": (6, 0, 12, 10, 0),
+    "HallVoid": (-6, -10, 6, GALLERY_Y, 1), "Gallery": (-6, GALLERY_Y, 6, 6, 1), "Corridor": (-20, 6, 20, 10, 1),
+    "MasterBedroom": (-20, -10, -12, 0, 1), "Dressing": (-12, -10, -6, 0, 1), "GuestWest": (-20, 0, -12, 6, 1), "Trophy": (-12, 0, -6, 6, 1),
+    "Office": (12, -10, 20, 0, 1), "ArtRoom": (6, -10, 12, 0, 1), "GuestEast": (12, 0, 20, 6, 1), "Study": (6, 0, 12, 6, 1),
 }
-# doors between rooms: (roomA, roomB) -> used for the exit-count check
-LINKS = [("Hall", "Dining"), ("Hall", "Salon"), ("Hall", "Service"), ("Dining", "Library"), ("Library", "Service"),
-         ("Salon", "Kitchen"), ("Kitchen", "Service"), ("Hall", "Gallery"), ("Gallery", "Bedroom"), ("Gallery", "Office"),
-         ("Gallery", "Corridor"), ("Corridor", "Bedroom"), ("Corridor", "Office")]
-VALUABLES = [("Dining", (-9, -4, 0)), ("Library", (-11.5, 6.5, 0)), ("Salon", (11.5, -6.5, 0)),
-             ("Bedroom", (-11.5, -6, H)), ("Office", (11.5, 2.5, H)), ("Gallery", (0, 3.6, H))]
+VOIDS = {"HallVoid"}
+# turret bay (west) = front half of an octagon centred on the front wall
+OCT_C, OCT_R = (-16.0, -10.0), 3.25
+OCT_A, OCT_S = OCT_R * math.cos(math.pi / 8), OCT_R * math.sin(math.pi / 8)
+def oct_v(k):  # vertex k of the full octagon (angles 22.5 + 45k degrees)
+    a = math.pi / 8 + k * math.pi / 4
+    return (OCT_C[0] + OCT_R * math.cos(a), OCT_C[1] + OCT_R * math.sin(a))
+BAY = [(OCT_C[0] - OCT_A, -10.0), oct_v(4), oct_v(5), oct_v(6), oct_v(7), (OCT_C[0] + OCT_A, -10.0)]
+EXTENSIONS = {  # floor area outside the main rectangle, by room (bounding boxes for lookups)
+    "Hall": [(-5, -12, 5, -10)], "HallVoid": [(-5, -12, 5, -10)],
+    "Salon": [(-19.1, -13.1, -12.9, -10)], "MasterBedroom": [(-19.1, -13.1, -12.9, -10)],
+    "Dining": [(13, -12, 19, -10)], "Office": [(13, -12, 19, -10)],
+}
+LINKS = [("Hall", "Parlor"), ("Hall", "Lounge"), ("Hall", "Service"), ("Parlor", "Salon"), ("Salon", "Library"), ("Parlor", "Billiard"),
+         ("Library", "Billiard"), ("Billiard", "Service"), ("Lounge", "Dining"), ("Dining", "Kitchen"), ("Lounge", "Security"),
+         ("Security", "Kitchen"), ("Security", "Service"),
+         ("Gallery", "Trophy"), ("Gallery", "Study"), ("Gallery", "Corridor"), ("MasterBedroom", "Dressing"), ("MasterBedroom", "GuestWest"),
+         ("Dressing", "Trophy"), ("GuestWest", "Corridor"), ("Trophy", "Corridor"), ("GuestWest", "Trophy"),
+         ("Office", "ArtRoom"), ("Office", "GuestEast"), ("ArtRoom", "Study"), ("GuestEast", "Corridor"), ("Study", "Corridor"), ("GuestEast", "Study")]
+LINKSET = {frozenset(l) for l in LINKS}
+VALUABLES = [("Salon", (-17.0, -6.0)), ("Library", (-18.5, 8.5)), ("Dining", (16.0, -4.0)), ("Billiard", (-9.0, 8.5)),
+             ("MasterBedroom", (-18.5, -7.0)), ("Office", (17.5, -7.5)), ("ArtRoom", (9.0, -8.5)), ("Trophy", (-9.0, 4.5))]
 
-built = {"ext": [], "int_g": [], "int_u": [], "trim": [], "windows": [], "doors": [], "floors_g": [], "floors_u": [],
-         "ceil": [], "roof": [], "stairs": [], "gallery": [], "deco": []}
+# per-room look: wall paint, trim material, wainscot height (0 = none), wainscot material, floor
+WOOD, WHITE = "M_WoodDark", "M_TrimWhite"
+STYLE = {
+    "Hall": ("M_Wallpaper", WOOD, 2.4, WOOD, "M_Marble"), "HallVoid": ("M_Wallpaper", WOOD, 0, WOOD, None),
+    "Gallery": ("M_Wallpaper", WOOD, 1.0, WOOD, "M_FloorParquet"), "Service": ("M_PlasterCream", WOOD, 0, WOOD, "M_FloorParquet"),
+    "Salon": ("M_PlasterSage", WHITE, 1.0, WHITE, "M_FloorHerringbone"), "Parlor": ("M_Wallpaper", WOOD, 1.0, WOOD, "M_FloorHerringbone"),
+    "Library": (WOOD, WOOD, 0, WOOD, "M_FloorParquet"), "Billiard": ("M_PlasterGreen", WOOD, 1.2, WOOD, "M_FloorParquet"),
+    "Dining": ("M_Wallpaper", WOOD, 1.1, WOOD, "M_FloorHerringbone"), "Lounge": ("M_PlasterCream", WHITE, 1.0, WHITE, "M_FloorHerringbone"),
+    "Kitchen": (WHITE, WHITE, 0, WHITE, "M_Marble"), "Security": ("M_PlasterCream", WHITE, 0, WHITE, "M_FloorParquet"),
+    "Corridor": ("M_Wallpaper", WOOD, 1.0, WOOD, "M_FloorParquet"), "MasterBedroom": ("M_PlasterBlue", WHITE, 1.0, WHITE, "M_Carpet"),
+    "Dressing": ("M_PlasterCream", WHITE, 0, WHITE, "M_Carpet"), "GuestWest": ("M_PlasterSage", WHITE, 0, WHITE, "M_FloorParquet"),
+    "Trophy": (WOOD, WOOD, 0, WOOD, "M_FloorParquet"), "Office": ("M_PlasterGreen", WOOD, 1.2, WOOD, "M_FloorParquet"),
+    "ArtRoom": ("M_Wallpaper", WHITE, 1.0, WHITE, "M_FloorHerringbone"), "GuestEast": ("M_PlasterBlue", WHITE, 0, WHITE, "M_Carpet"),
+    "Study": ("M_PlasterGreen", WOOD, 1.0, WOOD, "M_FloorParquet"),
+}
+
+built = {k: [] for k in ("ext", "int_g", "int_u", "floors_g", "floors_u", "ceil", "roof", "trim", "windows", "doors",
+                         "stairs", "gallery", "hall", "porch", "foundation", "turret")}
 
 
-def seg(p0, p1, z0, h, thick, openings, face, back, centred=False, name="Wall"):
-    """Wall from p0 to p1 (axis aligned). Interior (back face) is to the LEFT of travel direction.
-    openings: (kind, offset_from_p0, sill, w, h)."""
-    p0, p1 = Vector((p0[0], p0[1], 0)), Vector((p1[0], p1[1], 0))
-    L = (p1 - p0).length
-    ob = kit.wall(L, h, thick, openings, name, face, back)
-    ang = math.atan2(p1.y - p0.y, p1.x - p0.x)
-    ob.rotation_euler = (0, 0, ang)
-    left = Vector((-math.sin(ang), math.cos(ang), 0))
-    off = -left * (thick / 2) if centred else Vector((0, 0, 0))
-    ob.location = Vector((p0.x, p0.y, z0)) + off
-    return ob, ang, left
+class Boxes:
+    """Many small axis-aligned boxes collected into one bmesh per material (fast, few objects)."""
+    def __init__(self): self.bms = {}
+    def add(self, mat, x0, y0, z0, x1, y1, z1):
+        kit.add_box(self.bms.setdefault(mat, bmesh.new()), 0, x0, y0, z0, x1, y1, z1)
+    def build(self, name):
+        return kit.join([kit.new_obj(f"{name}_{m}", bm, [m]) for m, bm in self.bms.items()], name)
+
+INT_TRIM, FACADE = Boxes(), Boxes()
 
 
-def put_windows(p0, ang, left, z0, thick, openings, lit_chance=0.45, kind_override=None):
-    for kind, off, sill, w, h in openings:
+def room_at(x, y, floor):
+    for r, (x0, y0, x1, y1, f) in ROOMS.items():
+        if f == floor and x0 < x < x1 and y0 < y < y1: return r
+    for r, rects in EXTENSIONS.items():
+        if ROOMS[r][4] == floor and any(x0 < x < x1 and y0 < y < y1 for x0, y0, x1, y1 in rects): return r
+    return None
+
+
+def wbox(B, mat, p0, d, n, a0, a1, s0, s1, z0, z1):
+    """Box in wall coordinates: a along the wall, s along its left normal. Axis-aligned walls only."""
+    pts = [p0 + d * a + n * s for a in (a0, a1) for s in (s0, s1)]
+    B.add(mat, min(p.x for p in pts), min(p.y for p in pts), z0, max(p.x for p in pts), max(p.y for p in pts), z1)
+
+
+def runs(L, cuts):
+    cur, out = 0.0, []
+    for a, b in sorted(cuts) + [(L, L)]:
+        if a - cur > 0.03: out.append((cur, a))
+        cur = max(cur, b)
+    return out
+
+
+def dress_side(p0, d, n, L, z0, face, sig, openings, room, ceiling):
+    """Interior trims on one face of a wall: baseboard, crown, wainscot panelling, door and window casings."""
+    if room is None or room not in STYLE: return
+    _, trim, hw, wmat, _ = STYLE[room]
+    S = lambda depth: (face, face + sig * depth)
+    def cuts(zlo, zhi): return [(o, o + w) for k, o, sill, w, h in openings if sill < zhi and sill + h > zlo]
+    for a0, a1 in runs(L, cuts(0, 0.18)):
+        wbox(INT_TRIM, trim, p0, d, n, a0, a1, *S(0.025), z0, z0 + 0.18)
+    ct = ceiling
+    for a0, a1 in runs(L, cuts(ct - 0.26, ct)):
+        wbox(INT_TRIM, trim, p0, d, n, a0, a1, *S(0.11), z0 + ct - 0.15, z0 + ct)
+        wbox(INT_TRIM, trim, p0, d, n, a0, a1, *S(0.055), z0 + ct - 0.26, z0 + ct - 0.15)
+    if hw > 0:
+        for a0, a1 in runs(L, cuts(0.18, hw + 0.06)):
+            wbox(INT_TRIM, wmat, p0, d, n, a0, a1, *S(0.018), z0 + 0.18, z0 + hw)
+            wbox(INT_TRIM, wmat, p0, d, n, a0, a1, *S(0.045), z0 + hw, z0 + hw + 0.06)
+            k = max(1, round((a1 - a0) / 0.85))
+            for i in range(k + 1):
+                a = a0 + (a1 - a0) * i / k
+                wbox(INT_TRIM, wmat, p0, d, n, max(a0, a - 0.035), min(a1, a + 0.035), *S(0.032), z0 + 0.18, z0 + hw)
+        for kind, o, sill, w, h in openings:   # panel under low window sills
+            if kind == "window" and 0.3 < sill < hw:
+                wbox(INT_TRIM, wmat, p0, d, n, o, o + w, *S(0.018), z0 + 0.18, z0 + sill - 0.05)
+    for kind, o, sill, w, h in openings:
+        if kind == "door":
+            wbox(INT_TRIM, trim, p0, d, n, o - 0.1, o, *S(0.03), z0, z0 + h + 0.1)
+            wbox(INT_TRIM, trim, p0, d, n, o + w, o + w + 0.1, *S(0.03), z0, z0 + h + 0.1)
+            wbox(INT_TRIM, trim, p0, d, n, o - 0.14, o + w + 0.14, *S(0.045), z0 + h + 0.1, z0 + h + 0.22)
+        else:
+            wbox(INT_TRIM, trim, p0, d, n, o - 0.08, o + w + 0.08, face - sig * 0.1, face + sig * 0.06, z0 + sill - 0.05, z0 + sill)
+            wbox(INT_TRIM, trim, p0, d, n, o - 0.08, o, *S(0.025), z0 + sill, z0 + sill + h)
+            wbox(INT_TRIM, trim, p0, d, n, o + w, o + w + 0.08, *S(0.025), z0 + sill, z0 + sill + h)
+            wbox(INT_TRIM, trim, p0, d, n, o - 0.08, o + w + 0.08, *S(0.025), z0 + sill + h, z0 + sill + h + 0.08)
+
+
+def dress_facade(p0, d, n, z0, openings):
+    """Stone sills, white lintels and keystones on the outside face (s = 0, outside is -n)."""
+    for kind, o, sill, w, h in openings:
         if kind != "window": continue
-        d = Vector((math.cos(ang), math.sin(ang), 0))
-        c = Vector((p0[0], p0[1], 0)) + d * (off + w / 2) + left * ((thick - 0.12) / 2)
-        lit = random.random() < lit_chance
-        wk = kind_override or ("arched" if h >= 2.4 else "sash")
-        hh = h - (w / 2 if wk == "arched" else 0)
-        wob = kit.window_frame(w, hh, wk, "Win", lit=lit)
-        wob.location = (c.x, c.y, z0 + sill); wob.rotation_euler = (0, 0, ang)
+        wbox(FACADE, "M_StoneGrey", p0, d, n, o - 0.1, o + w + 0.1, -0.1, 0.06, z0 + sill - 0.1, z0 + sill)
+        top = z0 + sill + h
+        wbox(FACADE, WHITE, p0, d, n, o - 0.15, o + w + 0.15, -0.06, 0.0, top, top + 0.22)
+        m = o + w / 2
+        wbox(FACADE, WHITE, p0, d, n, m - 0.12, m + 0.12, -0.09, 0.0, top - 0.05, top + 0.3)
+
+
+def axis_aligned(d): return abs(d.x) < 1e-6 or abs(d.y) < 1e-6
+
+
+def wall_piece(p0, p1, z0, height, thick, openings, centred, kind):
+    """One straight wall. Picks per-side materials from the rooms either side, adds windows and trims."""
+    p0, p1 = Vector((p0[0], p0[1], 0)), Vector((p1[0], p1[1], 0))
+    L = (p1 - p0).length; d = (p1 - p0) / L; n = Vector((-d.y, d.x, 0))
+    floor = round(z0 / H)
+    mid = p0 + d * (L / 2)
+    left = room_at(*(mid + n * 0.5).xy, floor)
+    right = None if kind == "ext" else room_at(*(mid - n * 0.5).xy, floor)
+    lmat = STYLE[left][0] if left in STYLE else WHITE
+    rmat = "M_Brick" if kind == "ext" else (STYLE[right][0] if right in STYLE else WHITE)
+    ob = kit.wall(L, height, thick, openings, "Wall", rmat, lmat)
+    ob.rotation_euler = (0, 0, math.atan2(d.y, d.x))
+    ob.location = Vector((p0.x, p0.y, z0)) - (n * (thick / 2) if centred else Vector())
+    lface, rface = (thick / 2, -thick / 2) if centred else (thick, 0.0)
+    ceiling = (H - SLAB) if floor == 0 else H
+    if axis_aligned(d):
+        dress_side(p0, d, n, L, z0, lface, +1, openings, left, ceiling)
+        if kind == "ext": dress_facade(p0, d, n, z0, openings)
+        else: dress_side(p0, d, n, L, z0, rface, -1, openings, right, ceiling)
+    for k, o, sill, w, h in openings:
+        if k != "window": continue
+        c = p0 + d * (o + w / 2) + n * ((lface + rface) / 2 - 0.06)
+        arched = h >= 2.6
+        wob = kit.window_frame(w, h - (w / 2 if arched else 0), "arched" if arched else "sash", "Win", lit=random.random() < 0.4)
+        wob.location = (c.x, c.y, z0 + sill); wob.rotation_euler = ob.rotation_euler
         built["windows"].append(wob)
-
-
-def ext_wall(p0, p1, floor, openings, lit=0.45):
-    z0 = floor * H
-    ob, ang, left = seg(p0, p1, z0, H, EXT_T, openings, "M_Brick", "M_Wallpaper", name="ExtWall")
-    built["ext"].append(ob)
-    put_windows(p0, ang, left, z0, EXT_T, openings, lit)
     return ob
 
 
-def int_wall(p0, p1, floor, openings, face="M_Wallpaper", back="M_Wallpaper", height=H):
-    z0 = floor * H
-    ob, ang, left = seg(p0, p1, z0, height, INT_T, openings, face, back, centred=True, name="IntWall")
-    built["int_g" if floor == 0 else "int_u"].append(ob)
-    return ob
+def Wn(center, w=1.3, sill=0.85, h=2.3): return ("window", center - w / 2, sill, w, h)
+def Dr(center, w=DOOR_W, h=DOOR_H): return ("door", center - w / 2, 0.0, w, h)
 
 
-def W(off, sill=0.8, w=1.4, h=2.2):
-    return ("window", off, sill, w, h)
+def auto_windows(L, floor):
+    if L < 1.9: return []
+    n = max(1, int((L + 0.6) / 3.0))
+    w = 1.3 if L / n >= 2.2 else 1.0
+    return [Wn(L / n * (i + 0.5), w, 0.85 if floor == 0 else 0.8) for i in range(n)]
 
 
-def D(off, w=DOOR_W, h=DOOR_H):
-    return ("door", off, 0.0, w, h)
+# ---------------------------------------------------------------- footprint (counter-clockwise, interior on the left)
+FOOT = [(-20, -10)] + BAY + [(-5, -10), (-5, -12), (5, -12), (5, -10), (13, -10), (13, -12), (19, -12), (19, -10), (20, -10), (20, 10), (-20, 10)]
 
-# ---------------------------------------------------------------- build
+
+def special_openings(a, b, floor):
+    """Openings for pieces that are not plain auto windows (doors, chimney walls, the entrance)."""
+    (ax, ay), (bx, by) = a, b
+    L = math.dist(a, b)
+    if ay == by == -12 and ax == -5 and bx == 5:            # entrance projection front
+        return [Wn(1.8, 1.2, 0.9, 2.2), Dr(5.0, 1.8, 2.9), Wn(8.2, 1.2, 0.9, 2.2)] if floor == 0 else \
+               [Wn(1.6, 1.0, 0.9, 2.1), Wn(5.0, 2.0, 0.35, 3.2), Wn(8.4, 1.0, 0.9, 2.1)]
+    if ay == by == 10 and ax == 6 and bx == -6 and floor == 0:   # back wall of the service corridor: back door
+        return [Wn(2.2, 1.2), Dr(6.0, 1.4, 2.6), Wn(9.8, 1.2)]
+    if abs(ax) == abs(bx) == 20 and min(ay, by) == -10 and max(ay, by) == 0:   # side walls with a chimney at y -6..-4
+        return [Wn(2.0), Wn(8.0)]
+    return None
+
+
+def split_points(p0, p1, floor):
+    """Room boundaries crossing an axis-aligned exterior edge: a piece never spans two rooms."""
+    horizontal = p0[1] == p1[1]
+    vals = set()
+    for x0, y0, x1, y1, f in ROOMS.values():
+        if f == floor: vals |= {x0, x1} if horizontal else {y0, y1}
+    i = 0 if horizontal else 1
+    lo, hi = sorted((p0[i], p1[i]))
+    cuts = sorted(v for v in vals if lo + 1e-6 < v < hi - 1e-6)
+    if p0[i] > p1[i]: cuts.reverse()
+    pts = [p0] + [((c, p0[1]) if horizontal else (p0[0], c)) for c in cuts] + [p1]
+    return list(zip(pts, pts[1:]))
+
+
 kit.reset_scene()
+for floor in (0, 1):
+    for p0, p1 in zip(FOOT, FOOT[1:] + FOOT[:1]):
+        pieces = split_points(p0, p1, floor) if (p0[0] == p1[0] or p0[1] == p1[1]) else [(p0, p1)]
+        for a, b in pieces:
+            L = math.dist(a, b)
+            ops = special_openings(a, b, floor)
+            built["ext"].append(wall_piece(a, b, floor * H, H, EXT_T, auto_windows(L, floor) if ops is None else ops, False, "ext"))
 
-# --- exterior footprint, counter-clockwise (interior on the left of travel)
-# front: recessed sections at y=-8, centre projection y=-9.5 (x -3..3), side bays y=-9.2 (x ±7..±12)
-FRONT = [  # (p0, p1, ground openings, upper openings)
-    ((-13, -8), (-12, -8), [], []),
-    ((-12, -8), (-12, -9.2), [], []),
-    ((-12, -9.2), (-7, -9.2), [W(0.8), W(2.8)], [W(0.8), W(2.8)]),
-    ((-7, -9.2), (-7, -8), [], []),
-    ((-7, -8), (-3, -8), [W(1.3)], [W(1.2, 0.0, 1.6, 2.5)]),
-    ((-3, -8), (-3, -9.5), [], []),
-    ((-3, -9.5), (3, -9.5), [D(2.2, 1.6, 2.7)], [W(2.1, 0.7, 1.8, 2.7)]),
-    ((3, -9.5), (3, -8), [], []),
-    ((3, -8), (7, -8), [W(1.3)], [W(1.2, 0.0, 1.6, 2.5)]),
-    ((7, -8), (7, -9.2), [], []),
-    ((7, -9.2), (12, -9.2), [W(0.8), W(2.8)], [W(0.8), W(2.8)]),
-    ((12, -9.2), (12, -8), [], []),
-    ((12, -8), (13, -8), [], []),
-]
-SIDES_BACK = [
-    ((13, -8), (13, 8), [W(2.0), W(5.2), W(10.0), W(13.2)], [W(2.0), W(5.2), W(10.0), W(13.2)]),
-    ((13, 8), (-13, 8), [W(2.0), W(5.5), D(12.4), W(17.5), W(21.5)], [W(2.0), W(5.5), W(9.0), W(15.6), W(19.5), W(22.6)]),
-    ((-13, 8), (-13, -8), [W(2.0), W(5.2), W(10.0), W(13.2)], [W(2.0), W(5.2), W(10.0), W(13.2)]),
-]
-for p0, p1, g, u in FRONT + SIDES_BACK:
-    ext_wall(p0, p1, 0, g)
-    ext_wall(p0, p1, 1, u)
+# --- interior walls from shared room edges; doors where rooms are linked
+def shared_edges():
+    out, names = [], list(ROOMS)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            ax0, ay0, ax1, ay1, fa = ROOMS[a]; bx0, by0, bx1, by1, fb = ROOMS[b]
+            if fa != fb: continue
+            for x in ({ax1} & {bx0}) | ({ax0} & {bx1}):
+                lo, hi = max(ay0, by0), min(ay1, by1)
+                if hi - lo > 0.01: out.append((a, b, fa, (x, lo), (x, hi)))
+            for y in ({ay1} & {by0}) | ({ay0} & {by1}):
+                lo, hi = max(ax0, bx0), min(ax1, bx1)
+                if hi - lo > 0.01: out.append((a, b, fa, (lo, y), (hi, y)))
+    return out
 
-# --- interior walls, ground
-int_wall((-5, -8), (-5, 4), 0, [D(1.0)])                                 # hall | dining (door y -7..-5.8)
-int_wall((-5, 4), (-5, 8), 0, [D(1.4)])                                  # service | library
-int_wall((5, -8), (5, 4), 0, [D(1.0)])                                   # hall | salon
-int_wall((5, 4), (5, 8), 0, [D(1.4)])                                    # service | kitchen
-int_wall((-5, 4), (5, 4), 0, [D(4.4)])                                   # hall | service (door x -0.6..0.6)
-int_wall((-13, 0), (-5, 0), 0, [D(3.4)])                                 # dining | library
-int_wall((5, 0), (13, 0), 0, [D(3.4)])                                   # salon | kitchen
-# --- interior walls, upper
-int_wall((-5, -8), (-5, 4), 1, [D(10.0)])                                # bedroom | hall void + gallery door (y 2..3.2)
-int_wall((5, -8), (5, 4), 1, [D(10.0)])                                  # office | hall void + gallery door
-int_wall((-13, 4), (13, 4), 1, [D(3.4), D(12.4), D(21.4)])               # corridor | bedroom, gallery, office
+doors_built = set()
+for a, b, f, p0, p1 in shared_edges():
+    if {a, b} == {"HallVoid", "Gallery"}: continue
+    L = math.dist(p0, p1)
+    ops = []
+    if frozenset((a, b)) in LINKSET:
+        ops = [Dr(L / 2)]; doors_built.add(frozenset((a, b)))
+    built["int_g" if f == 0 else "int_u"].append(wall_piece(p0, p1, f * H, H, INT_T, ops, True, "int"))
 
-# --- floors and ceilings
-def floor_rect(x0, y0, x1, y1, z, mat, bucket, name="Floor"):
-    built[bucket].append(kit.slab(x0, y0, z - SLAB, x1, y1, z, name, mat, "M_TrimWhite", "M_TrimWhite"))
+# ---------------------------------------------------------------- floors, ceilings, foundation
+def outset(pts, dist):
+    out = []
+    for i in range(len(pts)):
+        p, a, b = Vector(pts[i]), Vector(pts[i - 1]), Vector(pts[(i + 1) % len(pts)])
+        n1 = Vector(((p - a).y, -(p - a).x)).normalized(); n2 = Vector(((b - p).y, -(b - p).x)).normalized()
+        m = (n1 + n2); m = m * (dist / (1 + n1.dot(n2)))
+        out.append(tuple(p + m))
+    return out
 
-FLOOR_MATS = {"Hall": "M_FloorParquet", "Dining": "M_FloorHerringbone", "Library": "M_FloorParquet", "Salon": "M_FloorHerringbone",
-              "Kitchen": "M_Marble", "Service": "M_FloorParquet", "Gallery": "M_FloorParquet", "Bedroom": "M_Carpet",
-              "Office": "M_FloorParquet", "Corridor": "M_FloorParquet"}
 for r, (x0, y0, x1, y1, f) in ROOMS.items():
-    if f == 0:
-        floor_rect(x0, y0, x1, y1, 0.0, FLOOR_MATS[r], "floors_g")
-floor_rect(-3, -9.5, 3, -8, 0.0, "M_Marble", "floors_g")             # entrance projection
-floor_rect(-12, -9.2, -7, -8, 0.0, FLOOR_MATS["Dining"], "floors_g")
-floor_rect(7, -9.2, 12, -8, 0.0, FLOOR_MATS["Salon"], "floors_g")
-for r, (x0, y0, x1, y1, f) in ROOMS.items():
-    if f == 1:
-        floor_rect(x0, y0, x1, y1, H, FLOOR_MATS[r], "floors_u")
-floor_rect(-12, -9.2, -7, -8, H, "M_Carpet", "floors_u")
-floor_rect(7, -9.2, 12, -8, H, "M_FloorParquet", "floors_u")
-floor_rect(-3, -9.5, 3, -8, H, "M_FloorParquet", "floors_u")  # landing over entrance (reached from hall? no: void)
-# ceiling over upper floor + coffered hall ceiling
-built["ceil"].append(kit.slab(-13, -9.5, 2 * H, 13, 8, 2 * H + 0.15, "Ceiling", "M_TrimWhite"))
-for x in range(-4, 5, 2):
-    built["ceil"].append(kit.box_obj(x - 0.12, -8, 2 * H - 0.3, x + 0.12, 1.6, 2 * H, "Beam", "M_WoodDark"))
-for y in (-6, -3, 0):
-    built["ceil"].append(kit.box_obj(-5, y - 0.12, 2 * H - 0.3, 5, y + 0.12, 2 * H, "Beam", "M_WoodDark"))
+    if r in VOIDS: continue
+    z = f * H
+    built["floors_g" if f == 0 else "floors_u"].append(kit.slab(x0, y0, z - SLAB, x1, y1, z, "Floor", STYLE[r][4], WHITE, WHITE))
+for f in (0, 1):
+    bucket = "floors_g" if f == 0 else "floors_u"
+    built[bucket].append(kit.poly_slab(BAY, f * H - SLAB, f * H, "FloorBay", STYLE["Salon" if f == 0 else "MasterBedroom"][4], WHITE, WHITE))
+    built[bucket].append(kit.slab(13, -12, f * H - SLAB, 19, -10, f * H, "FloorProj", STYLE["Dining" if f == 0 else "Office"][4], WHITE, WHITE))
+built["floors_g"].append(kit.slab(-5, -12, -SLAB, 5, -10, 0, "FloorEntrance", "M_Marble", WHITE, WHITE))
+built["ceil"].append(kit.slab(-20, -10, 2 * H, 20, 10, 2 * H + 0.15, "Ceiling", WHITE))
+built["ceil"].append(kit.slab(-5, -12, 2 * H, 5, -10, 2 * H + 0.15, "CeilingEntrance", WHITE))
+built["ceil"].append(kit.slab(13, -12, 2 * H, 19, -10, 2 * H + 0.15, "CeilingProj", WHITE))
+built["ceil"].append(kit.poly_slab([oct_v(k) for k in range(8)], 2 * H, 2 * H + 0.15, "CeilingTurret", WHITE))
+built["foundation"].append(kit.poly_slab(outset(FOOT, 0.08), GROUND_Z - 0.15, -0.01, "Foundation", "M_StoneGrey"))
 
-# --- grand double staircase (flights along the hall side walls, rising to the back gallery)
-FL = 1.6
-sl = kit.stair_flight(H, FL, name="Stairs_Hall_L"); sl.location = (-4.75, 1.6 - 20 * 0.28, 0)
-sr = kit.stair_flight(H, FL, name="Stairs_Hall_R"); sr.location = (3.15, 1.6 - 20 * 0.28, 0)
-built["stairs"] += [sl, sr]
-slope = H / (20 * 0.28)
-rl = kit.railing(20 * 0.28, name="Rail_StairL", slope=slope); rl.rotation_euler = (0, 0, math.radians(90))
-rl.location = (-4.75 + FL, 1.6 - 20 * 0.28, 0.02)
-rr = kit.railing(20 * 0.28, name="Rail_StairR", slope=slope); rr.rotation_euler = (0, 0, math.radians(90))
-rr.location = (3.15, 1.6 - 20 * 0.28, 0.02)
-rg = kit.railing(6.3, name="Rail_Gallery"); rg.location = (-3.15, 1.6, H)
-built["gallery"] += [rl, rr, rg]
-# gallery fascia: wooden beam under the gallery edge
-built["gallery"].append(kit.box_obj(-5, 1.45, H - 0.55, 5, 1.75, H, "GalleryFascia", "M_WoodDark"))
-for x in (-3.15, 3.15):
-    built["gallery"].append(kit.column(H - 0.55, 0.14, "GalleryPillar", "M_WoodDark"))
-    built["gallery"][-1].location = (x, 1.55, 0)
+# coffered ceilings: hall (double height), library, dining, billiard
+for x in (-4, -2, 0, 2, 4):
+    built["hall"].append(kit.box_obj(x - 0.12, -12, 2 * H - 0.32, x + 0.12, GALLERY_Y, 2 * H, "Beam", WOOD))
+for y in (-9, -6, -3, 0):
+    built["hall"].append(kit.box_obj(-6, y - 0.12, 2 * H - 0.32, 6, y + 0.12, 2 * H, "Beam", WOOD))
+for room, along_y in (("Library", (2.5, 5.0, 7.5)), ("Dining", (-7.5, -5.0, -2.5)), ("Billiard", (3.3, 6.6))):
+    x0, _, x1, _, _ = ROOMS[room]
+    for y in along_y:
+        built["hall"].append(kit.box_obj(x0, y - 0.1, H - SLAB - 0.24, x1, y + 0.1, H - SLAB, "Beam", WOOD))
 
-# --- wainscot panelling + chair rail (dark wood) on hall and library walls
-def wainscot(x0, y0, x1, y1, z0, height, skip=()):
-    """Thin wood boxes 3 cm proud of the walls of a room, skipping door spans (axis, a, b)."""
-    t = 0.03; parts = []
-    sides = [("y", y0 + INT_T / 2, x0, x1), ("y", y1 - INT_T / 2 - t, x0, x1), ("x", x0 + INT_T / 2, y0, y1), ("x", x1 - INT_T / 2 - t, y0, y1)]
-    for ax, c, a0, a1 in sides:
-        cuts = sorted([(a, b) for (sax, sc, a, b) in skip if sax == ax and abs(sc - c) < 0.4])
-        cur = a0
-        for a, b in cuts + [(a1, a1)]:
-            if a - cur > 0.05:
-                if ax == "y": parts.append(kit.box_obj(cur, c, z0, a, c + t, z0 + height, "Wainscot", "M_WoodDark"))
-                else: parts.append(kit.box_obj(c, cur, z0, c + t, a, z0 + height, "Wainscot", "M_WoodDark"))
-                # panel moulding rail on top
-                if ax == "y": parts.append(kit.box_obj(cur, c - 0.02, z0 + height, a, c + t + 0.02, z0 + height + 0.06, "Rail", "M_WoodDark"))
-                else: parts.append(kit.box_obj(c - 0.02, cur, z0 + height, c + t + 0.02, a, z0 + height + 0.06, "Rail", "M_WoodDark"))
-            cur = max(cur, b)
-    built["deco"] += parts
+# ---------------------------------------------------------------- grand double staircase and gallery
+FL = 1.8
+run = NSTEP * STEP_T
+sl = kit.stair_flight(H, FL, STEP_R, STEP_T, name="Stairs_Hall_L"); sl.location = (-5.9, GALLERY_Y - run, 0)
+sr = kit.stair_flight(H, FL, STEP_R, STEP_T, name="Stairs_Hall_R"); sr.location = (5.9 - FL, GALLERY_Y - run, 0)
+slope = H / run
+for x in (-5.9 + FL, 5.9 - FL):
+    rl = kit.railing(run, name="Rail_Stair", slope=slope); rl.rotation_euler = (0, 0, math.radians(90))
+    rl.location = (x, GALLERY_Y - run, 0.02); built["gallery"].append(rl)
+rg = kit.railing(2 * (5.9 - FL), name="Rail_Gallery"); rg.location = (-(5.9 - FL), GALLERY_Y, H); built["gallery"].append(rg)
+built["gallery"].append(kit.box_obj(-6, GALLERY_Y - 0.15, H - 0.55, 6, GALLERY_Y + 0.15, H - SLAB, "GalleryFascia", WOOD))
+for x in (-3.9, -1.6, 1.6, 3.9):
+    c = kit.column(H - 0.55, 0.15, "GalleryPillar", WOOD); c.location = (x, GALLERY_Y + 0.15, 0); built["gallery"].append(c)
+built["hall"].append(kit.box_obj(-1.0, -11.9, 0.0, 1.0, -4.0, 0.015, "Runner", "M_Carpet"))
+built["hall"].append(kit.box_obj(-5.9, -4.0, 0.0, 5.9, GALLERY_Y - run, 0.015, "RunnerCross", "M_Carpet"))
+built["hall"].append(kit.box_obj(-1.0, GALLERY_Y + 0.2, H, 1.0, 7.0, H + 0.012, "RunnerUpper", "M_Carpet"))  # gallery to corridor runner
+built["hall"].append(kit.box_obj(-19.6, 7.0, H, 19.6, 9.0, H + 0.012, "RunnerCorridor", "M_Carpet"))
 
-wainscot(-5, -8, 5, 4, 0, 2.4, skip=[("x", -5 + INT_T / 2, -7.0, -5.8), ("x", 5 - INT_T / 2 - 0.03, -7.0, -5.8),
-                                      ("y", 4 - INT_T / 2 - 0.03, -0.6, 0.6), ("y", -8 + INT_T / 2, -3.0, 3.0)])
-wainscot(-13, 0, -5, 8, 0, 1.1, skip=[("x", -5 - INT_T / 2 - 0.03, 5.4, 6.6), ("y", INT_T / 2, -9.6, -8.4)])
-wainscot(-13, -8, -5, 0, 0, 1.1, skip=[("x", -5 - INT_T / 2 - 0.03, -7.0, -5.8), ("y", -INT_T / 2 - 0.03, -9.6, -8.4)])
+# chandelier
+ch_parts = [kit.lathe([(0.03, 0), (0.06, -0.5), (0.35, -1.1), (0.85, -1.35), (0.7, -1.5), (0.15, -1.8), (0.03, -2.1)], 20, "Chandelier", "M_Brass")]
+for ring, (rad, z) in enumerate(((1.05, -1.4), (0.6, -0.95))):
+    for i in range(14 if ring == 0 else 8):
+        a = 2 * math.pi * i / (14 if ring == 0 else 8)
+        b = kit.lathe([(0.0, 0), (0.06, 0.04), (0.045, 0.15), (0.0, 0.2)], 8, "Bulb", "M_LampBulb")
+        b.location = (math.cos(a) * rad, math.sin(a) * rad, z); ch_parts.append(b)
+        cr = kit.lathe([(0.0, 0), (0.03, -0.06), (0.0, -0.16)], 6, "Crystal", "M_Crystal")
+        cr.location = (math.cos(a) * rad, math.sin(a) * rad, z - 0.08); ch_parts.append(cr)
+ch_parts.append(kit.box_obj(-0.025, -0.025, 0, 0.025, 0.025, 1.6, "Chain", "M_Brass"))
+ch = kit.join(ch_parts, "Chandelier"); ch.location = (0, -4.5, 2 * H - 1.6)   # exported alone: no shadows in Unity
 
-# --- red carpet runner from the front door to the stairs
-built["deco"].append(kit.box_obj(-1.0, -9.4, 0.0, 1.0, -2.0, 0.015, "Runner", "M_Carpet"))
-built["deco"].append(kit.box_obj(-4.75, -3.8, 0.0, 4.75, -2.2, 0.015, "RunnerCross", "M_Carpet"))
+# ---------------------------------------------------------------- doors
+fd = kit.door(1.8, 2.9, True, "Door_Front"); fd.location = (0, -12 + 0.09, 0); built["doors"].append(fd)
+bd = kit.door(1.4, 2.6, False, "Door_Back"); bd.location = (0, 10 - 0.09, 0); bd.rotation_euler = (0, 0, math.pi); built["doors"].append(bd)
 
-# --- front door (closed, double) and entrance details
-fd = kit.door(1.6, 2.7, True, "Door_Front"); fd.location = (0, -9.5 + 0.09, 0); built["doors"].append(fd)
+# ---------------------------------------------------------------- facade: belts, cornice, quoins, brackets
+PATH = list(reversed(FOOT))   # trim profiles extrude to the left of travel = outward on a clockwise path
+built["trim"].append(kit.trim_profile([(x, y, 0.0) for x, y in PATH], "belt", "Trim_Plinth", "M_StoneGrey", closed=True))
+built["trim"].append(kit.trim_profile([(x, y, H - 0.12) for x, y in PATH], "belt", "Trim_Belt", closed=True))
+built["trim"].append(kit.trim_profile([(x, y, 2 * H) for x, y in PATH], "cornice", "Trim_Cornice", closed=True))
+for i, p in enumerate(FOOT):
+    a, b = Vector(FOOT[i - 1]), Vector(FOOT[(i + 1) % len(FOOT)]); pv = Vector(p)
+    din, dout = (pv - a).normalized(), (b - pv).normalized()
+    if din.x * dout.y - din.y * dout.x <= 0 or not (axis_aligned(din.to_3d()) and axis_aligned(dout.to_3d())): continue
+    o = din - dout   # outward diagonal of a convex corner
+    ox, oy = (1 if o.x > 0 else -1), (1 if o.y > 0 else -1)
+    for k in range(int(2 * H / 0.36)):
+        la, lb = (0.62, 0.36) if k % 2 == 0 else (0.36, 0.62)
+        z = 0.12 + k * 0.36
+        for ax_len, ay_len in ((la, EXT_T - 0.03), (EXT_T - 0.03, lb)):   # one block on each face, inside the wall
+            xs, ys = (pv.x - ox * ax_len, pv.x + ox * 0.025), (pv.y - oy * ay_len, pv.y + oy * 0.025)
+            FACADE.add(WHITE, min(xs), min(ys), z, max(xs), max(ys), z + 0.32)
+for p0, p1 in zip(FOOT, FOOT[1:] + FOOT[:1]):
+    v0, v1 = Vector(p0).to_3d(), Vector(p1).to_3d()
+    L = (v1 - v0).length; d = (v1 - v0) / L; n = Vector((-d.y, d.x, 0))
+    if not axis_aligned(d) or L < 1.5: continue
+    k = int(L / 1.25)
+    for i in range(k):
+        a = (i + 0.5) * L / k
+        wbox(FACADE, WHITE, v0, d, n, a - 0.06, a + 0.06, -0.34, 0.0, 2 * H - 0.42, 2 * H - 0.02)
 
-# --- trims: belt course at first floor, cornice at the eaves
-PERIM = [(-13, -8), (-12, -8), (-12, -9.2), (-7, -9.2), (-7, -8), (-3, -8), (-3, -9.5), (3, -9.5), (3, -8), (7, -8),
-         (7, -9.2), (12, -9.2), (12, -8), (13, -8), (13, 8), (-13, 8)]
-built["trim"].append(kit.trim_profile([(x, y, H - 0.1) for x, y in reversed(PERIM)], "belt", "Trim_Belt", closed=True))
-built["trim"].append(kit.trim_profile([(x, y, 2 * H) for x, y in reversed(PERIM)], "cornice", "Trim_Cornice", closed=True))
-built["trim"].append(kit.trim_profile([(x, y, 0.0) for x, y in reversed(PERIM)], "belt", "Trim_Plinth", "M_TrimWhite", closed=True))
-
-# --- balconies with iron railings over porches (front recessed sections)
+# chimneys on both side walls (fireplaces of the salon and the dining room), with pots
 for sx in (-1, 1):
-    x0, x1 = sorted((sx * 3, sx * 7))
-    built["deco"].append(kit.slab(x0, -9.6, H - 0.25, x1, -8, H, "Balcony", "M_TrimWhite"))
-    r = kit.railing(4.0, 1.0, 0.12, "Rail_Balcony", "M_IronBlack", newels=False); r.location = (x0, -9.5, H); built["deco"].append(r)
-    for cx in (x0 + 0.35, x1 - 0.35):
-        c = kit.column(H - 0.25, 0.14, "PorchColumn"); c.location = (cx, -9.3, 0); built["deco"].append(c)
+    xo, xi = sx * 21.2, sx * 20.0
+    built["roof"].append(kit.box_obj(min(xo, xi), -6.0, GROUND_Z, max(xo, xi), -4.0, 2 * H - 0.6, "Chimney", "M_Brick"))
+    xo2 = sx * 20.95
+    built["roof"].append(kit.box_obj(min(xo2, xi), -5.75, 2 * H - 0.6, max(xo2, xi), -4.25, 2 * H + 4.6, "ChimneyStack", "M_Brick"))
+    built["roof"].append(kit.box_obj(min(xo2, xi) - 0.12, -5.87, 2 * H + 4.6, max(xo2, xi) + 0.12, -4.13, 2 * H + 4.85, "ChimneyCap", "M_StoneGrey"))
+    for py in (-5.35, -4.65):
+        pot = kit.lathe([(0.16, 0), (0.13, 0.15), (0.11, 0.45), (0.14, 0.55), (0.1, 0.6)], 10, "ChimneyPot", "M_Brick")
+        pot.location = ((xo2 + xi) / 2, py, 2 * H + 4.85); built["roof"].append(pot)
 
-# --- roof, gables, chimney
-built["roof"].append(kit.hip_roof(-13, -8, 13, 8, 2 * H + 0.32, 4.2, 0.5, "Roof"))
-for cx, fy, gw in ((0, -9.5, 6.4), (-9.5, -9.2, 5.4), (9.5, -9.2, 5.4)):
-    g = kit.gable(gw, 2.6, 7.0, "Gable"); g.location = (cx, fy, 2 * H + 0.32); built["roof"].append(g)
-    ow = kit.round_window(0.42, "Win_Round", lit=True); ow.location = (cx, fy + 0.02, 2 * H + 1.2); built["windows"].append(ow)
-built["roof"].append(kit.box_obj(-11.8, 2.0, 0, -10.4, 3.4, 13.5, "Chimney", "M_Brick"))
-built["roof"].append(kit.box_obj(-11.95, 1.85, 13.2, -10.25, 3.55, 13.5, "ChimneyCap", "M_TrimWhite"))
-built["roof"].append(kit.box_obj(11.2, 2.0, 0, 12.4, 3.2, 13.0, "Chimney2", "M_Brick"))
-built["roof"].append(kit.box_obj(11.05, 1.85, 12.7, 12.55, 3.35, 13.0, "Chimney2Cap", "M_TrimWhite"))
+# ---------------------------------------------------------------- roofs: main hip, gables, dormers, turret
+Z_EAVE, ROOF_H, OVH = 2 * H + 0.32, 6.0, 0.5
+built["roof"].append(kit.hip_roof(-20, -10, 20, 10, Z_EAVE, ROOF_H, OVH, "Roof"))
+for cx, fy, gw, gh, gd in ((0, -12, 10.4, 4.2, 9.5), (16, -12, 6.4, 3.4, 8.0)):
+    g = kit.gable(gw, gh, gd, "Gable"); g.location = (cx, fy, Z_EAVE); built["roof"].append(g)
+    ow = kit.round_window(0.55 if gw > 8 else 0.42, "Win_Round", lit=True); ow.location = (cx, fy + 0.02, Z_EAVE + gh * 0.42)
+    built["windows"].append(ow)
+half = 10 + OVH
+def roof_z(y): return Z_EAVE + ROOF_H * (half - abs(y)) / half
+for sx, side in ((-8.8, -1), (8.8, -1), (-4.5, 1), (4.5, 1)):
+    yf = side * (half - 2.2); zr = roof_z(yf)
+    dw = kit.wall(2.0, 1.75, 0.12, [("window", 0.55, 0.3, 0.9, 1.2)], "Dormer", WHITE, WHITE)
+    cheeks = [kit.box_obj(-1.0, 0, -0.5, -0.88, 3.0, 1.75, "DormerCheek", WHITE), kit.box_obj(0.88, 0, -0.5, 1.0, 3.0, 1.75, "DormerCheek", WHITE)]
+    dw.data.transform(Matrix.Translation((-1.0, 0, 0)))
+    win = kit.window_frame(0.9, 1.2, "sash", "Win", lit=random.random() < 0.5); win.location = (0, 0.0, 0.3)
+    dg = kit.gable(2.3, 0.95, 3.0, "DormerGable", WHITE); dg.location = (0, 0, 1.75)
+    dormer = kit.join([dw] + cheeks + [win, dg], "Dormer")
+    dormer.location = (sx, yf, zr - 0.05); dormer.rotation_euler = (0, 0, 0 if side < 0 else math.pi)
+    built["roof"].append(dormer)
 
-# --- chandelier (hall), simple brass + crystal for previews; Unity adds the light
-ch_parts = [kit.lathe([(0.02, 0), (0.05, -0.4), (0.25, -0.9), (0.6, -1.1), (0.5, -1.25), (0.1, -1.5), (0.02, -1.7)], 16, "Chandelier", "M_Brass")]
-for i in range(10):
-    a = 2 * math.pi * i / 10
-    b = kit.lathe([(0.0, 0), (0.05, 0.03), (0.04, 0.12), (0.0, 0.16)], 8, "Bulb", "M_LampBulb")
-    b.location = (math.cos(a) * 0.75, math.sin(a) * 0.75, -1.15); ch_parts.append(b)
-chain = kit.box_obj(-0.02, -0.02, 0, 0.02, 0.02, 1.2, "Chain", "M_Brass")
-ch = kit.join(ch_parts + [chain], "Chandelier"); ch.location = (0, -3.5, 2 * H - 1.2)
-built["deco"].append(ch)
+# back gables over the library and kitchen wings
+for cx in (-14, 14):
+    g = kit.gable(6.4, 3.4, 8.0, "Gable"); g.location = (cx, 10, Z_EAVE); g.rotation_euler = (0, 0, math.pi); built["roof"].append(g)
+    ow = kit.round_window(0.42, "Win_Round", lit=True); ow.location = (cx, 10 - 0.02, Z_EAVE + 3.4 * 0.42); ow.rotation_euler = (0, 0, math.pi)
+    built["windows"].append(ow)
 
-# --- anchors
+# turret: full octagon above the west bay, with lit windows and a tall pyramid roof
+TZ, TH = 2 * H, 3.6
+for k in range(8):
+    a, b = oct_v(k), oct_v((k + 1) % 8)
+    front = (a[1] + b[1]) / 2 < OCT_C[1] - 0.5
+    ops = [("window", (math.dist(a, b) - 0.95) / 2, 0.7, 0.95, 2.1)] if front else []
+    w = kit.wall(math.dist(a, b), TH, 0.25, ops, "TurretWall", "M_Brick", WHITE)
+    ang = math.atan2(b[1] - a[1], b[0] - a[0]); w.rotation_euler = (0, 0, ang)
+    w.location = (a[0], a[1], TZ)
+    built["turret"].append(w)
+    if ops:
+        mid = Vector(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0)); n = Vector((-math.sin(ang), math.cos(ang), 0))
+        tw = kit.window_frame(0.95, 2.1, "sash", "Win", lit=True)
+        c = mid + n * 0.065; tw.location = (c.x, c.y, TZ + 0.7); tw.rotation_euler = (0, 0, ang); built["windows"].append(tw)
+OCT_PATH = [oct_v(k) for k in reversed(range(8))]
+built["turret"].append(kit.trim_profile([(x, y, TZ) for x, y in OCT_PATH], "belt", "Turret_Belt", closed=True))
+built["turret"].append(kit.trim_profile([(x, y, TZ + TH) for x, y in OCT_PATH], "cornice", "Turret_Cornice", closed=True))
+built["turret"].append(kit.cone_roof(OCT_C[0], OCT_C[1], TZ + TH + 0.3, OCT_R, 5.2, 8, 0.45, name="Turret_Roof"))
+
+# ---------------------------------------------------------------- front porch with balcony, back portico
+P = built["porch"]
+P.append(kit.slab(-7.2, -15.2, GROUND_Z - 0.1, 7.2, -12, 0.0, "PorchFloor", "M_Marble", "M_StoneGrey"))
+for i in (1, 2):
+    P.append(kit.slab(-3.6, -15.2 - 0.34 * i, GROUND_Z - 0.1, 3.6, -15.2 - 0.34 * (i - 1), -STEP_R * i, "PorchStep", "M_StoneGrey"))
+for x in (-6.8, -3.4, 3.4, 6.8):
+    c = kit.column(H - 0.35, 0.2, "PorchColumn"); c.location = (x, -14.8, 0); P.append(c)
+P.append(kit.slab(-7.4, -15.35, H - 0.35, 7.4, -12, H - 0.05, "PorchRoof", WHITE))
+P.append(kit.trim_profile([(7.4, -12, H - 0.53), (7.4, -15.35, H - 0.53), (-7.4, -15.35, H - 0.53), (-7.4, -12, H - 0.53)], "belt", "PorchFrieze", WHITE))
+fr = kit.railing(14.6, 0.95, 0.14, "Rail_Balcony", WHITE); fr.location = (-7.3, -15.25, H - 0.05); P.append(fr)
+for x in (-7.3, 7.3):
+    r = kit.railing(3.1, 0.95, 0.14, "Rail_Balcony", WHITE); r.rotation_euler = (0, 0, math.radians(90)); r.location = (x, -15.25, H - 0.05); P.append(r)
+P.append(kit.slab(-2.6, 10, GROUND_Z - 0.1, 2.6, 12.2, 0.0, "PorticoFloor", "M_StoneGrey"))
+for i in (1, 2):
+    P.append(kit.slab(-1.8, 12.2 + 0.34 * (i - 1), GROUND_Z - 0.1, 1.8, 12.2 + 0.34 * i, -STEP_R * i, "PorticoStep", "M_StoneGrey"))
+for x in (-2.2, 2.2):
+    c = kit.column(3.1, 0.16, "PorticoColumn"); c.location = (x, 11.85, 0); P.append(c)
+P.append(kit.slab(-2.7, 10, 3.1, 2.7, 12.3, 3.3, "PorticoRoof", WHITE))
+pg = kit.gable(5.6, 1.3, 2.3, "PorticoGable", WHITE); pg.location = (0, 12.3, 3.3); pg.rotation_euler = (0, 0, math.pi); P.append(pg)
+
+# ---------------------------------------------------------------- anchors
 anchors = []
 def anchor(name, loc):
     e = bpy.data.objects.new(name, None); e.empty_display_type = "ARROWS"; e.location = loc
     bpy.context.scene.collection.objects.link(e); anchors.append(e); return e
 
 for r, (x0, y0, x1, y1, f) in ROOMS.items():
-    anchor(f"Anchor_Room_{r}", ((x0 + x1) / 2, (y0 + y1) / 2 if r != "Gallery" else 2.8, f * H + 0.05))
-for i, (room, loc) in enumerate(VALUABLES, 1):
-    anchor(f"Valuable_Slot_{i:02d}", (loc[0], loc[1], loc[2] + 0.05))
-anchor("Anchor_PlayerStart", (0, 20, 0.05))     # back garden (grounds built in Task 7)
-anchor("Anchor_Exit", (0, 20, 0.05))
-anchor("Anchor_BackDoor", (0, 8.6, 0.05))
+    if r in VOIDS: continue
+    cy = (y0 + y1) / 2 if r != "Hall" else -6.5
+    anchor(f"Anchor_Room_{r}", ((x0 + x1) / 2, cy, f * H + 0.05))
+for i, (room, (x, y)) in enumerate(VALUABLES, 1):
+    anchor(f"Valuable_Slot_{i:02d}", (x, y, ROOMS[room][4] * H + 0.05))
+anchor("Anchor_PlayerStart", (0, 24, GROUND_Z + 0.05))
+anchor("Anchor_Exit", (0, 24, GROUND_Z + 0.05))
+anchor("Anchor_BackDoor", (0, 11.2, 0.05))
+anchor("Anchor_FrontDoor", (0, -13.6, 0.05))
+anchor("Anchor_ChandelierLight", (0, -4.5, 2 * H - 1.6 - 1.25))
 
 # ---------------------------------------------------------------- checks
 def inside(room, p):
@@ -263,46 +456,40 @@ def inside(room, p):
     return x0 < p[0] < x1 and y0 < p[1] < y1 and abs(p[2] - f * H) < 0.5
 
 for r in ROOMS:
-    a = bpy.data.objects[f"Anchor_Room_{r}"]
-    assert inside(r, a.location), f"anchor for {r} outside its room"
-for i, (room, loc) in enumerate(VALUABLES, 1):
+    if r in VOIDS: continue
+    assert inside(r, bpy.data.objects[f"Anchor_Room_{r}"].location), f"anchor for {r} outside its room"
+for i, (room, _) in enumerate(VALUABLES, 1):
     assert inside(room, bpy.data.objects[f"Valuable_Slot_{i:02d}"].location), f"valuable {i} not in {room}"
-assert {r for r, _ in VALUABLES if ROOMS[r][4] == 0} and {r for r, _ in VALUABLES if ROOMS[r][4] == 1}, "valuables on both floors"
-exits = {r: 0 for r in ROOMS}
+floors = {ROOMS[r][4] for r, _ in VALUABLES}
+assert floors == {0, 1}, "valuables on both floors"
+missing = LINKSET - doors_built
+assert not missing, f"linked rooms without a shared wall: {[tuple(m) for m in missing]}"
+exits = {r: 0 for r in ROOMS if r not in VOIDS}
 for a, b in LINKS: exits[a] += 1; exits[b] += 1
-exits["Service"] += 1  # back door
+exits["Hall"] += 1; exits["Service"] += 1
 for r, n in exits.items():
-    need = 1 if r in ("Office", "Bedroom") else 2
-    assert n >= need, f"{r} has {n} exits, needs {need}"
+    assert n >= 2, f"{r} has {n} exits, needs 2"
 for s in (sl, sr):
-    top = s.location.z + s["steps"] * s["step_rise"]
-    assert abs(top - H) < 1e-3, "stairs must reach the upper floor"
-    assert abs(s.location.y + s["steps"] * s["step_run"] - 1.6) < 1e-3, "stairs must land on the gallery edge"
+    assert abs(s.location.z + s["steps"] * s["step_rise"] - H) < 1e-3, "stairs must reach the upper floor"
+    assert abs(s.location.y + s["steps"] * s["step_run"] - GALLERY_Y) < 1e-3, "stairs must land on the gallery edge"
 tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
-assert tris < 400_000, f"too many triangles: {tris}"
-print("SHELL CHECKS OK  tris=", tris)
+assert tris < 600_000, f"too many triangles: {tris}"
+print("SHELL CHECKS OK  rooms=", len(ROOMS) - len(VOIDS), " tris=", tris)
 
 # ---------------------------------------------------------------- group + export
 def group(key, name):
-    objs = built[key]
-    return kit.join(objs, name) if objs else None
+    return kit.join(built[key], name) if built[key] else None
 
 final = [group("ext", "Walls_Ext"), group("int_g", "Walls_Int_G"), group("int_u", "Walls_Int_U"), group("floors_g", "Floor_Ground"),
          group("floors_u", "Floor_Upper"), group("ceil", "Ceiling"), group("roof", "Roof"), group("trim", "Trim_Exterior"),
-         group("windows", "Windows"), group("doors", "Doors"), group("gallery", "Gallery"), group("deco", "Interior_Trim")]
-final = [o for o in final if o] + [sl, sr]
+         group("windows", "Windows"), group("doors", "Doors"), group("gallery", "Gallery"), group("hall", "Hall_Deco"),
+         group("porch", "Porch"), group("foundation", "Foundation"), group("turret", "Turret"),
+         INT_TRIM.build("Trim_Interior"), FACADE.build("Trim_Facade")]
+final = [o for o in final if o] + [sl, sr, ch]
 root = bpy.data.objects.new("Mansion_Shell", None); bpy.context.scene.collection.objects.link(root)
 for o in final + anchors: o.parent = root
 os.makedirs(os.path.dirname(EXPORT), exist_ok=True)
 kit.export_fbx([root], EXPORT)
 os.makedirs(os.path.dirname(UNITY_DST), exist_ok=True)
-import shutil; shutil.copyfile(EXPORT, UNITY_DST)
+shutil.copyfile(EXPORT, UNITY_DST)
 print("EXPORTED", EXPORT)
-
-# ---------------------------------------------------------------- previews (night)
-ground = kit.slab(-40, -40, -0.05, 40, 40, 0.0, "PreviewGround", "M_Grass")
-lamps = [((0, -3.5, 5.6), 1500, (1, 0.75, 0.45)), ((0, -12, 3.0), 400, (1, 0.8, 0.55)), ((-9, -4, 2.8), 400, (1, 0.75, 0.45)),
-         ((9, -4, 2.8), 400, (1, 0.75, 0.45)), ((0, 2.8, 6.0), 500, (1, 0.75, 0.45)), ((-9, 6, 2.6), 300, (1, 0.75, 0.45))]
-kit.render_preview(os.path.join(PREV, "shell_front.png"), (14, -34, 6.5), (0, -6, 6), night=True, lens=28, extra_lights=lamps)
-kit.render_preview(os.path.join(PREV, "shell_hall.png"), (0, -8.8, 1.7), (0, 1.5, 3.4), night=True, lens=18)
-print("PREVIEWS DONE")

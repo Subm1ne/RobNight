@@ -6,7 +6,7 @@ public static class AssembleMansion
 {
     const string Fbx = "Assets/_Project/Art/Models/Mansion/Mansion_Shell.fbx";
     const string Prefab = "Assets/_Project/Prefabs/PF_Mansion.prefab";
-    static readonly string[] NoCollider = { "Ceiling", "Roof", "Trim_Exterior" };
+    static readonly string[] NoCollider = { "Ceiling", "Roof", "Trim_Exterior", "Trim_Facade", "Trim_Interior", "Turret", "Hall_Deco" };
 
     public static string Build()
     {
@@ -35,7 +35,8 @@ public static class AssembleMansion
                 t.gameObject.AddComponent<MeshCollider>(); colliders++;
                 continue;
             }
-            if (n.StartsWith("Stairs_") || NoCollider.Contains(n)) continue;
+            if (n == "Chandelier") t.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (n.StartsWith("Stairs_") || NoCollider.Contains(n) || n == "Chandelier") continue;
             t.gameObject.AddComponent<MeshCollider>(); colliders++;
         }
         var old = GameObject.Find("PF_Mansion"); if (old && old != go) Object.DestroyImmediate(old);

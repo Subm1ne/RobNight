@@ -16,7 +16,8 @@ def mat(name):
         "M_Carpet": (0.4, 0.06, 0.05, 1), "M_Marble": (0.75, 0.72, 0.66, 1), "M_IronBlack": (0.02, 0.02, 0.02, 1),
         "M_Brass": (0.7, 0.5, 0.2, 1), "M_GlassWindow": (0.3, 0.4, 0.5, 1), "M_WindowLitWarm": (1.0, 0.7, 0.35, 1),
         "M_PathBrick": (0.4, 0.2, 0.15, 1), "M_Grass": (0.1, 0.2, 0.06, 1), "M_Gravel": (0.4, 0.37, 0.33, 1),
-        "M_Velvet": (0.35, 0.03, 0.04, 1), "M_FloorHerringbone": (0.3, 0.18, 0.1, 1), "M_LampBulb": (1, 0.85, 0.6, 1),
+        "M_Velvet": (0.35, 0.03, 0.04, 1), "M_PlasterSage": (0.45, 0.52, 0.4, 1), "M_PlasterCream": (0.8, 0.72, 0.58, 1),
+        "M_PlasterBlue": (0.35, 0.42, 0.52, 1), "M_PlasterGreen": (0.12, 0.2, 0.14, 1), "M_StoneGrey": (0.45, 0.44, 0.42, 1), "M_FloorHerringbone": (0.3, 0.18, 0.1, 1), "M_LampBulb": (1, 0.85, 0.6, 1),
     }
     if name in preview:
         m.diffuse_color = preview[name]
@@ -108,6 +109,7 @@ def wall(width, height=3.6, thick=0.25, openings=(), name="Wall", face_mat="M_Br
         add_box(bm, 0, x, 0, sill + h, x + w, thick, height) # above (header)
         cur = x + w
     add_box(bm, 0, cur, 0, 0, width, thick, height)
+    bm.normal_update()
     for f in bm.faces:  # back face (y = thick) gets interior material
         if f.normal.y > 0.9: f.material_index = 1
     ob = new_obj(name, bm, [face_mat, back_mat])
@@ -262,7 +264,7 @@ def window_frame(w, h, kind="sash", name="Window", lit=False, depth=0.12):
     mats = ["M_TrimWhite", "M_GlassWindow"]
     if lit:
         ly = depth + 0.02
-        L = [bm.verts.new(p) for p in [(-w / 2 + t, ly, t), (-w / 2 + t, ly, h - t), (w / 2 - t, ly, h - t), (w / 2 - t, ly, t)]]
+        L = [bm.verts.new(p) for p in [(-w / 2 + t, ly, t), (w / 2 - t, ly, t), (w / 2 - t, ly, h - t), (-w / 2 + t, ly, h - t)]]
         fl = bm.faces.new(L); fl.material_index = 2
         mats.append("M_WindowLitWarm")
     ob = new_obj(name, bm, mats)
@@ -336,8 +338,33 @@ def door(w=1.1, h=2.4, double=False, name="Door", material="M_WoodDark", depth=0
 
 # ---------------------------------------------------------------- misc solids
 
+def poly_slab(pts, z0, z1, name, top_mat, side_mat=None, bottom_mat=None):
+    """Prism over a 2D polygon (any winding) from z0 to z1."""
+    bm = bmesh.new()
+    b = [bm.verts.new((x, y, z0)) for x, y in pts]; t = [bm.verts.new((x, y, z1)) for x, y in pts]
+    ft = bm.faces.new(t); fb = bm.faces.new(list(reversed(b)))
+    sides = [bm.faces.new([b[i], b[(i + 1) % len(pts)], t[(i + 1) % len(pts)], t[i]]) for i in range(len(pts))]
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        f.material_index = 0 if f.normal.z > 0.9 else (2 if f.normal.z < -0.9 else 1)
+    return new_obj(name, bm, [top_mat, side_mat or top_mat, bottom_mat or top_mat])
+
+
+def cone_roof(cx, cy, z, radius, height, sides=8, overhang=0.4, rot=math.pi / 8, name="ConeRoof", material="M_RoofSlate"):
+    """Polygonal pyramid roof with soffit and an iron finial."""
+    bm = bmesh.new(); r = radius + overhang
+    ring = [bm.verts.new((cx + r * math.cos(rot + 2 * math.pi * i / sides), cy + r * math.sin(rot + 2 * math.pi * i / sides), z)) for i in range(sides)]
+    apex = bm.verts.new((cx, cy, z + height))
+    for i in range(sides): bm.faces.new([ring[i], ring[(i + 1) % sides], apex])
+    f = bm.faces.new(list(reversed(ring))); f.material_index = 1
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    roof = new_obj(name, bm, [material, "M_TrimWhite"])
+    fin = lathe([(0.0, 0), (0.09, 0.0), (0.06, 0.25), (0.12, 0.4), (0.03, 0.6), (0.02, 1.3), (0.0, 1.4)], 10, name + "_Finial", "M_IronBlack")
+    fin.location = (cx, cy, z + height - 0.1)
+    return join([roof, fin], name)
+
 def slab(x0, y0, z0, x1, y1, z1, name, top_mat, side_mat=None, bottom_mat=None):
-    bm = bmesh.new(); add_box(bm, 0, x0, y0, z0, x1, y1, z1)
+    bm = bmesh.new(); add_box(bm, 0, x0, y0, z0, x1, y1, z1); bm.normal_update()
     for f in bm.faces:
         if f.normal.z > 0.9: f.material_index = 0
         elif f.normal.z < -0.9: f.material_index = 2

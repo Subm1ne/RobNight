@@ -33,17 +33,17 @@ public static class LightMansion
             l.transform.position = t.position + Vector3.up * 2.6f; l.shadows = LightShadows.Soft;
         }
         var hall = GameObject.Find("Anchor_Room_Hall").transform.position;
-        var ch = Make("Chandelier", LightType.Point, warm, 14f, 16f); ch.transform.position = hall + new Vector3(0, 5.3f, -3.4f); ch.shadows = LightShadows.Soft;
-        var gal = Make("GalleryLamp", LightType.Point, warm, 4f, 8f); gal.transform.position = hall + new Vector3(0, 6.2f, 4.5f);
+        var ch = Make("Chandelier", LightType.Point, warm, 18f, 20f); ch.transform.position = GameObject.Find("Anchor_ChandelierLight").transform.position; ch.shadows = LightShadows.Soft;
+        var gal = Make("GalleryLamp", LightType.Point, warm, 5f, 9f); gal.transform.position = GameObject.Find("Anchor_Room_Gallery").transform.position + Vector3.up * 2.6f;
         // exterior: porch lanterns, door light; Unity front is the side the FBX front faces
         var mansion = GameObject.Find("PF_Mansion").transform;
         var front = FrontDir(mansion);
-        var doorPos = mansion.position + front * 9.9f + Vector3.up * 3.0f;
+        var doorPos = GameObject.Find("Anchor_FrontDoor").transform.position + Vector3.up * 3.0f;
         var d = Make("DoorLantern", LightType.Point, warm, 6f, 10f); d.transform.position = doorPos; d.shadows = LightShadows.Soft;
         foreach (var sx in new[] { -5f, 5f })
         {
             var p = Make("PorchLight", LightType.Point, warm, 3f, 7f);
-            p.transform.position = mansion.position + front * 9.0f + Vector3.right * sx + Vector3.up * 3.1f;
+            p.transform.position = doorPos + Vector3.right * sx;
         }
         Volume();
         EditorSceneManager.MarkSceneDirty(root.gameObject.scene); EditorSceneManager.SaveOpenScenes();

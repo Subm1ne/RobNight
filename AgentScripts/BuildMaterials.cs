@@ -18,6 +18,11 @@ public static class BuildMaterials
         made.Add(Textured("M_FloorParquet", "rectangular_parquet", 2.0f, new Color(0.55f, 0.4f, 0.3f)));
         made.Add(Textured("M_FloorHerringbone", "herringbone_parquet", 1.5f, new Color(0.7f, 0.55f, 0.45f)));
         made.Add(Textured("M_Wallpaper", "quatrefoil_jacquard_fabric", 0.6f, new Color(0.6f, 0.35f, 0.35f)));
+        made.Add(Textured("M_PlasterSage", "painted_plaster_wall", 2.0f, new Color(0.55f, 0.63f, 0.5f)));
+        made.Add(Textured("M_PlasterCream", "painted_plaster_wall", 2.0f, new Color(0.92f, 0.84f, 0.68f)));
+        made.Add(Textured("M_PlasterBlue", "painted_plaster_wall", 2.0f, new Color(0.46f, 0.54f, 0.66f)));
+        made.Add(Textured("M_PlasterGreen", "painted_plaster_wall", 2.0f, new Color(0.2f, 0.32f, 0.24f)));
+        made.Add(Textured("M_StoneGrey", "painted_plaster_wall", 1.2f, new Color(0.55f, 0.54f, 0.52f)));
         made.Add(Textured("M_Carpet", "quatrefoil_jacquard_fabric", 1.2f, new Color(0.75f, 0.45f, 0.4f)));
         made.Add(Textured("M_Velvet", "velour_velvet", 1.0f, Color.white));
         made.Add(Textured("M_PathBrick", "herringbone_pavement", 2.0f, new Color(0.9f, 0.7f, 0.6f)));
@@ -28,7 +33,7 @@ public static class BuildMaterials
         made.Add(Plain("M_Brass", new Color(0.78f, 0.57f, 0.25f), 1f, 0.75f));
         made.Add(Plain("M_Crystal", new Color(0.95f, 0.95f, 1f), 0f, 0.98f));
         made.Add(Glass("M_GlassWindow", new Color(0.55f, 0.65f, 0.75f, 0.3f)));
-        made.Add(Emissive("M_WindowLitWarm", new Color(1f, 0.72f, 0.4f), 3f));
+        made.Add(Emissive("M_WindowLitWarm", new Color(1f, 0.55f, 0.22f), 1.3f));
         made.Add(Emissive("M_LampBulb", new Color(1f, 0.8f, 0.55f), 6f));
         made.Add(Emissive("M_LedRed", new Color(1f, 0.05f, 0.05f), 4f));
         AssetDatabase.SaveAssets();

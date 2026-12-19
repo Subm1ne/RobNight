@@ -22,6 +22,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Crystal
+    second: {fileID: 2100000, guid: 0fdc5d5f385ab844faca5acdcb5fb5de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_FloorHerringbone
     second: {fileID: 2100000, guid: c0f47026472b4934ab0cd9d33d88cb0a, type: 2}
   - first:
@@ -52,8 +57,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_PlasterBlue
+    second: {fileID: 2100000, guid: 152aa42d360923f44bab4c4a4f7f9538, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PlasterCream
+    second: {fileID: 2100000, guid: f6de8e6dda656ff4ba54558e7087eb51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PlasterGreen
+    second: {fileID: 2100000, guid: cac591a2c563216499afc5c1396c9a76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PlasterSage
+    second: {fileID: 2100000, guid: 450014578b8341345817bcdffcf89026, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_RoofSlate
     second: {fileID: 2100000, guid: 1d31e2d846b1b2a4387bad03031cd52e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_StoneGrey
+    second: {fileID: 2100000, guid: 23d8f4c1bafc304478299e45abeb1cf3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
