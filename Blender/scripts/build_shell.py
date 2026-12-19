@@ -452,7 +452,11 @@ final = [group("ext", "Walls_Ext"), group("int_g", "Walls_Int_G"), group("int_u"
          group("windows", "Windows"), group("doors", "Doors"), group("gallery", "Gallery"), group("hall", "Hall_Deco"),
          group("porch", "Porch"), group("foundation", "Foundation"), group("turret", "Turret"),
          INT_TRIM.build("Trim_Interior"), FACADE.build("Trim_Facade")]
-final = [o for o in final if o] + [sl, sr, ch]
+ramps = []
+for s in (sl, sr):          # parented ramps come out of the FBX with the wrong axes, so export them as top-level objects
+    rp = [c for c in s.children if c.name.endswith("_RampCollider")][0]
+    rp.parent = None; rp.location = s.location; ramps.append(rp)
+final = [o for o in final if o] + [sl, sr, ch] + ramps
 root = bpy.data.objects.new("Mansion_Shell", None); bpy.context.scene.collection.objects.link(root)
 for o in final + anchors: o.parent = root
 os.makedirs(os.path.dirname(EXPORT), exist_ok=True)

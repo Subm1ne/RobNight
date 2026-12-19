@@ -6,7 +6,7 @@ public static class AssembleMansion
 {
     const string Fbx = "Assets/_Project/Art/Models/Mansion/Mansion_Shell.fbx";
     const string Prefab = "Assets/_Project/Prefabs/PF_Mansion.prefab";
-    static readonly string[] NoCollider = { "Ceiling", "Roof", "Trim_Exterior", "Trim_Facade", "Trim_Interior", "Turret", "Hall_Deco" };
+    static readonly string[] NoCollider = { "Ceiling", "Roof", "Trim_Exterior", "Trim_Facade", "Trim_Interior", "Turret", "Hall_Deco", "Doors" };   // door leaves get their own colliders when doors become interactive
 
     public static string Build()
     {
