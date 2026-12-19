@@ -2042,6 +2042,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -2333376812668729438, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 3242939887016478102, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_02
@@ -3659,6 +3663,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 7987103508470444889, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 8771091787928289351, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_03
@@ -6508,6 +6516,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -2333376812668729438, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 3242939887016478102, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_02
@@ -8328,6 +8340,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 7987103508470444889, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 8771091787928289351, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_03
@@ -12189,6 +12205,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 7987103508470444889, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 8771091787928289351, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_03
@@ -12997,6 +13017,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -3175170659103814896, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     - target: {fileID: 1624542785305432551, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2
@@ -15197,6 +15221,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -3175170659103814896, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     - target: {fileID: 1624542785305432551, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2
@@ -17810,6 +17838,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -3175170659103814896, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 1624542785305432551, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2
@@ -23092,6 +23124,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 7987103508470444889, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     - target: {fileID: 8771091787928289351, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_03
@@ -24039,6 +24075,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -3175170659103814896, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     - target: {fileID: 1624542785305432551, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.3
@@ -28901,6 +28941,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -2333376812668729438, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     - target: {fileID: 3242939887016478102, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_02
@@ -32906,6 +32950,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -3175170659103814896, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     - target: {fileID: 1624542785305432551, guid: 859a359da6f5a7a4183425390b8e403a, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4
@@ -35617,6 +35665,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 3921813898613796572, guid: cdb2fc8527becd7498639df828bfd382, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36842,6 +36894,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 7987103508470444889, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 8771091787928289351, guid: 9be62bdad0abb9f4d8005d90f4bf4be8, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_03
@@ -37341,6 +37397,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -2333376812668729438, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -843099529883081052, guid: 74c03760a4cb9044aa672f62a6a1e9a0, type: 3}
     - target: {fileID: 3242939887016478102, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_02
@@ -39387,6 +39447,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993845246}
     m_Modifications:
+    - target: {fileID: -2333376812668729438, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -353248994007839569, guid: 31e3768868c7178428f041b71e8bd54e, type: 3}
     - target: {fileID: 3242939887016478102, guid: b0d4d625f7d161f4abb2ef6b377e8788, type: 3}
       propertyPath: m_Name
       value: hanging_picture_frame_02

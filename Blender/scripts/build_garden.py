@@ -76,8 +76,28 @@ w2 = disc(0, -23.5, 0.95, GZ + 1.5, GZ + 1.52, "M_Water", "Water2"); soft.append
 light("Fountain", 0, -23.5, GZ + 0.7)
 
 # ---------------------------------------------------------------- hedges
-H_ = Boxes()
-def hedge(x0, y0, x1, y1, h=0.9): H_.add("M_Hedge", x0, y0, GZ, x1, y1, GZ + h)
+HEDGES = []
+_leafy = bpy.data.textures.new("HedgeNoise", "CLOUDS"); _leafy.noise_scale = 0.22; _leafy.noise_depth = 2
+def hedge(x0, y0, x1, y1, h=0.9):
+    """A clipped box hedge: rounded edges, a lumpy leafy surface, box-projected UVs."""
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = ((v.co.x + 0.5) * (x1 - x0), (v.co.y + 0.5) * (y1 - y0), (v.co.z + 0.5) * h)
+    o = kit.new_obj("Hedge", bm, ["M_Hedge"]); o.location = (x0, y0, GZ - 0.05)
+    rm = o.modifiers.new("Remesh", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = 0.09
+    sm = o.modifiers.new("Smooth", "SMOOTH"); sm.iterations = 6; sm.factor = 0.8
+    d = o.modifiers.new("Leaves", "DISPLACE"); d.texture = _leafy; d.strength = 0.11; d.mid_level = 0.5; d.texture_coords = "GLOBAL"
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    o.modifiers.clear(); old = o.data; o.data = me; bpy.data.meshes.remove(old)
+    if not me.materials: me.materials.append(bpy.data.materials.get("M_Hedge") or bpy.data.materials.new("M_Hedge"))
+    b2 = bmesh.new(); b2.from_mesh(me); uv = b2.loops.layers.uv.verify()
+    for f in b2.faces:
+        n = f.normal; ax = max(range(3), key=lambda i: abs(n[i]))
+        for l in f.loops:
+            c = o.matrix_world @ l.vert.co
+            l[uv].uv = ((c.y, c.z) if ax == 0 else (c.x, c.z) if ax == 1 else (c.x, c.y))
+    b2.to_mesh(me); b2.free()
+    for poly in me.polygons: poly.use_smooth = True
+    HEDGES.append(o)
 for sx in (-1, 1):
     a, b = sorted((sx * 1.6, sx * 2.3)); hedge(a, PY0 + 1.2, b, -28.5)
     a, b = sorted((sx * 1.6, sx * 2.3)); hedge(a, -18.6, b, -15.8)
@@ -89,7 +109,7 @@ for k in range(4):                                                              
         cx = sx * (7 + k * 4.5)
         hedge(cx - 1.6, -28.5, cx + 1.6, -28.0, 0.55); hedge(cx - 1.6, -26.6, cx + 1.6, -26.1, 0.55)
         hedge(cx - 1.6, -28.5, cx - 1.1, -26.1, 0.55); hedge(cx + 1.1, -28.5, cx + 1.6, -26.1, 0.55)
-solid.append(H_.obj("Hedges"))
+solid.append(kit.join(HEDGES, "Hedges"))
 
 # ---------------------------------------------------------------- front iron fence, piers and gates
 F = Boxes(); P = Boxes()
