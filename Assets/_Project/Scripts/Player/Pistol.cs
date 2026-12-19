@@ -1,6 +1,7 @@
 // AI-assisted: written with Claude (Anthropic) for Castamere Games, Dec 2026. Reviewed and play-tested in Unity.
-// Silenced pistol, last resort: three rounds. Left mouse fires. A hit drops a guard (another guard who finds the
-// body raises the alarm) or knocks out a camera. The shot is quiet, not silent.
+// Silenced pistol: 8-round magazine plus spares, R reloads. Left mouse fires, right mouse aims. A hit drops a guard
+// (another guard who finds the body raises the alarm) or knocks out a camera. The shot is quiet, not silent.
+// Feel: camera kick, gun recoil, muzzle flash and smoke, ejected casing, sparks and bullet holes, hit marker.
 using System;
 using PrimeTween;
 using UnityEngine;
@@ -10,9 +11,13 @@ namespace RobNight
 {
     public class Pistol : MonoBehaviour
     {
-        public int Ammo = 3;
-        public float Range = 60f, Cooldown = 0.7f, NoiseRadius = 5f;
+        public int Ammo = 8, MagSize = 8, Reserve = 16;
+        public float Range = 60f, Cooldown = 0.28f, NoiseRadius = 5f, ReloadSeconds = 1.3f, AimSpeed = 14f;
         public static event Action Fired;
+        public static event Action Reloading;
+        /// <summary>Raised after a shot lands: true when it hit a guard or camera.</summary>
+        public static event Action<bool> Hit;
+        public bool IsReloading { get; private set; }
         [Header("Viewmodel (optional mesh; falls back to a blocky pistol)")]
         public GameObject ModelPrefab;
         public Vector3 ModelOffset, ModelEuler; public float ModelScale = 1f;
@@ -23,6 +28,11 @@ namespace RobNight
         public Vector3 GripRPos = new(0f, -0.08f, -0.08f), GripREuler = new(-22f, 0f, -90f);
         public Vector3 GripLPos = new(-0.04f, -0.09f, -0.05f), GripLEuler = new(-17f, 11f, 90f);
         Transform handsRig;
+        [Header("First-person body (preferred over the hands rig)")]
+        public GameObject BodyPrefab; public RuntimeAnimatorController BodyController;
+        public float ViewScale = 0.55f;
+        public Color BodyTint = new(0.16f, 0.16f, 0.17f);                         // pistol model scale under the camera
+        public Vector3 BodyHeadOffset = new(0f, -0.07f, -0.16f);   // where the body's head bone sits, camera space
         public Vector3 SuppressorPos = new(0f, 0.02f, 0.2f), MuzzlePos = new(0f, 0.02f, 0.3f);
 
         PlayerController player;
@@ -46,16 +56,18 @@ namespace RobNight
             bool armed = gm && gm.State == GameState.Playing && !player.Hidden;
             if (pivot) { bool vis = armed || (gm && gm.State == GameState.Paused); pivot.gameObject.SetActive(vis); if (handsRig) handsRig.gameObject.SetActive(vis); }
             cool -= Time.deltaTime;
-            bool aiming = armed && mouse != null && mouse.rightButton.isPressed && !player.Running;
-            Aim = Mathf.MoveTowards(Aim, aiming ? 1f : 0f, Time.deltaTime * 6f);
+            bool aiming = armed && mouse != null && mouse.rightButton.isPressed && !player.Running && !IsReloading;
+            Aim = Mathf.MoveTowards(Aim, aiming ? 1f : 0f, Time.deltaTime * AimSpeed);
+            var kb = Keyboard.current;
+            if (armed && kb != null && kb.rKey.wasPressedThisFrame) StartReload();
             if (pivot)
             {
                 float k = Mathf.SmoothStep(0f, 1f, Aim);
                 pivot.localPosition = Vector3.Lerp(HipPos, AdsPos, k);
                 pivot.localRotation = Quaternion.Slerp(Quaternion.Euler(HipEuler), Quaternion.identity, k);
             }
-            if (!armed || mouse == null || !mouse.leftButton.wasPressedThisFrame || cool > 0f) return;
-            if (Ammo <= 0) { gm.Say("Click. Out of ammo."); cool = 0.4f; return; }
+            if (!armed || mouse == null || !mouse.leftButton.wasPressedThisFrame || cool > 0f || IsReloading) return;
+            if (Ammo <= 0) { if (Reserve > 0) StartReload(); else { gm.Say("Click. Out of ammo."); cool = 0.4f; } return; }
             Fire();
         }
 
@@ -65,15 +77,34 @@ namespace RobNight
             Fired?.Invoke();
             Noise.Emit(transform.position, NoiseRadius);
             flash.enabled = true; Tween.Delay(0.05f, () => { if (flash) flash.enabled = false; });
-            Tween.PunchLocalRotation(model, new Vector3(-14f, 0f, 0f), 0.25f, frequency: 6);
-            Tween.PunchLocalPosition(model, new Vector3(0f, 0.01f, -0.06f), 0.2f, frequency: 6);
+            Tween.StopAll(model);
+            model.localRotation = Quaternion.identity; model.localPosition = Vector3.zero;
+            Tween.PunchLocalRotation(model, new Vector3(-16f - 6f * (1f - Aim), UnityEngine.Random.Range(-3f, 3f), UnityEngine.Random.Range(-4f, 4f)), 0.3f, frequency: 4);
+            Tween.PunchLocalPosition(model, new Vector3(0f, 0.012f, -0.09f), 0.22f, frequency: 4);
+            player.Kick(Mathf.Lerp(2.6f, 1.6f, Aim), UnityEngine.Random.Range(-0.7f, 0.7f));
+            GunFX.Muzzle(muzzle);
+            GunFX.Casing(model.TransformPoint(new Vector3(0.03f, 0.05f, 0.02f)), player.CamPivot);
 
             var cam = player.CamPivot;
-            if (!Physics.Raycast(cam.position, cam.forward, out var hit, Range, ~0, QueryTriggerInteraction.Ignore)) return;
+            // hip fire is a little loose, aimed fire is dead on
+            var dir = (cam.forward + (Vector3)(UnityEngine.Random.insideUnitCircle * 0.018f * (1f - Aim))).normalized;
+            if (!Physics.Raycast(cam.position, dir, out var hit, Range, ~0, QueryTriggerInteraction.Ignore)) return;
             var guard = hit.collider.GetComponentInParent<GuardAI>();
-            if (guard) { guard.TakeDown(); return; }
+            if (guard) { GunFX.Impact(hit, true); guard.TakeDown(); Hit?.Invoke(true); return; }
             var camera = hit.collider.GetComponentInParent<SecurityCamera>();
-            if (camera) camera.Break();
+            GunFX.Impact(hit, false);
+            if (camera) { camera.Break(); Hit?.Invoke(true); } else Hit?.Invoke(false);
+        }
+
+        void StartReload()
+        {
+            if (IsReloading || Reserve <= 0 || Ammo >= MagSize) return;
+            IsReloading = true; Reloading?.Invoke();
+            // dip the gun out of view, swap the magazine, bring it back
+            Tween.LocalRotation(model, Quaternion.Euler(35f, -20f, 40f), ReloadSeconds * 0.35f, Ease.OutQuad)
+                .Chain(Tween.Delay(ReloadSeconds * 0.3f))
+                .Chain(Tween.LocalRotation(model, Quaternion.identity, ReloadSeconds * 0.35f, Ease.OutBack))
+                .OnComplete(() => { int take = Mathf.Min(MagSize - Ammo, Reserve); Ammo += take; Reserve -= take; IsReloading = false; });
         }
 
         void BuildModel()
@@ -82,7 +113,7 @@ namespace RobNight
             var camT = player.CamPivot.GetComponentInChildren<Camera>().transform;
             pivot = new GameObject("PistolPivot").transform; pivot.SetParent(camT, false);
             pivot.localPosition = HipPos; pivot.localRotation = Quaternion.Euler(HipEuler);
-            model = new GameObject("Pistol").transform; model.SetParent(pivot, false); model.localScale = Vector3.one * 0.55f;
+            model = new GameObject("Pistol").transform; model.SetParent(pivot, false); model.localScale = Vector3.one * ViewScale;
             var metal = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = new Color(0.07f, 0.07f, 0.08f) };
             metal.SetFloat("_Metallic", 0.8f); metal.SetFloat("_Smoothness", 0.55f);
             if (ModelPrefab)
@@ -107,7 +138,24 @@ namespace RobNight
             flash = muzzle.gameObject.AddComponent<Light>(); flash.type = LightType.Point; flash.range = 4f; flash.intensity = 3f;
             flash.color = new Color(1f, 0.75f, 0.45f); flash.shadows = LightShadows.None; flash.enabled = false;
             foreach (var r in model.GetComponentsInChildren<Renderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            if (HandsPrefab)
+            if (BodyPrefab)
+            {
+                var gr = new GameObject("GripR").transform; gr.SetParent(model, false); gr.localPosition = GripRPos; gr.localRotation = Quaternion.Euler(GripREuler);
+                var gl = new GameObject("GripL").transform; gl.SetParent(model, false); gl.localPosition = GripLPos; gl.localRotation = Quaternion.Euler(GripLEuler);
+                var body = Instantiate(BodyPrefab, camT, false); body.name = "ViewBody"; handsRig = body.transform;
+                var an = body.GetComponent<Animator>() ?? body.AddComponent<Animator>();
+                an.runtimeAnimatorController = BodyController; an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                foreach (var r in body.GetComponentsInChildren<Renderer>())
+                { foreach (var m in r.materials) if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", BodyTint);   // black clothes and gloves
+                  r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true; }
+                foreach (var c in body.GetComponentsInChildren<Collider>()) Destroy(c);
+                var head = an.GetBoneTransform(HumanBodyBones.Head);
+                body.transform.localRotation = Quaternion.identity; body.transform.localPosition = Vector3.zero;
+                if (head) body.transform.localPosition = BodyHeadOffset - camT.InverseTransformPoint(head.position);
+                foreach (var leg in new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg }) { var b = an.GetBoneTransform(leg); if (b) b.localScale = Vector3.one * 0.001f; }
+                var vb = body.AddComponent<ViewBody>(); vb.GripR = gr; vb.GripL = gl; vb.HeadOffset = BodyHeadOffset;
+            }
+            else if (HandsPrefab)
             {
                 handsRig = Instantiate(HandsPrefab, camT, false).transform; handsRig.name = "Hands";
                 handsRig.localPosition = HandsRoot; handsRig.localRotation = Quaternion.identity; handsRig.localScale = Vector3.one * HandsScale;

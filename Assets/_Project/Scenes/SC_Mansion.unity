@@ -37087,10 +37087,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6901a8d8198e4c640a5477695fdd71dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobNight.Pistol
-  Ammo: 3
+  Ammo: 8
+  MagSize: 8
+  Reserve: 16
   Range: 60
-  Cooldown: 0.7
+  Cooldown: 0.28
   NoiseRadius: 5
+  ReloadSeconds: 1.3
+  AimSpeed: 14
   ModelPrefab: {fileID: 3276651733173299340, guid: 5de5b430f85df46488818fa458a4cc55, type: 3}
   ModelOffset: {x: 0, y: -0.012, z: 0.02}
   ModelEuler: {x: 0, y: 0, z: 0}
@@ -37098,18 +37102,23 @@ MonoBehaviour:
   HiddenParts:
   - Magazine
   - Bullet
-  HandsPrefab: {fileID: 2113642497015149370, guid: af8e4dfd103bc8745811d0ab7eb41228, type: 3}
+  HandsPrefab: {fileID: 0}
   HandsScale: 0.6
   HandsRoot: {x: 0, y: -0.2, z: 0}
   GripRPos: {x: 0, y: -0.08, z: -0.08}
-  GripREuler: {x: -22, y: 0, z: -90}
+  GripREuler: {x: -90, y: 0, z: 0}
   GripLPos: {x: -0.04, y: -0.09, z: -0.05}
   GripLEuler: {x: -17, y: 11, z: 90}
+  BodyPrefab: {fileID: 100154, guid: 765e2fde8c84f094e99304c6198491ea, type: 3}
+  BodyController: {fileID: 9100000, guid: d3b1f3a1599ae6d4891b2827e07bb65a, type: 2}
+  ViewScale: 1.2
+  BodyTint: {r: 0.16, g: 0.16, b: 0.17, a: 1}
+  BodyHeadOffset: {x: 0, y: -0.07, z: -0.16}
   SuppressorPos: {x: 0, y: 0.022, z: 0.16}
   MuzzlePos: {x: 0, y: 0.022, z: 0.26}
-  HipPos: {x: 0.12, y: -0.1, z: 0.22}
+  HipPos: {x: 0.16, y: -0.14, z: 0.41}
   HipEuler: {x: 0, y: -4, z: 0}
-  AdsPos: {x: 0, y: -0.023, z: 0.2}
+  AdsPos: {x: 0, y: -0.055, z: 0.34}
 --- !u!1 &1605973504
 GameObject:
   m_ObjectHideFlags: 0

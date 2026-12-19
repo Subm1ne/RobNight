@@ -23,6 +23,10 @@ namespace RobNight
         public bool Running { get; private set; }
         public float Speed { get; private set; }
         bool airborne;
+        Vector2 recoil;
+
+        /// <summary>Gun kick: the view jumps up (and a little sideways) and settles back on its own.</summary>
+        public void Kick(float up, float side) { recoil += new Vector2(up, side); pitch -= up * 0.25f; }
 
         /// <summary>Jump if standing on the ground and not crouched.</summary>
         public bool TryJump(bool grounded)
@@ -103,7 +107,8 @@ namespace RobNight
             bob += Speed * Time.deltaTime * (Running ? 1.9f : 2.3f);
             float bobY = Speed > 0.2f ? Mathf.Sin(bob * Mathf.PI) * (Running ? 0.045f : 0.025f) : 0f;
             CamPivot.localPosition = new Vector3(0f, h - 0.13f + bobY, 0f);
-            CamPivot.localRotation = Quaternion.Euler(pitch, 0f, Mathf.Sin(bob * Mathf.PI * 0.5f) * (Running ? 0.6f : 0f));
+            recoil = Vector2.Lerp(recoil, Vector2.zero, 9f * Time.deltaTime);
+            CamPivot.localRotation = Quaternion.Euler(pitch - recoil.x, recoil.y, Mathf.Sin(bob * Mathf.PI * 0.5f) * (Running ? 0.6f : 0f));
 
             // footsteps the guards can hear
             noiseTimer -= Time.deltaTime;

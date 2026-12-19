@@ -9,7 +9,7 @@ namespace RobNight
     public class BluffDirector : MonoBehaviour
     {
         public static BluffDirector I { get; private set; }
-        public float AnswerSeconds = 12f;
+        public float AnswerSeconds = 20f;
         public BluffService Service;
         public GameUI UI;
 
@@ -32,20 +32,35 @@ namespace RobNight
         IEnumerator Run()
         {
             var gm = GameManager.I;
-            UI.ShowBluffPrompt(guard.GuardName, "Who's there?!");
-            float t = AnswerSeconds;
-            while (!submitted && t > 0f) { t -= Time.unscaledDeltaTime; UI.SetBluffTimer(t / AnswerSeconds); yield return null; }
-            if (!submitted) answer = "";
-            UI.ShowBluffThinking(answer);
-
+            // the game is frozen during the talk; rendering at full rate would starve the local model of GPU time
+            int oldFps = Application.targetFrameRate, oldVsync = QualitySettings.vSyncCount;
+            QualitySettings.vSyncCount = 0; Application.targetFrameRate = 30;
             var ctx = new BluffContext { GuardName = guard.GuardName, Room = RoomOf(gm.Player.transform.position), Clock = gm.Clock, ItemsCarried = gm.Stolen, Alarm = gm.Alarm };
-            BluffResult result = default; bool done = false;
-            yield return Service.Judge(answer, ctx, r => { result = r; done = true; });
-            if (!done) result = BluffService.Fallback(answer, ctx, "no result");
+            string ask = "Who's there?!";
+            BluffResult result = default;
+            // up to two rounds: a "suspicious" first answer earns one follow-up question instead of ending the talk
+            for (ctx.Round = 1; ctx.Round <= 2; ctx.Round++)
+            {
+                submitted = false; answer = "";
+                UI.ShowBluffPrompt(guard.GuardName, ask, ctx.Round);
+                float t = AnswerSeconds;
+                while (!submitted && t > 0f) { t -= Time.unscaledDeltaTime; UI.SetBluffTimer(t / AnswerSeconds); yield return null; }
+                if (!submitted) answer = "";
+                UI.ShowBluffThinking(answer);
 
-            UI.ShowBluffReply(guard.GuardName, result);
-            yield return new WaitForSecondsRealtime(2.6f);
+                bool done = false;
+                Application.targetFrameRate = 8;
+                yield return Service.Judge(answer, ctx, r => { result = r; done = true; });
+                Application.targetFrameRate = 30;
+                if (!done) result = BluffService.Fallback(answer, ctx, "no result");
+                bool again = ctx.Round == 1 && result.Verdict == BluffVerdict.Suspicious;
+                UI.ShowBluffReply(guard.GuardName, result, again);
+                yield return new WaitForSecondsRealtime(again ? 1.8f : 2.6f);
+                if (!again) break;
+                ctx.PrevExcuse = answer; ctx.PrevLine = result.Line; ask = result.Line;
+            }
             UI.HideBluff();
+            Application.targetFrameRate = oldFps; QualitySettings.vSyncCount = oldVsync;
             var g = guard; guard = null;
             gm.EndBluff();
             g.ResolveBluff(result.Verdict);

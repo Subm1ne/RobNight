@@ -54,7 +54,7 @@ namespace RobNight
             // gear, bottom right: ammo and the Q listen cooldown
             gearText = Label(root, "", 22, White, TextAnchor.LowerRight);
             gearText.rectTransform.anchorMin = gearText.rectTransform.anchorMax = gearText.rectTransform.pivot = new Vector2(1, 0);
-            gearText.rectTransform.anchoredPosition = new Vector2(-40, 80); gearText.rectTransform.sizeDelta = new Vector2(420, 70);
+            gearText.rectTransform.anchoredPosition = new Vector2(-40, 80); gearText.rectTransform.sizeDelta = new Vector2(720, 70);
 
             // tip box, top right
             tipBox = NewRect("Tip", root); tipBox.anchorMin = tipBox.anchorMax = tipBox.pivot = new Vector2(1, 1);
@@ -67,7 +67,30 @@ namespace RobNight
             tipBody = Label(tipBox, "", 24, White, TextAnchor.UpperLeft); Fill(tipBody.rectTransform, 24, 44, 20, 14);
         }
 
-        void Start() => cameras = FindObjectsByType<SecurityCamera>(FindObjectsSortMode.None);
+        RectTransform hitMark; CanvasGroup hitGroup;
+        void Start()
+        {
+            cameras = FindObjectsByType<SecurityCamera>(FindObjectsSortMode.None);
+            // hit marker: four short ticks around the crosshair
+            hitMark = NewRect("HitMark", root); hitMark.anchorMin = hitMark.anchorMax = hitMark.pivot = new Vector2(0.5f, 0.5f); hitMark.sizeDelta = new Vector2(44, 44);
+            hitGroup = hitMark.gameObject.AddComponent<CanvasGroup>(); hitGroup.alpha = 0f;
+            for (int i = 0; i < 4; i++)
+            {
+                var t = NewImage("Tick", hitMark, White); var r = t.rectTransform;
+                r.sizeDelta = new Vector2(3, 12); r.localRotation = Quaternion.Euler(0, 0, 45 + 90 * i);
+                r.anchoredPosition = Quaternion.Euler(0, 0, 45 + 90 * i) * new Vector2(0, 13);
+            }
+            Pistol.Hit += OnHit;
+        }
+        void OnDestroy() => Pistol.Hit -= OnHit;
+        void OnHit(bool target)
+        {
+            if (!hitGroup) return;
+            foreach (var img in hitMark.GetComponentsInChildren<Image>()) img.color = target ? new Color(1f, 0.3f, 0.25f) : White;
+            hitGroup.alpha = 1f; hitMark.localScale = Vector3.one * (target ? 1.25f : 0.9f);
+            PrimeTween.Tween.Alpha(hitGroup, 0f, target ? 0.45f : 0.2f, PrimeTween.Ease.InQuad);
+            PrimeTween.Tween.Scale(hitMark, 1f, 0.15f);
+        }
 
         /// <summary>Show a tip once per session.</summary>
         public static void Tip(string id, string title, string body)
@@ -113,7 +136,7 @@ namespace RobNight
             var pistol = gm.Player ? gm.Player.GetComponent<Pistol>() : null;
             string q = FocusVision.Active ? "<color=#F2AD33>LISTENING</color>" : FocusVision.Cooldown01 > 0f ? $"recovering {Mathf.CeilToInt(FocusVision.Cooldown01 * 16f)}s" : "ready";
             gearText.supportRichText = true;
-            gearText.text = (pistol ? $"PISTOL  {new string('|', pistol.Ammo)}{new string('.', Mathf.Max(0, 3 - pistol.Ammo))}   (LMB shoot, RMB aim)\n" : "") + $"Q  LISTEN  {q}";
+            gearText.text = (pistol ? $"PISTOL  {(pistol.IsReloading ? "<color=#F2AD33>reloading</color>" : pistol.Ammo.ToString())} / {pistol.Reserve}   (LMB shoot, RMB aim, R reload)\n" : "") + $"Q  LISTEN  {q}";
 
             Triggers(gm);
             UpdateTips();

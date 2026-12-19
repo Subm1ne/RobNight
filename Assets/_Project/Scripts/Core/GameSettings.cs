@@ -24,7 +24,7 @@ namespace RobNight
         public static Difficulty Difficulty { get => (Difficulty)GetI("rn.difficulty", 1); set => SetI("rn.difficulty", (int)value); }
         public static float MouseScale { get => GetF("rn.mouse", 1f); set => SetF("rn.mouse", value); }
         public static int Quality { get => GetI("rn.quality", 2); set { SetI("rn.quality", value); Apply(); } }
-        public static int AntiAliasing { get => GetI("rn.aa", 2); set { SetI("rn.aa", value); Apply(); } }
+        public static int AntiAliasing { get => GetI("rn.aa", 3); set { SetI("rn.aa", value); Apply(); } }
         public static bool Fullscreen { get => GetI("rn.full", 1) == 1; set { SetI("rn.full", value ? 1 : 0); ApplyScreen(); } }
         public static int ResolutionIndex { get => GetI("rn.res", -1); set { SetI("rn.res", value); ApplyScreen(); } }
         public static float Fov { get => GetF("rn.fov", 72f); set { SetF("rn.fov", value); Apply(); } }

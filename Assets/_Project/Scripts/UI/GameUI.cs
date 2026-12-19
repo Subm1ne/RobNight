@@ -298,7 +298,7 @@ namespace RobNight
 
             toastText = Label(hud, "", 30, Ink, TextAnchor.MiddleCenter, ItalicFont); Corner(toastText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 230), new Vector2(1600, 60));
             toastText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
-            hintText = Label(hud, "WASD move   ·   Shift run   ·   Space jump   ·   C crouch   ·   E steal / hide / climb   ·   LMB shoot   ·   RMB aim   ·   Q listen   ·   Tab controls   ·   Esc pause",
+            hintText = Label(hud, "WASD move   ·   Shift run   ·   Space jump   ·   C crouch   ·   E steal / hide / climb   ·   LMB shoot   ·   RMB aim   ·   R reload   ·   Q listen   ·   Tab controls   ·   Esc pause",
                 21, Dim, TextAnchor.LowerCenter);
             Corner(hintText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1500, 34));
         }
@@ -372,15 +372,16 @@ namespace RobNight
             bluffInput.onSubmit.AddListener(v => { if (bluffInput.interactable) BluffDirector.I.Submit(v); });
             var tb = Img(box, "TimerBg", new Color(1, 1, 1, 0.1f)); Inset(tb.rectTransform, 44, 254, 44, 82);
             bluffTimer = Img(tb.rectTransform, "Timer", Gold); Stretch(bluffTimer.rectTransform); bluffTimer.type = Image.Type.Filled; bluffTimer.fillMethod = Image.FillMethod.Horizontal; bluffTimer.sprite = WhiteSprite();
-            bluffStatus = Label(box, "", 23, Dim, TextAnchor.UpperLeft, ItalicFont); Inset(bluffStatus.rectTransform, 44, 278, 44, 18);
+            bluffStatus = Label(box, "", 20, Dim, TextAnchor.UpperLeft, ItalicFont); Inset(bluffStatus.rectTransform, 44, 270, 44, 6);
             bluff.gameObject.SetActive(false);
         }
 
-        public void ShowBluffPrompt(string guard, string line)
+        public void ShowBluffPrompt(string guard, string line, int round = 1)
         {
             bluff.gameObject.SetActive(true);
             bluffGuard.text = guard; bluffLine.text = line; bluffLine.color = Ink;
-            bluffInput.text = ""; bluffInput.interactable = true; bluffStatus.text = "Answer from the dark. Say something he would believe.";
+            bluffInput.text = ""; bluffInput.interactable = true; bluffStatus.text = round >= 2 ? "Last chance. Answer his question, and keep your story straight."
+                : "Be specific: who you are and why you are here. Staff: Mrs. Hale (housekeeper), Mr. Bramble (cook), Mr. Finch (butler). A plumber is expected.";
             bluffTimer.transform.parent.gameObject.SetActive(true);
             EventSystem.current?.SetSelectedGameObject(bluffInput.gameObject); bluffInput.ActivateInputField();
             Tween.Scale(bluff.GetChild(1), 0.92f, 1f, 0.25f, Ease.OutBack, useUnscaledTime: true);
@@ -395,11 +396,11 @@ namespace RobNight
             bluffStatus.text = "The guard squints into the dark...";
         }
 
-        public void ShowBluffReply(string guard, BluffResult r)
+        public void ShowBluffReply(string guard, BluffResult r, bool followUp = false)
         {
             bluffLine.text = "\u201C" + r.Line + "\u201D";
             bluffLine.color = r.Verdict == BluffVerdict.Believe ? Gold : r.Verdict == BluffVerdict.Suspicious ? Ink : Danger;
-            string what = r.Verdict == BluffVerdict.Believe ? "He believes you." : r.Verdict == BluffVerdict.Suspicious ? "He is not convinced. He will keep an eye out." : "He doesn't buy it. Run!";
+            string what = followUp ? "He is not sure yet. Answer him." : r.Verdict == BluffVerdict.Believe ? "He believes you." : r.Verdict == BluffVerdict.Suspicious ? "He is not convinced. He will keep an eye out." : "He doesn't buy it. Run!";
             bluffStatus.text = what + (r.Fallback ? "   (offline guard)" : "");
             Tween.PunchScale(bluffLine.transform, Vector3.one * 0.06f, 0.3f, useUnscaledTime: true);
         }
