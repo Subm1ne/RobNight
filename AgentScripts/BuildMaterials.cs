@@ -41,6 +41,9 @@ public static class BuildMaterials
         made.Add(Plain("M_Felt", new Color(0.04f, 0.26f, 0.13f), 0f, 0.08f));
         made.Add(Plain("M_Leather", new Color(0.12f, 0.2f, 0.12f), 0f, 0.45f));
         made.Add(Plain("M_PianoBlack", new Color(0.015f, 0.015f, 0.018f), 0f, 0.92f));
+        made.Add(Textured("M_Asphalt", "gravel_floor", 1.5f, new Color(0.22f, 0.22f, 0.24f)));
+        made.Add(Textured("M_Hedge", "leafy_grass", 0.8f, new Color(0.28f, 0.42f, 0.24f)));
+        made.Add(Plain("M_Water", new Color(0.02f, 0.05f, 0.07f), 0f, 0.97f));
         made.Add(Emissive("M_Ember", new Color(1f, 0.32f, 0.06f), 4f));
         made.Add(Emissive("M_ScreenCCTV", new Color(0.5f, 0.66f, 0.72f), 1.6f));
         made.Add(Emissive("M_WindowLitWarm", new Color(1f, 0.55f, 0.22f), 1.3f));

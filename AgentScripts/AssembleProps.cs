@@ -1,5 +1,5 @@
 // Written with Claude: imports Mansion_Props.fbx (procedural furniture, curtains, anchors) and places the Poly Haven
-// glTF models listed in Assets/_Project/Data/ph_layout.json (Blender coordinates) into SC_Mansion under "PH_Props".
+// glTF models listed in ph_layout.tsv / ph_garden.tsv (Blender coordinates) into SC_Mansion under PH_Props / PH_Garden.
 using System; using System.Collections.Generic; using System.Linq; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine;
 
 public static class AssembleProps
@@ -11,7 +11,10 @@ public static class AssembleProps
 
     static Vector3 U(float x, float y, float z) => new Vector3(-x, z, -y);   // Blender (Z up, -Y front) -> Unity
 
-    public static string Build()
+    public static string Build() => Place(Fbx, "Mansion_Props", "Props_Solid", "Assets/_Project/Data/ph_layout.tsv", "PH_Props");
+    public static string Garden() => Place("Assets/_Project/Art/Models/Mansion/Mansion_Garden.fbx", "Mansion_Garden", "Garden_Solid", "Assets/_Project/Data/ph_garden.tsv", "PH_Garden");
+
+    static string Place(string Fbx, string rootName, string solidName, string tsv, string phRoot)
     {
         AssetDatabase.Refresh();
         var mi = (ModelImporter)AssetImporter.GetAtPath(Fbx);
@@ -20,17 +23,17 @@ public static class AssembleProps
         mi.SaveAndReimport();
         mi.SearchAndRemapMaterials(ModelImporterMaterialName.BasedOnMaterialName, ModelImporterMaterialSearch.Everywhere);
         mi.SaveAndReimport();
-        var old = GameObject.Find("Mansion_Props"); if (old) UnityEngine.Object.DestroyImmediate(old);
+        var old = GameObject.Find(rootName); if (old) UnityEngine.Object.DestroyImmediate(old);
         var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Fbx));
-        go.name = "Mansion_Props";
+        go.name = rootName;
         foreach (var mf in go.GetComponentsInChildren<MeshFilter>(true))
         {
             GameObjectUtility.SetStaticEditorFlags(mf.gameObject, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic);
-            if (mf.name == "Props_Solid") mf.gameObject.AddComponent<MeshCollider>();
+            if (mf.name == solidName) mf.gameObject.AddComponent<MeshCollider>();
         }
         var missingMats = go.GetComponentsInChildren<Renderer>().SelectMany(r => r.sharedMaterials)
             .Where(m => m == null || !AssetDatabase.GetAssetPath(m).StartsWith("Assets/_Project/Art/Materials")).Select(m => m ? m.name : "null").Distinct().ToArray();
-        string ph = PlacePolyHaven();
+        string ph = PlacePolyHaven(tsv, phRoot);
         EditorSceneManager.MarkSceneDirty(go.scene); EditorSceneManager.SaveOpenScenes();
         return $"unmapped=[{string.Join(",", missingMats)}] {ph}";
     }
@@ -47,17 +50,17 @@ public static class AssembleProps
             yield return new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
     }
 
-    static string PlacePolyHaven()
+    static string PlacePolyHaven(string tsv, string phRoot)
     {
         // JsonUtility cannot see types in a script-run assembly, so the layout is read as tab-separated text.
-        var layout = new Layout { items = System.IO.File.ReadAllLines("Assets/_Project/Data/ph_layout.tsv").Where(l => l.Length > 0).Select(l =>
+        var layout = new Layout { items = System.IO.File.ReadAllLines(tsv).Where(l => l.Length > 0).Select(l =>
         {
             var f = l.Split('\t'); var c = System.Globalization.CultureInfo.InvariantCulture;
             return new Item { id = f[0], x = float.Parse(f[1], c), y = float.Parse(f[2], c), z = float.Parse(f[3], c), face = float.Parse(f[4], c),
                               mode = f[5], s = float.Parse(f[6], c), col = f[7] == "1", on = int.Parse(f[8]) };
         }).ToArray() };
-        var old = GameObject.Find("PH_Props"); if (old) UnityEngine.Object.DestroyImmediate(old);
-        var root = new GameObject("PH_Props").transform;
+        var old = GameObject.Find(phRoot); if (old) UnityEngine.Object.DestroyImmediate(old);
+        var root = new GameObject(phRoot).transform;
         var placed = new List<GameObject>(); var missing = new HashSet<string>();
         int idx = -1;
         foreach (var it in layout.items)

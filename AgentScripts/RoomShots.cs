@@ -10,6 +10,8 @@ public static class RoomShots
         ("master", -12.6f, -0.6f, 5.7f, -18f, -8f, 4.8f), ("office", 12.6f, -0.6f, 5.7f, 18f, -8f, 4.8f), ("artroom", 9f, -0.6f, 5.7f, 9f, -9f, 5.4f),
         ("trophy", -6.6f, 5.4f, 5.7f, -11f, 0.6f, 5.0f), ("guestE", 12.6f, 0.6f, 5.7f, 18f, 5f, 4.9f), ("corridor", -19f, 8f, 5.7f, 0f, 8f, 5.4f),
         ("hall", 0f, 5.2f, 5.6f, 0f, -11f, 1.0f), ("dressing", -6.6f, -0.6f, 5.7f, -11f, -8f, 4.8f),
+        ("street", -14f, -44f, 1.8f, 0f, -14f, 3.0f), ("gate", 0f, -30.5f, 1.7f, 0f, -14f, 3.5f), ("aerial", -40f, -62f, 26f, 0f, 0f, 0f),
+        ("backgarden", 6f, 36f, 2.4f, 0f, 10f, 2.5f), ("side", 31f, -20f, 1.8f, 24f, 10f, 1.5f),
     };
     public static string All(string only)
     {
