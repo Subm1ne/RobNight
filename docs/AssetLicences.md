@@ -76,3 +76,6 @@
 | Model: vintage_suitcase | polyhaven.com/a/vintage_suitcase | CC0 | glTF 1k, placed by AssembleProps.cs |
 | Model: vintage_wooden_drawer_01 | polyhaven.com/a/vintage_wooden_drawer_01 | CC0 | glTF 1k, placed by AssembleProps.cs |
 | Model: wooden_candlestick | polyhaven.com/a/wooden_candlestick | CC0 | glTF 1k, placed by AssembleProps.cs |
+| Character: 77_Security (Casino FREE - Low Poly Asset Pack, ithappy) | assetstore.unity.com/packages/slug/393074 | Unity Asset Store Standard EULA | Guard model; MeshCollider replaced by a capsule |
+| Animations: Idle / Walk / Run (Apocalypse FREE - Low Poly Asset Pack, ithappy) | Unity Asset Store (Apocalypse FREE) | Unity Asset Store Standard EULA | Guard locomotion blend tree (AC_Guard.controller) |
+| AI model: Qwen2.5 3B via Ollama | ollama.com/library/qwen2.5 | Qwen Research License (model), MIT (Ollama) | Runs locally; not shipped in the build |
