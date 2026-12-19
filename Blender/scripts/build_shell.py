@@ -13,46 +13,8 @@ EXPORT = os.path.join(ROOT, "Blender", "export", "Mansion_Shell.fbx")
 UNITY_DST = os.path.join(ROOT, "Assets", "_Project", "Art", "Models", "Mansion", "Mansion_Shell.fbx")
 random.seed(7)
 
-H = 3.96                 # floor-to-floor = 22 risers of 0.18
-SLAB = 0.2               # upper floor slab spans z = H - SLAB .. H
-EXT_T, INT_T = 0.3, 0.2
-STEP_R, STEP_T = 0.18, 0.28
-NSTEP = round(H / STEP_R)
-GROUND_Z = -0.54         # garden level, three risers below the ground floor
-DOOR_W, DOOR_H = 1.2, 2.5
-GALLERY_Y = 3.0          # front edge of the upper gallery; the stairs land here
-
-# ---------------------------------------------------------------- rooms: name -> (x0, y0, x1, y1, floor)
-ROOMS = {
-    "Hall": (-6, -10, 6, 6, 0), "Service": (-6, 6, 6, 10, 0),
-    "Salon": (-20, -10, -12, 0, 0), "Parlor": (-12, -10, -6, 0, 0), "Library": (-20, 0, -12, 10, 0), "Billiard": (-12, 0, -6, 10, 0),
-    "Dining": (12, -10, 20, 0, 0), "Lounge": (6, -10, 12, 0, 0), "Kitchen": (12, 0, 20, 10, 0), "Security": (6, 0, 12, 10, 0),
-    "HallVoid": (-6, -10, 6, GALLERY_Y, 1), "Gallery": (-6, GALLERY_Y, 6, 6, 1), "Corridor": (-20, 6, 20, 10, 1),
-    "MasterBedroom": (-20, -10, -12, 0, 1), "Dressing": (-12, -10, -6, 0, 1), "GuestWest": (-20, 0, -12, 6, 1), "Trophy": (-12, 0, -6, 6, 1),
-    "Office": (12, -10, 20, 0, 1), "ArtRoom": (6, -10, 12, 0, 1), "GuestEast": (12, 0, 20, 6, 1), "Study": (6, 0, 12, 6, 1),
-}
-VOIDS = {"HallVoid"}
-# turret bay (west) = front half of an octagon centred on the front wall
-OCT_C, OCT_R = (-16.0, -10.0), 3.25
-OCT_A, OCT_S = OCT_R * math.cos(math.pi / 8), OCT_R * math.sin(math.pi / 8)
-def oct_v(k):  # vertex k of the full octagon (angles 22.5 + 45k degrees)
-    a = math.pi / 8 + k * math.pi / 4
-    return (OCT_C[0] + OCT_R * math.cos(a), OCT_C[1] + OCT_R * math.sin(a))
-BAY = [(OCT_C[0] - OCT_A, -10.0), oct_v(4), oct_v(5), oct_v(6), oct_v(7), (OCT_C[0] + OCT_A, -10.0)]
-EXTENSIONS = {  # floor area outside the main rectangle, by room (bounding boxes for lookups)
-    "Hall": [(-5, -12, 5, -10)], "HallVoid": [(-5, -12, 5, -10)],
-    "Salon": [(-19.1, -13.1, -12.9, -10)], "MasterBedroom": [(-19.1, -13.1, -12.9, -10)],
-    "Dining": [(13, -12, 19, -10)], "Office": [(13, -12, 19, -10)],
-}
-LINKS = [("Hall", "Parlor"), ("Hall", "Lounge"), ("Hall", "Service"), ("Parlor", "Salon"), ("Salon", "Library"), ("Parlor", "Billiard"),
-         ("Library", "Billiard"), ("Billiard", "Service"), ("Lounge", "Dining"), ("Dining", "Kitchen"), ("Lounge", "Security"),
-         ("Security", "Kitchen"), ("Security", "Service"),
-         ("Gallery", "Trophy"), ("Gallery", "Study"), ("Gallery", "Corridor"), ("MasterBedroom", "Dressing"), ("MasterBedroom", "GuestWest"),
-         ("Dressing", "Trophy"), ("GuestWest", "Corridor"), ("Trophy", "Corridor"), ("GuestWest", "Trophy"),
-         ("Office", "ArtRoom"), ("Office", "GuestEast"), ("ArtRoom", "Study"), ("GuestEast", "Corridor"), ("Study", "Corridor"), ("GuestEast", "Study")]
-LINKSET = {frozenset(l) for l in LINKS}
-VALUABLES = [("Salon", (-17.0, -6.0)), ("Library", (-18.5, 8.5)), ("Dining", (16.0, -4.0)), ("Billiard", (-9.0, 8.5)),
-             ("MasterBedroom", (-18.5, -7.0)), ("Office", (17.5, -7.5)), ("ArtRoom", (9.0, -8.5)), ("Trophy", (-9.0, 4.5))]
+from mansion_data import *   # rooms, heights, links, valuables
+import json
 
 # per-room look: wall paint, trim material, wainscot height (0 = none), wainscot material, floor
 WOOD, WHITE = "M_WoodDark", "M_TrimWhite"
@@ -83,6 +45,7 @@ class Boxes:
         return kit.join([kit.new_obj(f"{name}_{m}", bm, [m]) for m, bm in self.bms.items()], name)
 
 INT_TRIM, FACADE = Boxes(), Boxes()
+WINDOWS = []
 
 
 def room_at(x, y, floor):
@@ -177,6 +140,9 @@ def wall_piece(p0, p1, z0, height, thick, openings, centred, kind):
         else: dress_side(p0, d, n, L, z0, rface, -1, openings, right, ceiling)
     for k, o, sill, w, h in openings:
         if k != "window": continue
+        if kind == "ext" and left in STYLE and axis_aligned(d):
+            f = p0 + d * (o + w / 2) + n * lface
+            WINDOWS.append({"x": f.x, "y": f.y, "nx": n.x, "ny": n.y, "w": w, "h": h, "sill": sill, "z0": z0, "room": left})
         c = p0 + d * (o + w / 2) + n * ((lface + rface) / 2 - 0.06)
         arched = h >= 2.6
         wob = kit.window_frame(w, h - (w / 2 if arched else 0), "arched" if arched else "sash", "Win", lit=random.random() < 0.4)
@@ -459,7 +425,8 @@ for r in ROOMS:
     if r in VOIDS: continue
     assert inside(r, bpy.data.objects[f"Anchor_Room_{r}"].location), f"anchor for {r} outside its room"
 for i, (room, _) in enumerate(VALUABLES, 1):
-    assert inside(room, bpy.data.objects[f"Valuable_Slot_{i:02d}"].location), f"valuable {i} not in {room}"
+    v = bpy.data.objects[f"Valuable_Slot_{i:02d}"].location
+    assert room_at(v.x, v.y, ROOMS[room][4]) == room, f"valuable {i} not in {room}"
 floors = {ROOMS[r][4] for r, _ in VALUABLES}
 assert floors == {0, 1}, "valuables on both floors"
 missing = LINKSET - doors_built
@@ -492,4 +459,5 @@ os.makedirs(os.path.dirname(EXPORT), exist_ok=True)
 kit.export_fbx([root], EXPORT)
 os.makedirs(os.path.dirname(UNITY_DST), exist_ok=True)
 shutil.copyfile(EXPORT, UNITY_DST)
-print("EXPORTED", EXPORT)
+json.dump(WINDOWS, open(os.path.join(ROOT, "Blender", "export", "windows.json"), "w"), indent=0)
+print("EXPORTED", EXPORT, "windows", len(WINDOWS))

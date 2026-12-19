@@ -33,6 +33,16 @@ public static class BuildMaterials
         made.Add(Plain("M_Brass", new Color(0.78f, 0.57f, 0.25f), 1f, 0.75f));
         made.Add(Plain("M_Crystal", new Color(0.95f, 0.95f, 1f), 0f, 0.98f));
         made.Add(Glass("M_GlassWindow", new Color(0.55f, 0.65f, 0.75f, 0.3f)));
+        made.Add(Plain("M_BookRed", new Color(0.36f, 0.06f, 0.05f), 0f, 0.3f));
+        made.Add(Plain("M_BookGreen", new Color(0.07f, 0.2f, 0.11f), 0f, 0.3f));
+        made.Add(Plain("M_BookBlue", new Color(0.07f, 0.1f, 0.24f), 0f, 0.3f));
+        made.Add(Plain("M_BookBrown", new Color(0.27f, 0.14f, 0.06f), 0f, 0.3f));
+        made.Add(Plain("M_BookBlack", new Color(0.05f, 0.045f, 0.04f), 0f, 0.35f));
+        made.Add(Plain("M_Felt", new Color(0.04f, 0.26f, 0.13f), 0f, 0.08f));
+        made.Add(Plain("M_Leather", new Color(0.12f, 0.2f, 0.12f), 0f, 0.45f));
+        made.Add(Plain("M_PianoBlack", new Color(0.015f, 0.015f, 0.018f), 0f, 0.92f));
+        made.Add(Emissive("M_Ember", new Color(1f, 0.32f, 0.06f), 4f));
+        made.Add(Emissive("M_ScreenCCTV", new Color(0.5f, 0.66f, 0.72f), 1.6f));
         made.Add(Emissive("M_WindowLitWarm", new Color(1f, 0.55f, 0.22f), 1.3f));
         made.Add(Emissive("M_LampBulb", new Color(1f, 0.8f, 0.55f), 6f));
         made.Add(Emissive("M_LedRed", new Color(1f, 0.05f, 0.05f), 4f));
