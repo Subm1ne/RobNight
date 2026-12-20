@@ -14,7 +14,7 @@ def mat(name):
         "M_Brick": (0.45, 0.16, 0.12, 1), "M_TrimWhite": (0.85, 0.84, 0.8, 1), "M_RoofSlate": (0.08, 0.08, 0.09, 1),
         "M_WoodDark": (0.12, 0.06, 0.035, 1), "M_FloorParquet": (0.2, 0.11, 0.06, 1), "M_Wallpaper": (0.3, 0.06, 0.06, 1),
         "M_Carpet": (0.4, 0.06, 0.05, 1), "M_Marble": (0.75, 0.72, 0.66, 1), "M_IronBlack": (0.02, 0.02, 0.02, 1),
-        "M_Brass": (0.7, 0.5, 0.2, 1), "M_GlassWindow": (0.3, 0.4, 0.5, 1), "M_WindowLitWarm": (1.0, 0.7, 0.35, 1),
+        "M_Brass": (0.7, 0.5, 0.2, 1), "M_GlassWindow": (0.3, 0.4, 0.5, 1), "M_WindowLitWarm": (1.0, 0.7, 0.35, 1), "M_WindowInterior": (0.03, 0.025, 0.02, 1),
         "M_PathBrick": (0.4, 0.2, 0.15, 1), "M_Grass": (0.1, 0.2, 0.06, 1), "M_Gravel": (0.4, 0.37, 0.33, 1),
         "M_Velvet": (0.35, 0.03, 0.04, 1), "M_PlasterSage": (0.45, 0.52, 0.4, 1), "M_PlasterCream": (0.8, 0.72, 0.58, 1),
         "M_PlasterBlue": (0.35, 0.42, 0.52, 1), "M_PlasterGreen": (0.12, 0.2, 0.14, 1), "M_StoneGrey": (0.45, 0.44, 0.42, 1), "M_FloorHerringbone": (0.3, 0.18, 0.1, 1), "M_LampBulb": (1, 0.85, 0.6, 1),
@@ -244,9 +244,10 @@ def stair_flight(rise_total, width, step_rise=0.18, step_run=0.28, name="Stairs"
 
 # ---------------------------------------------------------------- windows & doors
 
-def window_frame(w, h, kind="sash", name="Window", lit=False, depth=0.12):
+def window_frame(w, h, kind="sash", name="Window", lit=False, depth=0.12, backdrop=False):
     """Frame centred on x (−w/2..w/2), bottom at z=0, glass plane at y=depth/2. Lit windows get an
-    emissive pane behind the glass (seen from outside at night)."""
+    emissive pane behind the glass (seen from outside at night); backdrop=True puts a dark room pane there instead,
+    for windows with no room behind them (dormers)."""
     bm = bmesh.new()
     t = 0.07  # frame bar
     add_box(bm, 0, -w / 2, 0, 0, w / 2, depth, t)                 # sill bar
@@ -267,6 +268,11 @@ def window_frame(w, h, kind="sash", name="Window", lit=False, depth=0.12):
         L = [bm.verts.new(p) for p in [(-w / 2 + t, ly, t), (w / 2 - t, ly, t), (w / 2 - t, ly, h - t), (-w / 2 + t, ly, h - t)]]
         fl = bm.faces.new(L); fl.material_index = 2
         mats.append("M_WindowLitWarm")
+    elif backdrop:
+        ly = depth + 0.02
+        L = [bm.verts.new(p) for p in [(-w / 2 + t, ly, t), (w / 2 - t, ly, t), (w / 2 - t, ly, h - t), (-w / 2 + t, ly, h - t)]]
+        fl = bm.faces.new(L); fl.material_index = 2
+        mats.append("M_WindowInterior")
     ob = new_obj(name, bm, mats)
     if kind == "arched":
         arch = arch_ring(w / 2, depth, name + "_Arch"); arch.location.z = h

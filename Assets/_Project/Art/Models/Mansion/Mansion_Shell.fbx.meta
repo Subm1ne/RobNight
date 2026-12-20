@@ -97,6 +97,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_WindowInterior
+    second: {fileID: 2100000, guid: 2348dc808f502b743b681c8c81c3683a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_WindowLitWarm
     second: {fileID: 2100000, guid: eb9142a6cf35c434e937ff4b016e48ff, type: 2}
   - first:

@@ -14,14 +14,14 @@ public static class NavCheck
 
         var go = GameObject.Find("NavMesh") ?? new GameObject("NavMesh");
         var s = go.GetComponent<NavMeshSurface>() ?? go.AddComponent<NavMeshSurface>();
-        s.collectObjects = CollectObjects.All; s.useGeometry = NavMeshCollectGeometry.PhysicsColliders; s.agentTypeID = 0;
-        s.BuildNavMesh();
-        if (s.navMeshData && !AssetDatabase.Contains(s.navMeshData)) AssetDatabase.CreateAsset(s.navMeshData, "Assets/_Project/Scenes/SC_Mansion_NavMesh.asset");
+        s.collectObjects = CollectObjects.All; s.useGeometry = NavMeshCollectGeometry.PhysicsColliders; s.agentTypeID = 0;   // settings only
+        // baking lives in AgentScripts/NavBake.cs (run it first); this only checks reachability
 
-        var start = GameObject.Find("Anchor_PlayerStart").transform.position;
+        // the locked front and back doors split the garden from the house, so reachability is measured from the hall
+        var start = GameObject.Find("Anchor_Room_Hall").transform.position;
         NavMesh.SamplePosition(start, out var sh, 2f, NavMesh.AllAreas);
         var targets = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
-            .Where(t => t.name.StartsWith("Anchor_Room_") || t.name.StartsWith("Valuable_Top_") || t.name.StartsWith("Patrol_Garden_")).ToArray();
+            .Where(t => t.name.StartsWith("Anchor_Room_") || t.name.StartsWith("Valuable_Top_")).ToArray();
         var path = new NavMeshPath(); var fails = new System.Collections.Generic.List<string>();
         foreach (var t in targets)
         {

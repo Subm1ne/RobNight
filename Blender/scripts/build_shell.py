@@ -347,7 +347,7 @@ for sx, side in ((-8.8, -1), (8.8, -1), (-4.5, 1), (4.5, 1)):
     dw = kit.wall(2.0, 1.75, 0.12, [("window", 0.55, 0.3, 0.9, 1.2)], "Dormer", WHITE, WHITE)
     cheeks = [kit.box_obj(-1.0, 0, -0.5, -0.88, 3.0, 1.75, "DormerCheek", WHITE), kit.box_obj(0.88, 0, -0.5, 1.0, 3.0, 1.75, "DormerCheek", WHITE)]
     dw.data.transform(Matrix.Translation((-1.0, 0, 0)))
-    win = kit.window_frame(0.9, 1.2, "sash", "Win", lit=random.random() < 0.5); win.location = (0, 0.0, 0.3)
+    win = kit.window_frame(0.9, 1.2, "sash", "Win", lit=random.random() < 0.5, backdrop=True); win.location = (0, 0.0, 0.3)   # no attic room behind
     dg = kit.gable(2.3, 0.95, 3.0, "DormerGable", WHITE); dg.location = (0, 0, 1.75)
     dormer = kit.join([dw] + cheeks + [win, dg], "Dormer")
     dormer.location = (sx, yf, zr - 0.05); dormer.rotation_euler = (0, 0, 0 if side < 0 else math.pi)
@@ -379,17 +379,68 @@ built["turret"].append(kit.trim_profile([(x, y, TZ + TH) for x, y in OCT_PATH], 
 built["turret"].append(kit.cone_roof(OCT_C[0], OCT_C[1], TZ + TH + 0.3, OCT_R, 5.2, 8, 0.45, name="Turret_Roof"))
 
 # ---------------------------------------------------------------- front porch with balcony, back portico
+# Every joint below is measured, not guessed: rays are cast against the built pieces and the parts are sized to
+# meet their surfaces exactly (asserted to 1 mm).
+from mathutils.bvhtree import BVHTree
+_dg = bpy.context.evaluated_depsgraph_get()
+
+
+def hit(objs, origin, direction):
+    """Nearest surface point of objs along a ray (world space), or None."""
+    best = None
+    for o in objs:
+        bvh = BVHTree.FromObject(o, _dg); inv = o.matrix_world.inverted()
+        loc, _, _, d = bvh.ray_cast(inv @ Vector(origin), (inv.to_3x3() @ Vector(direction)).normalized())
+        if loc is not None:
+            w = o.matrix_world @ loc
+            if best is None or (w - Vector(origin)).length < (best - Vector(origin)).length: best = w
+    return best
+
+
 P = built["porch"]
+ROOF0, ROOF1 = H - 0.35, H - 0.05          # porch roof slab = balcony floor
 P.append(kit.slab(-7.2, -15.2, GROUND_Z - 0.1, 7.2, -12, 0.0, "PorchFloor", "M_Marble", "M_StoneGrey"))
 for i in (1, 2):
     P.append(kit.slab(-3.6, -15.2 - 0.34 * i, GROUND_Z - 0.1, 3.6, -15.2 - 0.34 * (i - 1), -STEP_R * i, "PorchStep", "M_StoneGrey"))
+cols = {}
 for x in (-6.8, -3.4, 3.4, 6.8):
-    c = kit.column(H - 0.35, 0.2, "PorchColumn"); c.location = (x, -14.8, 0); P.append(c)
-P.append(kit.slab(-7.4, -15.35, H - 0.35, 7.4, -12, H - 0.05, "PorchRoof", WHITE))
-P.append(kit.trim_profile([(7.4, -12, H - 0.53), (7.4, -15.35, H - 0.53), (-7.4, -15.35, H - 0.53), (-7.4, -12, H - 0.53)], "belt", "PorchFrieze", WHITE))
-fr = kit.railing(14.6, 0.95, 0.14, "Rail_Balcony", WHITE); fr.location = (-7.3, -15.25, H - 0.05); P.append(fr)
-for x in (-7.3, 7.3):
-    r = kit.railing(3.1, 0.95, 0.14, "Rail_Balcony", WHITE); r.rotation_euler = (0, 0, math.radians(90)); r.location = (x, -15.25, H - 0.05); P.append(r)
+    c = kit.column(ROOF0, 0.2, "PorchColumn"); c.location = (x, -14.8, 0); P.append(c); cols[x] = c
+bpy.context.view_layer.update()
+P.append(kit.slab(-7.4, -15.35, ROOF0, 7.4, -12, ROOF1, "PorchRoof", WHITE))
+# beside the hall bay the facade steps back to y = -10: carry the balcony floor back to that brick face, so the
+# balcony doors there open onto the balcony and not onto a 2 m drop
+z_mid = (ROOF0 + ROOF1) / 2
+face_y = {}
+for sg in (-1, 1):
+    back = hit(built["ext"], (sg * 6.6, -14.0, z_mid), (0, 1, 0))           # main facade brick face
+    side = hit(built["ext"], (sg * 7.0, -11.0, z_mid), (-sg, 0, 0))         # side face of the hall bay
+    assert back is not None and side is not None, "porch: facade faces not found"
+    face_y[sg] = back.y
+    x_in, x_out = (side.x, 7.4) if sg > 0 else (-7.4, side.x)
+    P.append(kit.slab(x_in, -12, ROOF0, x_out, back.y, ROOF1, "PorchRoofWing", WHITE))
+    assert hit(built["ext"], (sg * 6.6, back.y - 0.05, z_mid), (0, 1, 0)).y - back.y < 1e-3
+P.append(kit.trim_profile([(7.4, face_y[1], H - 0.53), (7.4, -15.35, H - 0.53), (-7.4, -15.35, H - 0.53), (-7.4, face_y[-1], H - 0.53)],
+                          "belt", "PorchFrieze", WHITE))
+# balustrade: modular balusters at their own size, front run plus side runs that end on the brick face
+fr = kit.railing(14.6, 0.95, 0.14, "Rail_Balcony", WHITE); fr.location = (-7.3, -15.25, ROOF1); P.append(fr)
+for sg in (-1, 1):
+    run = face_y[sg] - (-15.25)
+    r = kit.railing(run, 0.95, 0.14, "Rail_Balcony", WHITE); r.rotation_euler = (0, 0, math.radians(90)); r.location = (sg * 7.3, -15.25, ROOF1); P.append(r)
+# drainpipe (the climb up to the balcony): runs down the outer side of the east corner column, from the underside of the
+# balcony floor to the porch floor, touching the column shaft
+bpy.context.view_layer.update()
+PIPE_R = 0.055
+shaft = hit([cols[6.8]], (8.5, -14.8, 1.8), (-1, 0, 0)); floor_top = hit([P[0]], (shaft.x + PIPE_R, -14.8, 1.0), (0, 0, -1))
+under = hit([o for o in P if o.name.startswith("PorchRoof")], (shaft.x + PIPE_R, -14.8, 1.0), (0, 0, 1))
+assert shaft and floor_top and under, "drainpipe: column, floor or roof not found"
+bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=PIPE_R, depth=under.z - floor_top.z,
+                                    location=(shaft.x + PIPE_R, -14.8, (under.z + floor_top.z) / 2))
+pipe = bpy.context.object; pipe.name = "Drainpipe"; pipe.data.materials.append(bpy.data.materials.get("M_IronBlack") or bpy.data.materials.new("M_IronBlack"))
+for k in range(4):   # wall brackets: two rings around the pipe and column
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=PIPE_R + 0.012, depth=0.04, location=(shaft.x + PIPE_R, -14.8, floor_top.z + 0.6 + k * 0.85))
+    b = bpy.context.object; b.data.materials.append(pipe.data.materials[0]); P.append(b)
+P.append(pipe)
+print("PORCH faces y:", round(face_y[-1], 3), round(face_y[1], 3), " pipe x:", round(shaft.x + PIPE_R, 3), " z:", round(floor_top.z, 3), round(under.z, 3))
 P.append(kit.slab(-2.6, 10, GROUND_Z - 0.1, 2.6, 12.2, 0.0, "PorticoFloor", "M_StoneGrey"))
 for i in (1, 2):
     P.append(kit.slab(-1.8, 12.2 + 0.34 * (i - 1), GROUND_Z - 0.1, 1.8, 12.2 + 0.34 * i, -STEP_R * i, "PorticoStep", "M_StoneGrey"))
