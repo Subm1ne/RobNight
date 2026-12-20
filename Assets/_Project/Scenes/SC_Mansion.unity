@@ -39540,18 +39540,18 @@ MonoBehaviour:
   HandsPrefab: {fileID: 0}
   HandsScale: 0.6
   HandsRoot: {x: 0, y: -0.2, z: 0}
-  GripRPos: {x: 0, y: -0.08, z: -0.08}
-  GripREuler: {x: -70, y: -90, z: 0}
+  GripRPos: {x: 0, y: -0.022, z: 0}
+  GripREuler: {x: 0, y: 0, z: 0}
   GripLPos: {x: -0.04, y: -0.09, z: -0.05}
   GripLEuler: {x: -70, y: 90, z: 0}
-  BodyPrefab: {fileID: 0}
-  BodyController: {fileID: 9100000, guid: d3b1f3a1599ae6d4891b2827e07bb65a, type: 2}
+  BodyPrefab: {fileID: 919132149155446097, guid: 22ec4c63bed137940a53ebdb1bb0517d, type: 3}
+  BodyController: {fileID: 9100000, guid: 8f4c0e73e341d0d43aee31e7f7bff2a0, type: 2}
+  ArmsScale: 0.85
   ViewScale: 1.2
-  BodyTint: {r: 0.16, g: 0.16, b: 0.17, a: 1}
-  BodyHeadOffset: {x: 0, y: -0.07, z: -0.16}
+  BodyTint: {r: 0.09, g: 0.09, b: 0.1, a: 1}
   SuppressorPos: {x: 0, y: 0.022, z: 0.16}
   MuzzlePos: {x: 0, y: 0.022, z: 0.26}
-  HipPos: {x: 0.18, y: -0.16, z: 0.45}
+  HipPos: {x: 0.18, y: -0.12, z: 0.45}
   HipEuler: {x: -4, y: 0, z: 0}
   AdsPos: {x: 0, y: -0.064, z: 0.42}
   ViewmodelFov: 45

@@ -30,15 +30,14 @@ namespace RobNight
         public Vector3 GripLPos = new(-0.04f, -0.09f, -0.05f), GripLEuler = new(-17f, 11f, 90f);
         Transform handsRig;
         [Header("First-person body (preferred over the hands rig)")]
-        public GameObject BodyPrefab; public RuntimeAnimatorController BodyController;
+        public GameObject BodyPrefab; public RuntimeAnimatorController BodyController; public float ArmsScale = 0.85f;
         public float ViewScale = 0.55f;
         public Color BodyTint = new(0.16f, 0.16f, 0.17f);                         // pistol model scale under the camera
-        public Vector3 BodyHeadOffset = new(0f, -0.07f, -0.16f);   // where the body's head bone sits, camera space
         public Vector3 SuppressorPos = new(0f, 0.02f, 0.2f), MuzzlePos = new(0f, 0.02f, 0.3f);
 
         PlayerController player;
         Transform model, muzzle, pivot;
-        public Vector3 HipPos = new(0.18f, -0.16f, 0.45f), HipEuler = new(0f, -4f, 0f), AdsPos = new(0f, -0.064f, 0.42f);
+        public Vector3 HipPos = new(0.18f, -0.12f, 0.45f), HipEuler = new(0f, -4f, 0f), AdsPos = new(0f, -0.064f, 0.42f);
         [Header("Viewmodel camera: the gun and hands draw on their own layer, through an overlay camera with a fixed FOV")]
         public float ViewmodelFov = 45f;
         [Header("Movement feel")]
@@ -154,23 +153,22 @@ namespace RobNight
             flash = muzzle.gameObject.AddComponent<Light>(); flash.type = LightType.Point; flash.range = 4f; flash.intensity = 3f;
             flash.color = new Color(1f, 0.75f, 0.45f); flash.shadows = LightShadows.None; flash.enabled = false;
             foreach (var r in model.GetComponentsInChildren<Renderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            SetupViewmodelCamera(camT.GetComponent<Camera>());
             if (BodyPrefab)
             {
                 var gr = new GameObject("GripR").transform; gr.SetParent(model, false); gr.localPosition = GripRPos; gr.localRotation = Quaternion.Euler(GripREuler);
-                var gl = new GameObject("GripL").transform; gl.SetParent(model, false); gl.localPosition = GripLPos; gl.localRotation = Quaternion.Euler(GripLEuler);
-                var body = Instantiate(BodyPrefab, camT, false); body.name = "ViewBody"; handsRig = body.transform;
+                var body = Instantiate(BodyPrefab, model, false); body.name = "ViewBody"; handsRig = body.transform;
+                body.transform.localScale = Vector3.one * ArmsScale;   // Mixamo hands are a little large next to this pistol
                 var an = body.GetComponent<Animator>() ?? body.AddComponent<Animator>();
                 an.runtimeAnimatorController = BodyController; an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var lit = Shader.Find("Universal Render Pipeline/Lit");
                 foreach (var r in body.GetComponentsInChildren<Renderer>())
-                { foreach (var m in r.materials) if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", BodyTint);   // black clothes and gloves
-                  r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true; }
+                {   // black sleeves and gloves: every submesh gets the same dark cloth
+                    var mats = new Material[r.sharedMaterials.Length];
+                    for (int i = 0; i < mats.Length; i++) { mats[i] = new Material(lit) { color = BodyTint }; mats[i].SetFloat("_Smoothness", 0.32f); }
+                    r.sharedMaterials = mats; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true; }
                 foreach (var c in body.GetComponentsInChildren<Collider>()) Destroy(c);
-                var head = an.GetBoneTransform(HumanBodyBones.Head);
-                body.transform.localRotation = Quaternion.identity; body.transform.localPosition = Vector3.zero;
-                if (head) body.transform.localPosition = BodyHeadOffset - camT.InverseTransformPoint(head.position);
-                foreach (var leg in new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg }) { var b = an.GetBoneTransform(leg); if (b) b.localScale = Vector3.one * 0.001f; }
-                var vb = body.AddComponent<ViewBody>(); vb.GripR = gr; vb.GripL = gl; vb.HeadOffset = BodyHeadOffset;
+                body.AddComponent<ViewBody>().GripR = gr;
             }
             else if (HandsPrefab)
             {
@@ -182,6 +180,7 @@ namespace RobNight
                 var gl = new GameObject("GripL").transform; gl.SetParent(model, false); gl.localPosition = GripLPos; gl.localRotation = Quaternion.Euler(GripLEuler);
                 var vh = handsRig.gameObject.AddComponent<ViewHands>(); vh.GripR = gr; vh.GripL = gl; vh.Init(handsRig);
             }
+            SetupViewmodelCamera(camT.GetComponent<Camera>());   // last, so the arms are moved to the viewmodel layer too
         }
 
         void SetupViewmodelCamera(Camera main)
