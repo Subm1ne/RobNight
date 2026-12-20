@@ -29,6 +29,8 @@ namespace RobNight
         public Vector3 GripLPos = new(-0.04f, -0.09f, -0.05f), GripLEuler = new(-17f, 11f, 90f);
         Transform handsRig;
         [Header("First-person body (preferred over the hands rig)")]
+        /// <summary>Gloved hands and sleeves modelled around the pistol in its own space (Blender/scripts/fp_arms.py). Used before BodyPrefab.</summary>
+        public GameObject ArmsPrefab;
         public GameObject BodyPrefab; public RuntimeAnimatorController BodyController;
         public float ViewScale = 0.55f;
         public Color BodyTint = new(0.16f, 0.16f, 0.17f);                         // pistol model scale under the camera
@@ -138,7 +140,18 @@ namespace RobNight
             flash = muzzle.gameObject.AddComponent<Light>(); flash.type = LightType.Point; flash.range = 4f; flash.intensity = 3f;
             flash.color = new Color(1f, 0.75f, 0.45f); flash.shadows = LightShadows.None; flash.enabled = false;
             foreach (var r in model.GetComponentsInChildren<Renderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            if (BodyPrefab)
+            if (ArmsPrefab)
+            {
+                var arms = Instantiate(ArmsPrefab, model, false); arms.name = "Arms"; handsRig = arms.transform;
+                var lit = Shader.Find("Universal Render Pipeline/Lit");
+                var glove = new Material(lit) { color = new Color(0.075f, 0.07f, 0.066f) }; glove.SetFloat("_Smoothness", 0.5f);
+                var sleeve = new Material(lit) { color = new Color(0.06f, 0.065f, 0.075f) }; sleeve.SetFloat("_Smoothness", 0.12f);
+                foreach (var r in arms.GetComponentsInChildren<Renderer>())
+                {   // the OBJ carries one submesh per Blender material: "Glove" and "Sleeve"
+                    var mats = r.sharedMaterials; for (int i = 0; i < mats.Length; i++) mats[i] = mats[i] && mats[i].name.Contains("Sleeve") ? sleeve : glove;
+                    r.sharedMaterials = mats; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
+            }
+            else if (BodyPrefab)
             {
                 var gr = new GameObject("GripR").transform; gr.SetParent(model, false); gr.localPosition = GripRPos; gr.localRotation = Quaternion.Euler(GripREuler);
                 var gl = new GameObject("GripL").transform; gl.SetParent(model, false); gl.localPosition = GripLPos; gl.localRotation = Quaternion.Euler(GripLEuler);

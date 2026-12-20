@@ -12,7 +12,7 @@ namespace RobNight
         Light cone;
         float seen, cooldown, phase;
         public bool Broken { get; private set; }
-        static readonly Color Idle = new(0.75f, 0.85f, 1f), Hot = new(1f, 0.15f, 0.1f);
+        static readonly Color Idle = new(1f, 0.97f, 0.92f), Hot = new(1f, 0.15f, 0.1f);
 
         void Start()
         {
@@ -20,14 +20,49 @@ namespace RobNight
             var go = new GameObject("Cone"); go.transform.SetParent(transform, false);
             cone = go.AddComponent<Light>();
             cone.type = LightType.Spot; cone.range = Range; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.6f;
-            cone.intensity = 2.2f; cone.color = Idle; cone.shadows = LightShadows.None;
-            if (!GetComponent<CameraFootprint>()) gameObject.AddComponent<CameraFootprint>();
+            // the white pool of light on the floor is what the camera sees; it turns red as the camera grows sure
+            cone.intensity = 4f; cone.color = Idle; cone.shadows = LightShadows.None;
             // the camera body is baked into the mansion mesh; this box is what a bullet hits
-            if (!GetComponent<Collider>()) { var bc = gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(0.45f, 0.4f, 0.55f); }
+            if (!GetComponent<Collider>()) { var bc = gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(0.4f, 0.4f, 0.6f); bc.center = new Vector3(0f, 0f, 0.22f); }
+            BuildModel();
+        }
+
+        static Material bodyMat, lensMat, ledMat;
+        Light led; Renderer ledR;
+
+        /// <summary>A white CCTV housing on a wall bracket that turns with the sweep; a red LED blinks while it watches.</summary>
+        void BuildModel()
+        {
+            if (!bodyMat)
+            {
+                var lit = Shader.Find("Universal Render Pipeline/Lit");
+                bodyMat = new Material(lit) { color = new Color(0.86f, 0.86f, 0.84f) }; bodyMat.SetFloat("_Smoothness", 0.55f); bodyMat.EnableKeyword("_EMISSION"); bodyMat.SetColor("_EmissionColor", new Color(0.12f, 0.12f, 0.12f));   // faint glow so it reads at night
+                lensMat = new Material(lit) { color = new Color(0.03f, 0.03f, 0.035f) }; lensMat.SetFloat("_Smoothness", 0.9f);
+                ledMat = new Material(lit) { color = Color.black }; ledMat.EnableKeyword("_EMISSION"); ledMat.SetColor("_EmissionColor", new Color(4f, 0.15f, 0.1f));
+            }
+            var mount = Part(PrimitiveType.Cube, transform.parent, transform.position, transform.rotation, new Vector3(0.16f, 0.2f, 0.05f), bodyMat);
+            mount.transform.rotation = Quaternion.Euler(0f, BaseYaw, 0f);
+            Part(PrimitiveType.Cube, transform, Vector3.zero, Quaternion.identity, new Vector3(0.05f, 0.05f, 0.18f), bodyMat, local: true).transform.localPosition = new Vector3(0f, 0.02f, 0.08f);
+            Part(PrimitiveType.Cube, transform, new Vector3(0f, 0.04f, 0.28f), Quaternion.identity, new Vector3(0.15f, 0.14f, 0.34f), bodyMat, local: true);
+            Part(PrimitiveType.Cube, transform, new Vector3(0f, 0.12f, 0.3f), Quaternion.identity, new Vector3(0.19f, 0.02f, 0.42f), bodyMat, local: true);   // sun hood
+            Part(PrimitiveType.Cylinder, transform, new Vector3(0f, 0.04f, 0.46f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.09f, 0.025f, 0.09f), lensMat, local: true);
+            var l = Part(PrimitiveType.Sphere, transform, new Vector3(0.05f, 0.09f, 0.45f), Quaternion.identity, Vector3.one * 0.022f, ledMat, local: true);
+            ledR = l.GetComponent<Renderer>();
+            led = l.AddComponent<Light>(); led.type = LightType.Point; led.color = new Color(1f, 0.15f, 0.1f); led.range = 1.4f; led.intensity = 0.8f; led.shadows = LightShadows.None;
+        }
+
+        static GameObject Part(PrimitiveType t, Transform parent, Vector3 pos, Quaternion rot, Vector3 scale, Material m, bool local = false)
+        {
+            var g = GameObject.CreatePrimitive(t); g.name = "CamPart"; Object.Destroy(g.GetComponent<Collider>());
+            g.transform.SetParent(parent, false);
+            if (local) { g.transform.localPosition = pos; g.transform.localRotation = rot; } else g.transform.SetPositionAndRotation(pos, rot);
+            g.transform.localScale = scale; var r = g.GetComponent<Renderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return g;
         }
 
         void Update()
         {
+            if (led) { bool on = !Broken && (Heat > 0.05f ? Mathf.Repeat(Time.time * 6f, 1f) < 0.5f : Mathf.Repeat(Time.time * 0.8f, 1f) < 0.15f); led.enabled = on; ledR.enabled = on; }
             if (Broken) return;
             float yaw = BaseYaw + Mathf.Sin((Time.time + phase) * SweepSpeed) * SweepAngle;
             transform.rotation = Quaternion.Euler(Tilt, yaw, 0f);

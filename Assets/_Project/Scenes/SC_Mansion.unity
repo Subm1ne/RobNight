@@ -22120,6 +22120,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8282800515957268746, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: ca442d776d1993249a867a1098832b5d, type: 2}
     - target: {fileID: -5367446852912906149, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -37126,6 +37130,7 @@ MonoBehaviour:
   GripREuler: {x: -70, y: -90, z: 0}
   GripLPos: {x: -0.04, y: -0.09, z: -0.05}
   GripLEuler: {x: -70, y: 90, z: 0}
+  ArmsPrefab: {fileID: 919132149155446097, guid: 6b0562d1dbc117f43a0154725e95424b, type: 3}
   BodyPrefab: {fileID: 100154, guid: 765e2fde8c84f094e99304c6198491ea, type: 3}
   BodyController: {fileID: 9100000, guid: d3b1f3a1599ae6d4891b2827e07bb65a, type: 2}
   ViewScale: 1.2
@@ -37133,8 +37138,8 @@ MonoBehaviour:
   BodyHeadOffset: {x: 0, y: -0.07, z: -0.16}
   SuppressorPos: {x: 0, y: 0.022, z: 0.16}
   MuzzlePos: {x: 0, y: 0.022, z: 0.26}
-  HipPos: {x: 0.065, y: -0.095, z: 0.25}
-  HipEuler: {x: 0, y: 0, z: 0}
+  HipPos: {x: 0.035, y: -0.045, z: 0.3}
+  HipEuler: {x: -4, y: 0, z: 0}
   AdsPos: {x: 0, y: -0.055, z: 0.34}
 --- !u!1 &1605973504
 GameObject:

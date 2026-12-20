@@ -10,7 +10,6 @@ public static class FpsAB {
     int cas = urp.shadowCascadeCount; float dist = urp.shadowDistance; urp.shadowCascadeCount = 1; urp.shadowDistance = 30f; s += $"1 cascade 30m {await Measure():F1}\n"; urp.shadowCascadeCount = cas; urp.shadowDistance = dist;
     var trees = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None).Where(r => r.name.ToLower().Contains("tree") || r.name.ToLower().Contains("oak") || r.name.ToLower().Contains("spruce") || (r.transform.parent && (r.transform.parent.name.ToLower().Contains("tree")))).ToArray();
     foreach (var r in trees) r.enabled = false; s += $"trees off ({trees.Length}) {await Measure():F1}\n"; foreach (var r in trees) r.enabled = true;
-    var fps2 = Object.FindObjectsByType<CameraFootprint>(FindObjectsSortMode.None); foreach (var f in fps2) f.enabled = false; s += $"footprints off {await Measure():F1}\n"; foreach (var f in fps2) f.enabled = true;
     var ls = Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Where(l => l.type != LightType.Directional && l.enabled).ToArray(); var far = ls.Where(l => Vector3.Distance(l.transform.position, gm.Player.transform.position) > 25f).ToArray();
     foreach (var l in far) l.enabled = false; s += $"lights >25m off ({far.Length}/{ls.Length}) {await Measure():F1}\n"; foreach (var l in far) l.enabled = true;
     var sh = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None).Where(r => r.shadowCastingMode != ShadowCastingMode.Off).ToArray(); var keep = sh.Select(r => r.shadowCastingMode).ToArray();

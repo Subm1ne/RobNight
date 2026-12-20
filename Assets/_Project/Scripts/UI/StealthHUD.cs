@@ -169,7 +169,7 @@ namespace RobNight
             if (investigate) Tip("inv", "HE IS COMING TO LOOK", "The guard stops, stares, then walks to where he saw or heard you. Move away quietly, do not run.");
             if (chase) Tip("chase", "YOU'VE BEEN SPOTTED", "Run, break line of sight around a corner and keep moving. He gives up after a few seconds without seeing you.");
             if (t > 25f) Tip("listen", "LISTEN (Q)", "Press Q to listen: guards nearby show through walls for a few seconds. Then you need a moment before you can do it again.");
-            if (cameras != null) foreach (var c in cameras) if (c && c.Heat > 0.05f) { Tip("cam", "CAMERA", "The blue patch on the floor is what it sees right now; it turns red as it fills up. Stay in it too long and the alarm goes off. Wait until it sweeps away, or shoot it (left mouse) to break it. The kitchen window and the drainpipe avoid the back door."); break; }
+            if (cameras != null) foreach (var c in cameras) if (c && c.Heat > 0.05f) { Tip("cam", "CAMERA", "The white pool of light it throws is what it sees right now; it turns red as it fills up. Stay in it too long and the alarm goes off. Wait until it sweeps away, or shoot it (left mouse) to break it. The kitchen window and the drainpipe avoid the back door."); break; }
         }
 
         void UpdateTips()
