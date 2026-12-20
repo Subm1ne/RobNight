@@ -65,7 +65,7 @@ namespace RobNight
             // gear, bottom right: ammo and the Q listen cooldown
             gearText = Label(root, "", 22, White, TextAnchor.LowerRight);
             gearText.rectTransform.anchorMin = gearText.rectTransform.anchorMax = gearText.rectTransform.pivot = new Vector2(1, 0);
-            gearText.rectTransform.anchoredPosition = new Vector2(-40, 80); gearText.rectTransform.sizeDelta = new Vector2(720, 70);
+            gearText.rectTransform.anchoredPosition = new Vector2(-40, 70); gearText.rectTransform.sizeDelta = new Vector2(720, 130);
 
             // tip box, top right
             tipBox = NewRect("Tip", root); tipBox.anchorMin = tipBox.anchorMax = tipBox.pivot = new Vector2(1, 1);
@@ -116,7 +116,7 @@ namespace RobNight
         {
             var gm = GameManager.I;
             bool live = gm != null && (gm.State == GameState.Playing || gm.State == GameState.Bluff);
-            rootGroup.alpha = live || (gm != null && gm.State == GameState.Paused) ? 1f : 0f;
+            rootGroup.alpha = live ? 1f : 0f;
             bool hid = gm != null && gm.Player && gm.Player.Hidden;
             if (hideGroup) hideGroup.alpha = Mathf.MoveTowards(hideGroup.alpha, hid ? 1f : 0f, Time.unscaledDeltaTime * 3f);
             if (gm == null || !live) { UpdateTips(); return; }
@@ -151,7 +151,7 @@ namespace RobNight
             var pistol = gm.Player ? gm.Player.GetComponent<Pistol>() : null;
             string q = FocusVision.Active ? "<color=#F2AD33>LISTENING</color>" : FocusVision.Cooldown01 > 0f ? $"recovering {Mathf.CeilToInt(FocusVision.Cooldown01 * 16f)}s" : "ready";
             gearText.supportRichText = true;
-            gearText.text = (pistol ? $"PISTOL  {(pistol.IsReloading ? "<color=#F2AD33>reloading</color>" : pistol.Ammo.ToString())} / {pistol.Reserve}   (LMB shoot, RMB aim, R reload)\n" : "") + $"Q  LISTEN  {q}";
+            gearText.text = (pistol ? (pistol.IsReloading ? "<size=30><color=#F2AD33>RELOADING</color></size>" : $"<size=44>{pistol.Ammo}</size><color=#9A8F7D>  /  {pistol.Reserve}</color>") + "\n<size=17><color=#9A8F7D>PISTOL   ·   R RELOAD</color></size>\n" : "") + $"<size=17>Q  LISTEN   {q}</size>";
 
             Triggers(gm);
             UpdateTips();

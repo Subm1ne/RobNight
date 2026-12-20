@@ -44,7 +44,7 @@ namespace RobNight
         void LateUpdate()
         {
             var gm = GameManager.I; var cam = Camera.main;
-            bool live = gm && cam && (gm.State == GameState.Playing || gm.State == GameState.Paused);
+            bool live = gm && cam && gm.State == GameState.Playing;
             root.gameObject.SetActive(live);
             if (!live) return;
             foreach (var v in Valuable.All)

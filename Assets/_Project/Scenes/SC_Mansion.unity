@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.012
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.09, g: 0.11, b: 0.18, a: 1}
-  m_AmbientEquatorColor: {r: 0.06, g: 0.065, b: 0.09, a: 1}
-  m_AmbientGroundColor: {r: 0.03, g: 0.03, b: 0.035, a: 1}
+  m_AmbientSkyColor: {r: 0.126, g: 0.154, b: 0.252, a: 1.4}
+  m_AmbientEquatorColor: {r: 0.084, g: 0.091, b: 0.126, a: 1.4}
+  m_AmbientGroundColor: {r: 0.042, g: 0.042, b: 0.049, a: 1.4}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -37054,7 +37054,7 @@ CharacterController:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Height: 1.75
   m_Radius: 0.3

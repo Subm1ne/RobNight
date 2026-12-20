@@ -99,6 +99,7 @@ namespace RobNight
         {
             MenuCamera.gameObject.SetActive(false);
             Player.gameObject.SetActive(true);
+            var cc = Player.GetComponent<CharacterController>(); if (cc && !cc.enabled) cc.enabled = true;   // a disabled controller would freeze the thief in place
             TimeLeft = NightSeconds; Elapsed = 0f; RunStartTime = Time.time;
             SetState(GameState.Playing);
         }

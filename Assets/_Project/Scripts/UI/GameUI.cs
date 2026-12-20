@@ -27,6 +27,7 @@ namespace RobNight
 
         RectTransform root, menu, menuMain, howTo, credits, settings, hud, pause, pauseMain, end, bluff;
         Text clockText, lootText, eyeText, promptText, toastText, hintText, endTitle, endBody, menuDifficulty;
+        RectTransform keyCap;
         Text bluffGuard, bluffLine, bluffStatus; InputField bluffInput; Image bluffTimer, holdFill, eyeBar;
         Image fade;
         RectTransform settingsReturn;
@@ -61,7 +62,7 @@ namespace RobNight
         void OnState(GameState s)
         {
             menu.gameObject.SetActive(s == GameState.Menu);
-            hud.gameObject.SetActive(s == GameState.Playing || s == GameState.Bluff || s == GameState.Paused);
+            hud.gameObject.SetActive(s == GameState.Playing || s == GameState.Bluff);
             pause.gameObject.SetActive(s == GameState.Paused);
             end.gameObject.SetActive(s == GameState.Ended);
             settings.gameObject.SetActive(false);
@@ -98,8 +99,13 @@ namespace RobNight
             eyeBar.fillAmount = chase ? 1f : sus; eyeBar.color = eyeText.color;
 
             var it = Interactor ? Interactor.Current : null;
-            promptText.text = it ? it.Prompt : "";
+            // "Hold E  -  take the vase" becomes a gold key cap with "E" plus "HOLD  ·  take the vase"
+            string raw = it ? it.Prompt : "";
+            bool hold = raw.StartsWith("Hold E"); string body = System.Text.RegularExpressions.Regex.Replace(raw, @"^(Hold )?E\s+-\s+", "");
+            promptText.text = body.Length > 0 ? (hold ? "<size=20><color=#D6AB61>HOLD</color></size>   " : "") + char.ToUpper(body[0]) + body.Substring(1) : "";
             promptText.color = it && !it.CanInteract ? Dim : Ink;
+            keyCap.gameObject.SetActive(body.Length > 0 && raw != body);
+            if (keyCap.gameObject.activeSelf) keyCap.anchoredPosition = new Vector2(-promptText.preferredWidth * 0.5f - 40f, -90f);
             holdFill.transform.parent.gameObject.SetActive(it && it.CanInteract);
             holdFill.fillAmount = Interactor ? Interactor.Progress : 0f;
 
@@ -293,6 +299,9 @@ namespace RobNight
             var dot = Img(hud, "Crosshair", new Color(1, 1, 1, 0.5f)); Corner(dot.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4, 4));
             promptText = Label(hud, "", 30, Ink, TextAnchor.MiddleCenter); Corner(promptText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -90), new Vector2(1400, 50));
             promptText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
+            var cap = Img(hud, "KeyCap", new Color(0.05f, 0.04f, 0.03f, 0.85f)); keyCap = cap.rectTransform; Corner(keyCap, new Vector2(0.5f, 0.5f), new Vector2(0, -90), new Vector2(44, 44));
+            var capEdge = cap.gameObject.AddComponent<Outline>(); capEdge.effectColor = Gold; capEdge.effectDistance = new Vector2(2, -2);
+            var capT = Label(keyCap, "E", 28, Gold, TextAnchor.MiddleCenter, TitleFont); Stretch(capT.rectTransform);
             var holdBg = Img(hud, "HoldBg", new Color(1, 1, 1, 0.15f)); Corner(holdBg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -124), new Vector2(320, 4));
             holdFill = Img(holdBg.rectTransform, "Hold", Gold); Stretch(holdFill.rectTransform); holdFill.type = Image.Type.Filled; holdFill.fillMethod = Image.FillMethod.Horizontal; holdFill.sprite = WhiteSprite();
 
