@@ -72,7 +72,7 @@ namespace RobNight
                 // walking bob (a figure eight, stronger when running, nearly gone while aiming) and a lag behind mouse turns
                 float speed01 = player.Speed / player.WalkSpeed;
                 bobWeight = Mathf.MoveTowards(bobWeight, Mathf.Clamp01(speed01), Time.deltaTime * 4f);
-                bobPhase += Time.deltaTime * BobSpeed * Mathf.Max(1f, speed01) * Mathf.PI * 2f;
+                bobPhase += Time.deltaTime * BobSpeed * Mathf.Max(1f, 1f + (speed01 - 1f) * 0.35f) * Mathf.PI * 2f;   // running speeds the eight up only a little
                 float amp = BobAmount * bobWeight * Mathf.Lerp(1f, 0.15f, k) * (player.Running ? 1.6f : 1f);
                 var bob = new Vector3(Mathf.Sin(bobPhase) * amp, -Mathf.Abs(Mathf.Cos(bobPhase)) * amp, 0f);
                 var md = armed && mouse != null ? mouse.delta.ReadValue() : Vector2.zero;
