@@ -161,7 +161,7 @@ namespace RobNight
                 "Code and mansion modelling written with AI assistance (Claude, Anthropic); see the project report and prompt log.\n\n" +
                 "<color=#D6AB61>ART</color>\nFurniture, props and textures: Poly Haven (CC0), polyhaven.com\n" +
                 "Guards: Bodyguards and Police officer models; guard animations: Apocalypse FREE by ithappy\n" +
-                "Trees: Big Oak Tree FREE (ALP) and European Forests - Realistic Trees; pistol: SSG226 by Poly Bebop; hands: mid/high poly rigged weapons pack (all Unity Asset Store EULA)\n" +
+                "Trees: Big Oak Tree FREE (ALP) and European Forests - Realistic Trees; pistol: SSG226 by Poly Bebop (all Unity Asset Store EULA)\nFirst-person arms: X Bot with the Pistol Idle animation from Mixamo (Adobe, Mixamo terms)\n" +
                 "Fonts: Old Standard TT (Alexey Kryukov) and IM FELL English SC (Igino Marini), SIL Open Font License\n\n" +
                 "<color=#D6AB61>SOUND AND MUSIC</color> (free packs, Unity Asset Store EULA)\n" +
                 "Atmospheric Horror Music by Evan Moxie Kitchener  ·  Dynamic Music  ·  Horror Music Free Starter Kit  ·  Ultimate Horror Collection  ·  " +
