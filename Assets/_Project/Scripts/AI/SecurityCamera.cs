@@ -14,6 +14,17 @@ namespace RobNight
         public bool Broken { get; private set; }
         static readonly Color Idle = new(1f, 0.97f, 0.92f), Hot = new(1f, 0.15f, 0.1f);
 
+        readonly System.Collections.Generic.List<Light> floods = new();
+
+        void Awake()
+        {
+            // a floodlight hung beside the camera would read as the camera's own pool of light while it stood still and
+            // outlived the camera: it turns with the camera and dies with it instead (Awake, before LightCuller lists lights)
+            foreach (var l in FindObjectsByType<Light>())
+                if (l.type == LightType.Spot && !l.GetComponentInParent<SecurityCamera>() && Vector3.Distance(l.transform.position, transform.position) < 2f)
+                { l.transform.SetParent(transform, true); l.transform.rotation = transform.rotation; floods.Add(l); }
+        }
+
         void Start()
         {
             phase = Random.value * 10f;
@@ -94,8 +105,13 @@ namespace RobNight
             // the lens droops, the light stutters and dies, then the wreck sparks now and then
             PrimeTween.Tween.Rotation(transform, Quaternion.Euler(68f, BaseYaw + 18f, 12f), 0.5f, PrimeTween.Ease.OutBounce);
             cone.color = Hot;
-            for (int i = 0; i < 7; i++) { cone.enabled = !cone.enabled; cone.intensity = Random.Range(0.5f, 3f); yield return new WaitForSeconds(Random.Range(0.04f, 0.12f)); }
-            cone.enabled = false;
+            for (int i = 0; i < 7; i++)
+            {
+                cone.enabled = !cone.enabled; cone.intensity = Random.Range(0.5f, 3f);
+                foreach (var f in floods) f.enabled = cone.enabled;
+                yield return new WaitForSeconds(Random.Range(0.04f, 0.12f));
+            }
+            cone.enabled = false; foreach (var f in floods) f.enabled = false;
             while (this)
             {
                 yield return new WaitForSeconds(Random.Range(1.2f, 3.5f));
