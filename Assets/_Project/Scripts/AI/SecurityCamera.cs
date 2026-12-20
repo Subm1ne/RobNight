@@ -10,12 +10,12 @@ namespace RobNight
         public float SweepAngle = 35f, SweepSpeed = 0.35f, Range = 13f, ConeAngle = 46f, Tilt = 32f, DetectSeconds = 1.6f;
         public float BaseYaw;
         Light cone;
-        /// <summary>Bright on purpose: the moving white pool is the camera's view and must stand out from the house lights.</summary>
-        public float PoolBrightness = 1.8f;
+        /// <summary>Bright on purpose: the moving red pool is the camera's view and must stand out from the house lights.</summary>
+        public float PoolBrightness = 2.6f;   // red reads darker than white, so a little stronger
         float ConeIntensity;
         float seen, cooldown, phase;
         public bool Broken { get; private set; }
-        static readonly Color Idle = new(1f, 0.97f, 0.92f), Hot = new(1f, 0.15f, 0.1f);
+        static readonly Color Idle = new(1f, 0.1f, 0.07f), Hot = new(1f, 0.02f, 0.01f);
 
         readonly System.Collections.Generic.List<Light> floods = new();
 
@@ -37,7 +37,7 @@ namespace RobNight
             float d = Physics.Raycast(transform.position + transform.forward * 0.6f, transform.forward, out var hit, 30f, ~0, QueryTriggerInteraction.Ignore) ? hit.distance + 0.6f : Range;
             ConeIntensity = PoolBrightness * d * d;
             cone.type = LightType.Spot; cone.range = d * 1.6f; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.85f;   // crisp edge: the pool reads as a shape
-            // the white pool of light on the floor is what the camera sees; it turns red as the camera grows sure
+            // the red pool of light on the floor is what the camera sees; it grows brighter and pulses as the camera grows sure
             cone.intensity = ConeIntensity; cone.color = Idle; cone.shadows = LightShadows.None;
             // the camera body is baked into the mansion mesh; this box is what a bullet hits
             if (!GetComponent<Collider>()) { var bc = gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(0.4f, 0.4f, 0.6f); bc.center = new Vector3(0f, 0f, 0.22f); }
@@ -88,7 +88,9 @@ namespace RobNight
             cooldown -= Time.deltaTime;
             if (!gm.InGrace && Sees(gm.Player)) seen += Time.deltaTime * GameSettings.AwarenessScale * LightMeter.Exposure; else seen = Mathf.Max(0f, seen - Time.deltaTime * 0.5f);
             float heat = Mathf.Clamp01(seen / DetectSeconds);
-            cone.color = Color.Lerp(Idle, Hot, gm.Alarm ? 1f : heat);
+            float h = gm.Alarm ? 1f : heat;
+            cone.color = Color.Lerp(Idle, Hot, h);
+            cone.intensity = ConeIntensity * (1f + h * (1.2f + 0.5f * Mathf.Sin(Time.time * 14f)));   // brighter and pulsing as it fills
             if (seen >= DetectSeconds && cooldown <= 0f)
             {
                 cooldown = 12f; seen = 0f;
