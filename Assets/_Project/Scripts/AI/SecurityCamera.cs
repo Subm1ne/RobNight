@@ -10,6 +10,9 @@ namespace RobNight
         public float SweepAngle = 35f, SweepSpeed = 0.35f, Range = 13f, ConeAngle = 46f, Tilt = 32f, DetectSeconds = 1.6f;
         public float BaseYaw;
         Light cone;
+        /// <summary>Bright on purpose: the moving white pool is the camera's view and must stand out from the house lights.</summary>
+        public float PoolBrightness = 1.8f;
+        float ConeIntensity;
         float seen, cooldown, phase;
         public bool Broken { get; private set; }
         static readonly Color Idle = new(1f, 0.97f, 0.92f), Hot = new(1f, 0.15f, 0.1f);
@@ -22,7 +25,7 @@ namespace RobNight
             // outlived the camera: it turns with the camera and dies with it instead (Awake, before LightCuller lists lights)
             foreach (var l in FindObjectsByType<Light>())
                 if (l.type == LightType.Spot && !l.GetComponentInParent<SecurityCamera>() && Vector3.Distance(l.transform.position, transform.position) < 2f)
-                { l.transform.SetParent(transform, true); l.transform.rotation = transform.rotation; floods.Add(l); }
+                { l.transform.SetParent(transform, true); l.transform.rotation = transform.rotation; l.intensity *= 0.35f; floods.Add(l); }   // dimmed so the camera's own pool stays the bright one
         }
 
         void Start()
@@ -30,9 +33,12 @@ namespace RobNight
             phase = Random.value * 10f;
             var go = new GameObject("Cone"); go.transform.SetParent(transform, false);
             cone = go.AddComponent<Light>();
-            cone.type = LightType.Spot; cone.range = Range; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.6f;
+            // light falls off with distance squared: scale by how far the floor is, so every camera's pool is equally bright
+            float d = Physics.Raycast(transform.position + transform.forward * 0.6f, transform.forward, out var hit, 30f, ~0, QueryTriggerInteraction.Ignore) ? hit.distance + 0.6f : Range;
+            ConeIntensity = PoolBrightness * d * d;
+            cone.type = LightType.Spot; cone.range = d * 1.6f; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.85f;   // crisp edge: the pool reads as a shape
             // the white pool of light on the floor is what the camera sees; it turns red as the camera grows sure
-            cone.intensity = 5.5f; cone.color = Idle; cone.shadows = LightShadows.None;
+            cone.intensity = ConeIntensity; cone.color = Idle; cone.shadows = LightShadows.None;
             // the camera body is baked into the mansion mesh; this box is what a bullet hits
             if (!GetComponent<Collider>()) { var bc = gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(0.4f, 0.4f, 0.6f); bc.center = new Vector3(0f, 0f, 0.22f); }
             BuildModel();
@@ -107,7 +113,7 @@ namespace RobNight
             cone.color = Hot;
             for (int i = 0; i < 7; i++)
             {
-                cone.enabled = !cone.enabled; cone.intensity = Random.Range(0.5f, 3f);
+                cone.enabled = !cone.enabled; cone.intensity = ConeIntensity * Random.Range(0.1f, 0.6f);
                 foreach (var f in floods) f.enabled = cone.enabled;
                 yield return new WaitForSeconds(Random.Range(0.04f, 0.12f));
             }
