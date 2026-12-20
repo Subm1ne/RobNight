@@ -37,6 +37,9 @@ namespace RobNight
         public float AlarmLeft => Mathf.Max(0f, alarmUntil - Time.time);
         public string CaughtBy { get; private set; }
         public float RunStartTime { get; private set; }
+        /// <summary>After a bluff that worked, no guard or camera reacts to the thief until this time (15 s of peace).</summary>
+        public float GraceUntil { get; set; }
+        public bool InGrace => Time.time < GraceUntil;
 
         public event Action<GameState> StateChanged;
         public event Action<string> Toast;
@@ -100,12 +103,15 @@ namespace RobNight
             MenuCamera.gameObject.SetActive(false);
             Player.gameObject.SetActive(true);
             var cc = Player.GetComponent<CharacterController>(); if (cc && !cc.enabled) cc.enabled = true;   // a disabled controller would freeze the thief in place
-            TimeLeft = NightSeconds; Elapsed = 0f; RunStartTime = Time.time;
+            TimeLeft = NightSeconds; Elapsed = 0f; RunStartTime = Time.time; GraceUntil = 0f;
             SetState(GameState.Playing);
         }
 
+        int pauseFrame = -1;
         public void TogglePause()
         {
+            // the player and the pause menu both read Esc; only the first call in a frame counts, or the second undoes the first
+            if (pauseFrame == Time.frameCount) return; pauseFrame = Time.frameCount;
             if (State == GameState.Playing) SetState(GameState.Paused);
             else if (State == GameState.Paused) SetState(GameState.Playing);
         }

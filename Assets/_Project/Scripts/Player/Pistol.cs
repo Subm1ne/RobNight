@@ -6,6 +6,7 @@ using System;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 
 namespace RobNight
 {
@@ -29,8 +30,6 @@ namespace RobNight
         public Vector3 GripLPos = new(-0.04f, -0.09f, -0.05f), GripLEuler = new(-17f, 11f, 90f);
         Transform handsRig;
         [Header("First-person body (preferred over the hands rig)")]
-        /// <summary>Gloved hands and sleeves modelled around the pistol in its own space (Blender/scripts/fp_arms.py). Used before BodyPrefab.</summary>
-        public GameObject ArmsPrefab;
         public GameObject BodyPrefab; public RuntimeAnimatorController BodyController;
         public float ViewScale = 0.55f;
         public Color BodyTint = new(0.16f, 0.16f, 0.17f);                         // pistol model scale under the camera
@@ -39,7 +38,12 @@ namespace RobNight
 
         PlayerController player;
         Transform model, muzzle, pivot;
-        public Vector3 HipPos = new(0.12f, -0.1f, 0.22f), HipEuler = new(0f, -4f, 0f), AdsPos = new(0f, -0.023f, 0.2f);
+        public Vector3 HipPos = new(0.18f, -0.16f, 0.45f), HipEuler = new(0f, -4f, 0f), AdsPos = new(0f, -0.064f, 0.42f);
+        [Header("Viewmodel camera: the gun and hands draw on their own layer, through an overlay camera with a fixed FOV")]
+        public float ViewmodelFov = 45f;
+        [Header("Movement feel")]
+        public float BobAmount = 0.012f, BobSpeed = 1.9f, SwayAmount = 0.0016f, SwayMax = 0.035f;
+        Vector3 sway; float bobPhase, bobWeight;
         /// <summary>0 = hip, 1 = aiming down the sights (right mouse). Read by the camera FOV, mouse look and movement.</summary>
         public static float Aim { get; private set; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics() { Aim = 0f; }
@@ -65,8 +69,18 @@ namespace RobNight
             if (pivot)
             {
                 float k = Mathf.SmoothStep(0f, 1f, Aim);
-                pivot.localPosition = Vector3.Lerp(HipPos, AdsPos, k);
-                pivot.localRotation = Quaternion.Slerp(Quaternion.Euler(HipEuler), Quaternion.identity, k);
+                // walking bob (a figure eight, stronger when running, nearly gone while aiming) and a lag behind mouse turns
+                float speed01 = player.Speed / player.WalkSpeed;
+                bobWeight = Mathf.MoveTowards(bobWeight, Mathf.Clamp01(speed01), Time.deltaTime * 4f);
+                bobPhase += Time.deltaTime * BobSpeed * Mathf.Max(1f, speed01) * Mathf.PI * 2f;
+                float amp = BobAmount * bobWeight * Mathf.Lerp(1f, 0.15f, k) * (player.Running ? 1.6f : 1f);
+                var bob = new Vector3(Mathf.Sin(bobPhase) * amp, -Mathf.Abs(Mathf.Cos(bobPhase)) * amp, 0f);
+                var md = armed && mouse != null ? mouse.delta.ReadValue() : Vector2.zero;
+                var swayTarget = Vector3.ClampMagnitude(new Vector3(-md.x, -md.y, 0f) * SwayAmount * Mathf.Lerp(1f, 0.25f, k), SwayMax);
+                sway = Vector3.Lerp(sway, swayTarget, Time.deltaTime * 9f);
+                pivot.localPosition = Vector3.Lerp(HipPos, AdsPos, k) + bob + sway;
+                pivot.localRotation = Quaternion.Slerp(Quaternion.Euler(HipEuler), Quaternion.identity, k)
+                                      * Quaternion.Euler(sway.y * 220f, -sway.x * 220f, Mathf.Sin(bobPhase) * amp * 120f);
             }
             if (!armed || mouse == null || !mouse.leftButton.wasPressedThisFrame || cool > 0f || IsReloading) return;
             if (Ammo <= 0) { if (Reserve > 0) StartReload(); else { gm.Say("Click. Out of ammo."); cool = 0.4f; } return; }
@@ -113,7 +127,7 @@ namespace RobNight
         {
             // a simple blocky pistol with a long suppressor, held bottom right of the view
             var camT = player.CamPivot.GetComponentInChildren<Camera>().transform;
-            pivot = new GameObject("PistolPivot").transform; pivot.SetParent(camT, false);
+            pivot = new GameObject("WeaponHolder").transform; pivot.SetParent(camT, false);
             pivot.localPosition = HipPos; pivot.localRotation = Quaternion.Euler(HipEuler);
             model = new GameObject("Pistol").transform; model.SetParent(pivot, false); model.localScale = Vector3.one * ViewScale;
             var metal = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = new Color(0.07f, 0.07f, 0.08f) };
@@ -140,18 +154,8 @@ namespace RobNight
             flash = muzzle.gameObject.AddComponent<Light>(); flash.type = LightType.Point; flash.range = 4f; flash.intensity = 3f;
             flash.color = new Color(1f, 0.75f, 0.45f); flash.shadows = LightShadows.None; flash.enabled = false;
             foreach (var r in model.GetComponentsInChildren<Renderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            if (ArmsPrefab)
-            {
-                var arms = Instantiate(ArmsPrefab, model, false); arms.name = "Arms"; handsRig = arms.transform;
-                var lit = Shader.Find("Universal Render Pipeline/Lit");
-                var glove = new Material(lit) { color = new Color(0.075f, 0.07f, 0.066f) }; glove.SetFloat("_Smoothness", 0.5f);
-                var sleeve = new Material(lit) { color = new Color(0.06f, 0.065f, 0.075f) }; sleeve.SetFloat("_Smoothness", 0.12f);
-                foreach (var r in arms.GetComponentsInChildren<Renderer>())
-                {   // the OBJ carries one submesh per Blender material: "Glove" and "Sleeve"
-                    var mats = r.sharedMaterials; for (int i = 0; i < mats.Length; i++) mats[i] = mats[i] && mats[i].name.Contains("Sleeve") ? sleeve : glove;
-                    r.sharedMaterials = mats; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
-            }
-            else if (BodyPrefab)
+            SetupViewmodelCamera(camT.GetComponent<Camera>());
+            if (BodyPrefab)
             {
                 var gr = new GameObject("GripR").transform; gr.SetParent(model, false); gr.localPosition = GripRPos; gr.localRotation = Quaternion.Euler(GripREuler);
                 var gl = new GameObject("GripL").transform; gl.SetParent(model, false); gl.localPosition = GripLPos; gl.localRotation = Quaternion.Euler(GripLEuler);
@@ -178,6 +182,18 @@ namespace RobNight
                 var gl = new GameObject("GripL").transform; gl.SetParent(model, false); gl.localPosition = GripLPos; gl.localRotation = Quaternion.Euler(GripLEuler);
                 var vh = handsRig.gameObject.AddComponent<ViewHands>(); vh.GripR = gr; vh.GripL = gl; vh.Init(handsRig);
             }
+        }
+
+        void SetupViewmodelCamera(Camera main)
+        {
+            int layer = LayerMask.NameToLayer("Viewmodel"); if (layer < 0 || !main) return;
+            foreach (var t in pivot.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
+            if (handsRig) foreach (var t in handsRig.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
+            main.cullingMask &= ~(1 << layer);
+            var go = new GameObject("ViewmodelCamera"); go.transform.SetParent(main.transform, false);
+            var vc = go.AddComponent<Camera>(); vc.fieldOfView = ViewmodelFov; vc.nearClipPlane = 0.01f; vc.farClipPlane = 3f; vc.cullingMask = 1 << layer;
+            var vd = vc.GetUniversalAdditionalCameraData(); vd.renderType = CameraRenderType.Overlay; vd.renderShadows = false; vd.renderPostProcessing = true;
+            var md = main.GetUniversalAdditionalCameraData(); if (!md.cameraStack.Contains(vc)) md.cameraStack.Add(vc);
         }
 
         void Part(string n, Vector3 pos, Vector3 size, Material m, Quaternion? rot = null)

@@ -21,7 +21,7 @@ namespace RobNight
             cone = go.AddComponent<Light>();
             cone.type = LightType.Spot; cone.range = Range; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.6f;
             // the white pool of light on the floor is what the camera sees; it turns red as the camera grows sure
-            cone.intensity = 4f; cone.color = Idle; cone.shadows = LightShadows.None;
+            cone.intensity = 5.5f; cone.color = Idle; cone.shadows = LightShadows.None;
             // the camera body is baked into the mansion mesh; this box is what a bullet hits
             if (!GetComponent<Collider>()) { var bc = gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(0.4f, 0.4f, 0.6f); bc.center = new Vector3(0f, 0f, 0.22f); }
             BuildModel();
@@ -36,7 +36,7 @@ namespace RobNight
             if (!bodyMat)
             {
                 var lit = Shader.Find("Universal Render Pipeline/Lit");
-                bodyMat = new Material(lit) { color = new Color(0.86f, 0.86f, 0.84f) }; bodyMat.SetFloat("_Smoothness", 0.55f); bodyMat.EnableKeyword("_EMISSION"); bodyMat.SetColor("_EmissionColor", new Color(0.12f, 0.12f, 0.12f));   // faint glow so it reads at night
+                bodyMat = new Material(lit) { color = new Color(0.86f, 0.86f, 0.84f) }; bodyMat.SetFloat("_Smoothness", 0.55f); bodyMat.EnableKeyword("_EMISSION"); bodyMat.SetColor("_EmissionColor", new Color(0.42f, 0.42f, 0.4f));   // glows so it reads at night
                 lensMat = new Material(lit) { color = new Color(0.03f, 0.03f, 0.035f) }; lensMat.SetFloat("_Smoothness", 0.9f);
                 ledMat = new Material(lit) { color = Color.black }; ledMat.EnableKeyword("_EMISSION"); ledMat.SetColor("_EmissionColor", new Color(4f, 0.15f, 0.1f));
             }
@@ -48,7 +48,7 @@ namespace RobNight
             Part(PrimitiveType.Cylinder, transform, new Vector3(0f, 0.04f, 0.46f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.09f, 0.025f, 0.09f), lensMat, local: true);
             var l = Part(PrimitiveType.Sphere, transform, new Vector3(0.05f, 0.09f, 0.45f), Quaternion.identity, Vector3.one * 0.022f, ledMat, local: true);
             ledR = l.GetComponent<Renderer>();
-            led = l.AddComponent<Light>(); led.type = LightType.Point; led.color = new Color(1f, 0.15f, 0.1f); led.range = 1.4f; led.intensity = 0.8f; led.shadows = LightShadows.None;
+            led = l.AddComponent<Light>(); led.type = LightType.Point; led.color = new Color(1f, 0.15f, 0.1f); led.range = 2.2f; led.intensity = 1.8f; led.shadows = LightShadows.None;
         }
 
         static GameObject Part(PrimitiveType t, Transform parent, Vector3 pos, Quaternion rot, Vector3 scale, Material m, bool local = false)
@@ -69,7 +69,7 @@ namespace RobNight
             var gm = GameManager.I;
             if (gm == null || gm.State != GameState.Playing) return;
             cooldown -= Time.deltaTime;
-            if (Sees(gm.Player)) seen += Time.deltaTime * GameSettings.AwarenessScale * LightMeter.Exposure; else seen = Mathf.Max(0f, seen - Time.deltaTime * 0.5f);
+            if (!gm.InGrace && Sees(gm.Player)) seen += Time.deltaTime * GameSettings.AwarenessScale * LightMeter.Exposure; else seen = Mathf.Max(0f, seen - Time.deltaTime * 0.5f);
             float heat = Mathf.Clamp01(seen / DetectSeconds);
             cone.color = Color.Lerp(Idle, Hot, gm.Alarm ? 1f : heat);
             if (seen >= DetectSeconds && cooldown <= 0f)

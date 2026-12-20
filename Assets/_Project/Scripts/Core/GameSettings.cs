@@ -14,7 +14,8 @@ namespace RobNight
     public static class GameSettings
     {
         public static readonly string[] QualityNames = { "Low", "Medium", "High" };
-        public static readonly string[] AANames = { "Off", "FXAA", "SMAA", "TAA" };
+        // no TAA: URP turns it off on a camera with a stack, and the gun is drawn by a stacked viewmodel camera
+        public static readonly string[] AANames = { "Off", "FXAA", "SMAA" };
 
         static int GetI(string k, int d) => PlayerPrefs.GetInt(k, d);
         static float GetF(string k, float d) => PlayerPrefs.GetFloat(k, d);
@@ -24,7 +25,7 @@ namespace RobNight
         public static Difficulty Difficulty { get => (Difficulty)GetI("rn.difficulty", 1); set => SetI("rn.difficulty", (int)value); }
         public static float MouseScale { get => GetF("rn.mouse", 1f); set => SetF("rn.mouse", value); }
         public static int Quality { get => GetI("rn.quality", 2); set { SetI("rn.quality", value); Apply(); } }
-        public static int AntiAliasing { get => GetI("rn.aa", 3); set { SetI("rn.aa", value); Apply(); } }
+        public static int AntiAliasing { get => Mathf.Min(GetI("rn.aa", 2), 2); set { SetI("rn.aa", value); Apply(); } }
         public static bool Fullscreen { get => GetI("rn.full", 1) == 1; set { SetI("rn.full", value ? 1 : 0); ApplyScreen(); } }
         public static int ResolutionIndex { get => GetI("rn.res", -1); set { SetI("rn.res", value); ApplyScreen(); } }
         public static float Fov { get => GetF("rn.fov", 72f); set { SetF("rn.fov", value); Apply(); } }
@@ -58,7 +59,7 @@ namespace RobNight
             foreach (var cam in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 var d = cam.GetUniversalAdditionalCameraData(); if (!d) continue;
-                d.antialiasing = AntiAliasing switch { 1 => AntialiasingMode.FastApproximateAntialiasing, 2 => AntialiasingMode.SubpixelMorphologicalAntiAliasing, 3 => AntialiasingMode.TemporalAntiAliasing, _ => AntialiasingMode.None };
+                d.antialiasing = AntiAliasing switch { 1 => AntialiasingMode.FastApproximateAntialiasing, 2 => AntialiasingMode.SubpixelMorphologicalAntiAliasing, _ => AntialiasingMode.None };
                 d.antialiasingQuality = AntialiasingQuality.High;
             }
             // brightness: shift post exposure of the night grade (on an instance, never the asset)

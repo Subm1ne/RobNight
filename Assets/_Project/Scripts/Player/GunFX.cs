@@ -10,16 +10,20 @@ namespace RobNight
         static Material add, alpha, brass, scorch;
         static void Load()
         {
-            if (add) return;
-            add = Resources.Load<Material>("M_FX_Additive"); alpha = Resources.Load<Material>("M_FX_Alpha");
+            // each checked on its own: the brass material is made at runtime and is destroyed when play mode ends, while the
+            // statics survive (no domain reload), which left casings with no material (drawn magenta)
+            if (!add) add = Resources.Load<Material>("M_FX_Additive");
+            if (!alpha) alpha = Resources.Load<Material>("M_FX_Alpha");
+            if (!scorch) scorch = Resources.Load<Material>("M_FX_Scorch");
+            if (brass) return;
             brass = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = new Color(0.75f, 0.55f, 0.2f) };
             brass.SetFloat("_Metallic", 1f); brass.SetFloat("_Smoothness", 0.7f);
-            scorch = Resources.Load<Material>("M_FX_Scorch");
         }
 
         static ParticleSystem Burst(Vector3 pos, Quaternion rot, Material m, int count, float speed, float size, float life, Color c, float spread, float gravity = 0f, Transform parent = null)
         {
-            var go = new GameObject("FX"); go.transform.SetPositionAndRotation(pos, rot); if (parent) go.transform.SetParent(parent, true);
+            var go = new GameObject("FX"); go.transform.SetPositionAndRotation(pos, rot);
+            if (parent) { go.transform.SetParent(parent, true); go.layer = parent.gameObject.layer; }   // muzzle FX stays on the viewmodel layer
             var ps = go.AddComponent<ParticleSystem>(); ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main; main.duration = 0.2f; main.loop = false; main.startLifetime = new ParticleSystem.MinMaxCurve(life * 0.6f, life);
             main.startSpeed = new ParticleSystem.MinMaxCurve(speed * 0.4f, speed); main.startSize = new ParticleSystem.MinMaxCurve(size * 0.6f, size);
@@ -40,8 +44,10 @@ namespace RobNight
         public static void Muzzle(Transform muzzle)
         {
             Load();
-            Burst(muzzle.position, muzzle.rotation, add, 6, 1.2f, 0.05f, 0.06f, new Color(1f, 0.75f, 0.4f), 18f);          // short hot flash (suppressed)
-            Burst(muzzle.position, muzzle.rotation, alpha, 5, 0.35f, 0.06f, 0.9f, new Color(0.6f, 0.6f, 0.62f, 0.35f), 25f, -0.02f); // wisp of smoke
+            // drawn by the viewmodel camera, like the gun, or the flash would sit off the muzzle (the two cameras differ in FOV)
+            int layer = muzzle.gameObject.layer;
+            Burst(muzzle.position, muzzle.rotation, add, 6, 1.2f, 0.05f, 0.06f, new Color(1f, 0.75f, 0.4f), 18f).gameObject.layer = layer;          // short hot flash (suppressed)
+            Burst(muzzle.position, muzzle.rotation, alpha, 5, 0.35f, 0.06f, 0.9f, new Color(0.6f, 0.6f, 0.62f, 0.35f), 25f, -0.02f).gameObject.layer = layer; // wisp of smoke
         }
 
         public static void Casing(Vector3 pos, Transform cam)

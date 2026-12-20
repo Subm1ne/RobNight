@@ -97,7 +97,7 @@ namespace RobNight
 
         void UpdateSuspicion(GameManager gm)
         {
-            if (SeesPlayer && Time.time >= ignoreUntil && Time.time >= gm.RunStartTime + 4f)
+            if (SeesPlayer && Time.time >= ignoreUntil && !gm.InGrace && Time.time >= gm.RunStartTime + 4f)
             {
                 var p = gm.Player;
                 float d = Vector3.Distance(transform.position, p.transform.position);
@@ -114,7 +114,7 @@ namespace RobNight
 
         void OnNoise(Vector3 at, float radius)
         {
-            if (GameManager.I == null || GameManager.I.State != GameState.Playing) return;
+            if (GameManager.I == null || GameManager.I.State != GameState.Playing || GameManager.I.InGrace) return;
             if (State == GuardState.Chase || State == GuardState.Challenge || State == GuardState.Down) return;
             if ((at - transform.position).sqrMagnitude > radius * radius) return;
             Suspicion = Mathf.Max(Suspicion, 0.35f);
@@ -124,7 +124,7 @@ namespace RobNight
         /// <summary>Alarm from a camera: go and look, faster.</summary>
         public void Alert(Vector3 at)
         {
-            if (State == GuardState.Down) return;
+            if (State == GuardState.Down || GameManager.I.InGrace) return;
             if (State == GuardState.Chase || State == GuardState.Challenge) return;
             Suspicion = Mathf.Max(Suspicion, 0.6f);
             BeginInvestigate(at); agent.speed = InvestigateSpeed * 1.4f;
@@ -260,13 +260,17 @@ namespace RobNight
             switch (verdict)
             {
                 case BluffVerdict.Believe:
-                    Suspicion = 0f; ignoreUntil = Time.time + 15f; ReturnToPatrol(); GameManager.I.BluffsWon++; break;
                 case BluffVerdict.Suspicious:
-                    Suspicion = 0.5f; ignoreUntil = Time.time + 4f; BeginInvestigate(lastKnown); agent.speed = WalkSpeed; GameManager.I.BluffsWon++; break;
+                    // talked his way out: every guard and camera leaves the thief alone for 15 s, so he can slip away
+                    ignoreUntil = Time.time + 15f; GameManager.I.GraceUntil = Time.time + 15f;
+                    foreach (var g in All) if (g && g.State != GuardState.Down && g.State != GuardState.Challenge) g.CalmDown();
+                    CalmDown(); GameManager.I.BluffsWon++; break;
                 default:
                     GameManager.I.BluffsLost++; StartChase(); break;
             }
         }
+
+        void CalmDown() { Suspicion = 0f; agent.speed = WalkSpeed; ReturnToPatrol(); }
 
         // ------------------------------------------------------------------ helpers
         bool Near(float d) { var p = GameManager.I.Player; return p && p.gameObject.activeInHierarchy && Vector3.Distance(p.transform.position, transform.position) < d; }

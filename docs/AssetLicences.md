@@ -85,4 +85,3 @@
 | Trees: Big Oak Tree FREE (ALP), European Forests - Realistic Trees (Spruce 7, URP) | Unity Asset Store (free) | Unity Asset Store Standard EULA | Assets/ALP_Assets, Assets/Realistic Tree; placed by AgentScripts/PlaceTrees.cs |
 | Pistol viewmodel: SSG226 (Poly Bebop) | Unity Asset Store (free) | Unity Asset Store Standard EULA | Assets/Poly Bebop |
 | First-person hands: HandsModelPrefab (mid/high poly rigged weapons pack) | Unity Asset Store (free) | Unity Asset Store Standard EULA | Assets/WeaponsPack; posed in code by ViewHands.cs, material tinted as black gloves |
-| First-person gloved arms | Made for this project in Blender (Blender/scripts/fp_arms.py) | Own work |

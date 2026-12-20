@@ -200,7 +200,7 @@ namespace RobNight
             Selector(box, "Difficulty", ref y, new[] { "Easy", "Normal", "Hard" }, () => (int)GameSettings.Difficulty, v => GameSettings.Difficulty = (Difficulty)v,
                 "Easy: guards see less and notice slower.  Hard: the opposite.");
             Selector(box, "Graphics quality", ref y, GameSettings.QualityNames, () => GameSettings.Quality, v => GameSettings.Quality = v, "Low turns off ambient occlusion and lowers resolution scale.");
-            Selector(box, "Anti-aliasing", ref y, GameSettings.AANames, () => GameSettings.AntiAliasing, v => GameSettings.AntiAliasing = v, "Smooths jagged edges. SMAA is sharp; TAA is smoothest.");
+            Selector(box, "Anti-aliasing", ref y, GameSettings.AANames, () => GameSettings.AntiAliasing, v => GameSettings.AntiAliasing = v, "Smooths jagged edges. SMAA is the sharpest and smoothest.");
             Selector(box, "Display", ref y, new[] { "Windowed", "Fullscreen" }, () => GameSettings.Fullscreen ? 1 : 0, v => GameSettings.Fullscreen = v == 1, null);
             var res = GameSettings.Resolutions; var resNames = new string[res.Count];
             for (int i = 0; i < res.Count; i++) resNames[i] = res[i].width + " x " + res[i].height;
