@@ -39547,7 +39547,7 @@ MonoBehaviour:
   HandsPrefab: {fileID: 0}
   HandsScale: 0.6
   HandsRoot: {x: 0, y: -0.2, z: 0}
-  GripRPos: {x: 0, y: -0.022, z: 0}
+  GripRPos: {x: 0.04, y: -0.03, z: -0.01}
   GripREuler: {x: 0, y: 0, z: 0}
   GripLPos: {x: -0.04, y: -0.09, z: -0.05}
   GripLEuler: {x: -70, y: 90, z: 0}

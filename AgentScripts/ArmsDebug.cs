@@ -19,7 +19,7 @@ public static class ArmsDebug {
     pc.transform.SetPositionAndRotation(new Vector3(-16f, -0.45f, -33f), Quaternion.Euler(0f, 160f, 0f)); cc.enabled = true;
     var vb = Object.FindAnyObjectByType<ViewBody>(FindObjectsInactive.Include); if (!vb) return "no ViewBody, state=" + GameManager.I.State; var an = vb.GetComponent<Animator>();
     vb.GripR.localPosition = new Vector3(px, py, pz); vb.transform.localScale = Vector3.one * 0.85f; vb.GripR.localRotation = Quaternion.Euler(ex, ey, ez);
-    foreach (var r in vb.GetComponentsInChildren<Renderer>()) foreach (var m in r.sharedMaterials) m.color = new Color(0.55f, 0.55f, 0.55f);
+    foreach (var r in vb.GetComponentsInChildren<Renderer>()) foreach (var m in r.materials) m.color = new Color(1.6f, 1.6f, 1.6f);   // instances: never tint the shared asset
     for (int i = 0; i < 20; i++) await Task.Yield();
     ScreenCapture.CaptureScreenshot(".superpowers/shots/" + shot + ".png"); await Task.Yield(); await Task.Yield();
     var cam = Camera.main.transform;
