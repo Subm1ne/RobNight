@@ -16270,7 +16270,7 @@ MonoBehaviour:
   Tilt: 38
   DetectSeconds: 2.4
   BaseYaw: -119.24883
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1 &637433920
 GameObject:
   m_ObjectHideFlags: 0
@@ -19692,7 +19692,7 @@ MonoBehaviour:
   Tilt: 32
   DetectSeconds: 2.4
   BaseYaw: 90
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1001 &800460828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21359,7 +21359,7 @@ MonoBehaviour:
   Tilt: 32
   DetectSeconds: 2.4
   BaseYaw: 180
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1001 &874116448
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35649,7 +35649,7 @@ MonoBehaviour:
   Tilt: 32
   DetectSeconds: 2.4
   BaseYaw: 180
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1001 &1431178182
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38334,7 +38334,7 @@ MonoBehaviour:
   Tilt: 38
   DetectSeconds: 2.4
   BaseYaw: 119.24883
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1 &1532553941 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8330632623791980399, guid: 63e021621f4a0234ca73e7db3532d83a, type: 3}
@@ -38359,7 +38359,7 @@ MonoBehaviour:
   Tilt: 32
   DetectSeconds: 2.4
   BaseYaw: 0
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1 &1534180291
 GameObject:
   m_ObjectHideFlags: 0
@@ -38849,7 +38849,7 @@ MonoBehaviour:
   Tilt: 32
   DetectSeconds: 2.4
   BaseYaw: -90
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1 &1569261659
 GameObject:
   m_ObjectHideFlags: 0
@@ -39551,11 +39551,12 @@ MonoBehaviour:
   GripREuler: {x: 0, y: 0, z: 0}
   GripLPos: {x: -0.04, y: -0.09, z: -0.05}
   GripLEuler: {x: -70, y: 90, z: 0}
-  BodyPrefab: {fileID: 919132149155446097, guid: 22ec4c63bed137940a53ebdb1bb0517d, type: 3}
+  BodyPrefab: {fileID: 919132149155446097, guid: 1df35ec96697c7541b29ee382245cf51, type: 3}
   BodyController: {fileID: 9100000, guid: 8f4c0e73e341d0d43aee31e7f7bff2a0, type: 2}
   ArmsScale: 0.85
   ViewScale: 1.2
   BodyTint: {r: 0.09, g: 0.09, b: 0.1, a: 1}
+  KeepBodyMaterials: 1
   SuppressorPos: {x: 0, y: 0.022, z: 0.16}
   MuzzlePos: {x: 0, y: 0.022, z: 0.26}
   HipPos: {x: 0.18, y: -0.12, z: 0.45}
@@ -48743,7 +48744,7 @@ MonoBehaviour:
   Tilt: 32
   DetectSeconds: 2.4
   BaseYaw: 0
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1 &1969922807
 GameObject:
   m_ObjectHideFlags: 0
@@ -52746,7 +52747,7 @@ MonoBehaviour:
   Tilt: 32
   DetectSeconds: 2.4
   BaseYaw: 0
-  ConeIntensity: 40
+  PoolBrightness: 2.6
 --- !u!1 &2119612282
 GameObject:
   m_ObjectHideFlags: 0

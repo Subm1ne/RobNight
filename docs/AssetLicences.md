@@ -84,4 +84,4 @@
 | Guard models: Bodyguards (SkelMesh_Bodyguard_02), Police officer | Unity Asset Store (free) | Unity Asset Store Standard EULA | Assets/BodyGuards, Assets/Police_officer; materials converted to URP Lit |
 | Trees: Big Oak Tree FREE (ALP), European Forests - Realistic Trees (Spruce 7, URP) | Unity Asset Store (free) | Unity Asset Store Standard EULA | Assets/ALP_Assets, Assets/Realistic Tree; placed by AgentScripts/PlaceTrees.cs |
 | Pistol viewmodel: SSG226 (Poly Bebop) | Unity Asset Store (free) | Unity Asset Store Standard EULA | Assets/Poly Bebop |
-| First-person arms: X Bot character and "pistol idle" clip | Mixamo (Adobe), free | Mixamo terms: free for personal and commercial use in projects | Assets/_Project/Art/Characters/Mixamo; anchored to the pistol by ViewBody.cs, tinted as black sleeves and gloves |
+| First-person arms: SWAT character (textures extracted, URP materials built) and "pistol idle" clip | Mixamo (Adobe), free | Mixamo terms: free for personal and commercial use in projects | Assets/_Project/Art/Characters/Mixamo; anchored to the pistol by ViewBody.cs, tinted as black sleeves and gloves |

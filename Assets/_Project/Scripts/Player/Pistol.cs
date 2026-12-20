@@ -32,7 +32,8 @@ namespace RobNight
         [Header("First-person body (preferred over the hands rig)")]
         public GameObject BodyPrefab; public RuntimeAnimatorController BodyController; public float ArmsScale = 0.85f;
         public float ViewScale = 0.55f;
-        public Color BodyTint = new(0.16f, 0.16f, 0.17f);                         // pistol model scale under the camera
+        public Color BodyTint = new(0.16f, 0.16f, 0.17f);
+        public bool KeepBodyMaterials;   // a textured body (the Mixamo SWAT) keeps its own sleeves and gloves instead of the flat tint                         // pistol model scale under the camera
         public Vector3 SuppressorPos = new(0f, 0.02f, 0.2f), MuzzlePos = new(0f, 0.02f, 0.3f);
 
         PlayerController player;
@@ -162,10 +163,14 @@ namespace RobNight
                 an.runtimeAnimatorController = BodyController; an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 var lit = Shader.Find("Universal Render Pipeline/Lit");
                 foreach (var r in body.GetComponentsInChildren<Renderer>())
-                {   // black sleeves and gloves: every submesh gets the same dark cloth
-                    var mats = new Material[r.sharedMaterials.Length];
-                    for (int i = 0; i < mats.Length; i++) { mats[i] = new Material(lit) { color = BodyTint }; mats[i].SetFloat("_Smoothness", 0.32f); }
-                    r.sharedMaterials = mats; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                {   // untextured bodies get black sleeves and gloves: every submesh the same dark cloth
+                    if (!KeepBodyMaterials)
+                    {
+                        var mats = new Material[r.sharedMaterials.Length];
+                        for (int i = 0; i < mats.Length; i++) { mats[i] = new Material(lit) { color = BodyTint }; mats[i].SetFloat("_Smoothness", 0.32f); }
+                        r.sharedMaterials = mats;
+                    }
+                    r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                     if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true; }
                 foreach (var c in body.GetComponentsInChildren<Collider>()) Destroy(c);
                 body.AddComponent<ViewBody>().GripR = gr;
