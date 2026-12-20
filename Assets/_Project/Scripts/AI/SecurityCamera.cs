@@ -36,9 +36,20 @@ namespace RobNight
             // light falls off with distance squared: scale by how far the floor is, so every camera's pool is equally bright
             float d = Physics.Raycast(transform.position + transform.forward * 0.6f, transform.forward, out var hit, 30f, ~0, QueryTriggerInteraction.Ignore) ? hit.distance + 0.6f : Range;
             ConeIntensity = PoolBrightness * d * d;
-            cone.type = LightType.Spot; cone.range = d * 1.6f; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.85f;   // crisp edge: the pool reads as a shape
+            // the lit pool IS the watched area: same angle as the check in Sees, a hard edge, shadows so cover shows as a gap,
+            // and a range that reaches the far edge of the pool (the ray along the cone's upper edge)
+            float dFar = d;
+            foreach (float sweep in new[] { -SweepAngle, 0f, SweepAngle })   // farthest surface on the cone's rim, over the whole sweep
+                for (int k = 0; k < 8; k++)
+                {
+                    var dir = Quaternion.Euler(Tilt, BaseYaw + sweep, 0f) * Quaternion.AngleAxis(k * 45f, Vector3.forward)
+                              * Quaternion.AngleAxis(ConeAngle * 0.5f, Vector3.right) * Vector3.forward;
+                    if (Physics.Raycast(transform.position + dir * 0.6f, dir, out var rim, 25f, ~0, QueryTriggerInteraction.Ignore)) dFar = Mathf.Max(dFar, rim.distance + 0.6f);
+                }
+            cone.type = LightType.Spot; cone.range = dFar * 1.1f; cone.spotAngle = ConeAngle; cone.innerSpotAngle = ConeAngle * 0.92f;
+            cone.shadows = LightShadows.Hard; cone.shadowResolution = UnityEngine.Rendering.LightShadowResolution.Low; cone.shadowBias = 0.05f;
             // the red pool of light on the floor is what the camera sees; it grows brighter and pulses as the camera grows sure
-            cone.intensity = ConeIntensity; cone.color = Idle; cone.shadows = LightShadows.None;
+            cone.intensity = ConeIntensity; cone.color = Idle;
             // the camera body is baked into the mansion mesh; this box is what a bullet hits
             if (!GetComponent<Collider>()) { var bc = gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(0.4f, 0.4f, 0.6f); bc.center = new Vector3(0f, 0f, 0.22f); }
             BuildModel();
@@ -133,10 +144,12 @@ namespace RobNight
         bool Sees(PlayerController p)
         {
             if (!p || !p.gameObject.activeInHierarchy) return false;
-            var to = p.ChestPosition - transform.position;
-            if (to.magnitude > Range * (p.Crouching ? 0.8f : 1f)) return false;
-            if (Vector3.Angle(transform.forward, to) > ConeAngle * 0.5f) return false;
-            if (!Physics.Linecast(transform.position + to.normalized * 0.4f, p.ChestPosition, out var hit, ~0, QueryTriggerInteraction.Ignore)) return true;
+            // the thief is seen exactly when his feet stand in the lit pool: inside the light's cone and range, light not blocked
+            var feet = p.transform.position + Vector3.up * 0.1f;
+            var to = feet - transform.position;
+            if (to.magnitude > cone.range) return false;
+            if (Vector3.Angle(transform.forward, to) > cone.spotAngle * 0.5f) return false;
+            if (!Physics.Linecast(transform.position + to.normalized * 0.4f, feet, out var hit, ~0, QueryTriggerInteraction.Ignore)) return true;
             return hit.collider.transform.IsChildOf(p.transform);
         }
     }
