@@ -35,6 +35,7 @@ namespace RobNight
             bool show = !cam.Broken && gm != null && gm.Player && gm.State != GameState.Menu
                         && (gm.Player.transform.position - transform.position).sqrMagnitude < DrawDistance * DrawDistance;
             mr.enabled = show; if (!show) return;
+            if (((Time.frameCount + (int)(transform.position.x * 7f)) & 1) != 0) return;   // the fan is rebuilt every other frame
 
             float heat = gm.Alarm ? Mathf.Max(cam.Heat, 0.7f) : cam.Heat;
             float pulse = heat > 0.05f ? 0.8f + 0.2f * Mathf.Sin(Time.time * (8f + heat * 10f)) : 1f;

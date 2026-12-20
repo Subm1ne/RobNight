@@ -63,7 +63,7 @@ namespace RobNight
             if (!c) return; sfx.pitch = 1f + Random.Range(-pitchJitter, pitchJitter); sfx.PlayOneShot(c, vol * Master);
         }
 
-        void PlayAt(AudioClip c, Vector3 at, float vol)
+        public void PlayAt(AudioClip c, Vector3 at, float vol)
         {
             if (!c) return;
             var go = new GameObject("OneShot"); go.transform.position = at;

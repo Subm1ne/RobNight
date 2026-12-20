@@ -11,7 +11,7 @@ namespace RobNight
     {
         public Transform GripR, GripL;
         public Vector3 HeadOffset = new(0f, -0.07f, -0.16f);   // where the head bone should sit, in the parent camera's space
-        public float GripCurl = 75f, TriggerCurl = 20f, SupportCurl = 60f, ThumbCurl = 25f, CurlSign = -1f;
+        public float GripCurl = 80f, TriggerCurl = 20f, SupportCurl = 64f, ThumbCurl = 25f, CurlSign = -1f;
         Animator anim; Transform head;
 
         static readonly HumanBodyBones[][] RightFingers =

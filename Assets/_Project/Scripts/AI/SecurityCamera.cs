@@ -1,5 +1,6 @@
 // AI-assisted: written with Claude (Anthropic) for Castamere Games, Dec 2026. Reviewed and play-tested in Unity.
-// Sweeping CCTV camera: a visible cone of light. Seeing the thief for one second raises the alarm.
+// Sweeping CCTV camera: a visible cone of light. Seeing the thief for DetectSeconds raises the alarm.
+// A shot breaks it: sparks, a flash, smoke and a dying, flickering light; it keeps spitting sparks afterwards.
 using UnityEngine;
 
 namespace RobNight
@@ -21,6 +22,8 @@ namespace RobNight
             cone.type = LightType.Spot; cone.range = Range; cone.spotAngle = ConeAngle + 8f; cone.innerSpotAngle = ConeAngle * 0.6f;
             cone.intensity = 2.2f; cone.color = Idle; cone.shadows = LightShadows.None;
             if (!GetComponent<CameraFootprint>()) gameObject.AddComponent<CameraFootprint>();
+            // the camera body is baked into the mansion mesh; this box is what a bullet hits
+            if (!GetComponent<Collider>()) { var bc = gameObject.AddComponent<BoxCollider>(); bc.size = new Vector3(0.45f, 0.4f, 0.55f); }
         }
 
         void Update()
@@ -43,9 +46,26 @@ namespace RobNight
 
         public void Break()
         {
-            Broken = true; seen = 0f; cone.enabled = false;
-            transform.rotation = Quaternion.Euler(70f, BaseYaw, 0f);
-            GameManager.I.Say("Camera knocked out.");
+            if (Broken) return;
+            Broken = true; seen = 0f;
+            GunFX.Electric(transform.position);
+            var a = AudioDirector.I; if (a) a.PlayAt(a.GlassBreak, transform.position, 1f);
+            StartCoroutine(Die());
+            GameManager.I.Say("Camera down.");
+        }
+
+        System.Collections.IEnumerator Die()
+        {
+            // the lens droops, the light stutters and dies, then the wreck sparks now and then
+            PrimeTween.Tween.Rotation(transform, Quaternion.Euler(68f, BaseYaw + 18f, 12f), 0.5f, PrimeTween.Ease.OutBounce);
+            cone.color = Hot;
+            for (int i = 0; i < 7; i++) { cone.enabled = !cone.enabled; cone.intensity = Random.Range(0.5f, 3f); yield return new WaitForSeconds(Random.Range(0.04f, 0.12f)); }
+            cone.enabled = false;
+            while (this)
+            {
+                yield return new WaitForSeconds(Random.Range(1.2f, 3.5f));
+                GunFX.Sparks(transform.position, 10);
+            }
         }
 
         /// <summary>0..1 how close this camera is to raising the alarm (HUD markers).</summary>

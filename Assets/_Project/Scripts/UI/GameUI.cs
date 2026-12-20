@@ -380,8 +380,8 @@ namespace RobNight
         {
             bluff.gameObject.SetActive(true);
             bluffGuard.text = guard; bluffLine.text = line; bluffLine.color = Ink;
-            bluffInput.text = ""; bluffInput.interactable = true; bluffStatus.text = round >= 2 ? "Last chance. Answer his question, and keep your story straight."
-                : "Be specific: who you are and why you are here. Staff: Mrs. Hale (housekeeper), Mr. Bramble (cook), Mr. Finch (butler). A plumber is expected.";
+            bluffInput.text = ""; bluffInput.interactable = true; bluffStatus.text = round >= 2 ? "Answer his question. Anything will do, just don't confess."
+                : "He is half asleep and wants to believe you. Say anything: who you are, why you are here. Just don't confess or insult him.";
             bluffTimer.transform.parent.gameObject.SetActive(true);
             EventSystem.current?.SetSelectedGameObject(bluffInput.gameObject); bluffInput.ActivateInputField();
             Tween.Scale(bluff.GetChild(1), 0.92f, 1f, 0.25f, Ease.OutBack, useUnscaledTime: true);

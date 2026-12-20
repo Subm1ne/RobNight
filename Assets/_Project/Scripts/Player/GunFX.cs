@@ -58,6 +58,24 @@ namespace RobNight
             Object.Destroy(c, 4f);
         }
 
+        /// <summary>A shot-out camera: a burst of sparks, a white flash, glass bits and a column of smoke that lingers.</summary>
+        public static void Electric(Vector3 pos)
+        {
+            Load();
+            Burst(pos, Quaternion.LookRotation(Vector3.down), add, 45, 5f, 0.03f, 0.7f, new Color(1f, 0.85f, 0.45f), 80f, 1.6f);
+            Burst(pos, Quaternion.LookRotation(Vector3.down), add, 14, 2.5f, 0.06f, 0.25f, new Color(0.55f, 0.75f, 1f), 90f, 0.4f);
+            Burst(pos, Quaternion.LookRotation(Vector3.up), alpha, 18, 0.5f, 0.35f, 4f, new Color(0.2f, 0.2f, 0.22f, 0.55f), 25f, -0.04f);
+            var lg = new GameObject("CamFlash"); lg.transform.position = pos;
+            var l = lg.AddComponent<Light>(); l.type = LightType.Point; l.range = 7f; l.intensity = 8f; l.color = new Color(0.8f, 0.9f, 1f); l.shadows = LightShadows.None;
+            PrimeTween.Tween.LightIntensity(l, 0f, 0.35f, PrimeTween.Ease.OutQuad).OnComplete(() => { if (lg) Object.Destroy(lg); });
+        }
+
+        public static void Sparks(Vector3 pos, int n)
+        {
+            Load();
+            Burst(pos, Quaternion.LookRotation(Vector3.down), add, n, 3f, 0.025f, 0.5f, new Color(1f, 0.8f, 0.4f), 70f, 1.6f);
+        }
+
         public static void Impact(RaycastHit hit, bool flesh)
         {
             Load();

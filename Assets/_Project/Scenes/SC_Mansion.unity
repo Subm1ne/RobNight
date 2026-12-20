@@ -20579,6 +20579,7 @@ GameObject:
   - component: {fileID: 888829358}
   - component: {fileID: 888829360}
   - component: {fileID: 888829359}
+  - component: {fileID: 888829361}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -20735,6 +20736,22 @@ MonoBehaviour:
   StingSpotted: {fileID: 8300000, guid: 2da3dc1d15dbce34a9f5fb22fae6a70f, type: 3}
   StingNotice: {fileID: 8300000, guid: dbbfdfe5a6a14436993de064bad747dd, type: 3}
   Master: 1
+--- !u!114 &888829361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888829352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64a500c5d723f7d45b6562bbc542f75b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobNight.LightCuller
+  FadeStart: 24
+  FadeEnd: 32
+  ShadowRange: 14
+  Interval: 0.2
 --- !u!1 &897537477
 GameObject:
   m_ObjectHideFlags: 0
@@ -37037,7 +37054,7 @@ CharacterController:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Height: 1.75
   m_Radius: 0.3
@@ -37106,9 +37123,9 @@ MonoBehaviour:
   HandsScale: 0.6
   HandsRoot: {x: 0, y: -0.2, z: 0}
   GripRPos: {x: 0, y: -0.08, z: -0.08}
-  GripREuler: {x: -90, y: 0, z: 0}
+  GripREuler: {x: -70, y: -90, z: 0}
   GripLPos: {x: -0.04, y: -0.09, z: -0.05}
-  GripLEuler: {x: -17, y: 11, z: 90}
+  GripLEuler: {x: -70, y: 90, z: 0}
   BodyPrefab: {fileID: 100154, guid: 765e2fde8c84f094e99304c6198491ea, type: 3}
   BodyController: {fileID: 9100000, guid: d3b1f3a1599ae6d4891b2827e07bb65a, type: 2}
   ViewScale: 1.2
@@ -37116,8 +37133,8 @@ MonoBehaviour:
   BodyHeadOffset: {x: 0, y: -0.07, z: -0.16}
   SuppressorPos: {x: 0, y: 0.022, z: 0.16}
   MuzzlePos: {x: 0, y: 0.022, z: 0.26}
-  HipPos: {x: 0.16, y: -0.14, z: 0.41}
-  HipEuler: {x: 0, y: -4, z: 0}
+  HipPos: {x: 0.065, y: -0.095, z: 0.25}
+  HipEuler: {x: 0, y: 0, z: 0}
   AdsPos: {x: 0, y: -0.055, z: 0.34}
 --- !u!1 &1605973504
 GameObject:
