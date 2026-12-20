@@ -17,9 +17,9 @@ public static class Step3Test {
     // hide in front of a guard
     var g = GuardAI.All.First(x => x.GuardName == "Doyle");
     var hs = Object.FindObjectsByType<HideSpot>().Where(h => h.Label != "curtains" && Mathf.Abs(h.Inside.y) < 1f).OrderBy(h => (h.Inside - g.transform.position).sqrMagnitude).First();
-    hs.Interact(p); await Task.Delay(300);
+    hs.Interact(p); await Task.Delay(250); ScreenCapture.CaptureScreenshot(".superpowers/shots/hide_mid.png"); await Task.Delay(900); ScreenCapture.CaptureScreenshot(".superpowers/shots/hide_in.png"); await Task.Delay(150);
     s += $"hidden={p.Hidden} in {hs.name}; guard sees={g.SeesPlayer}\n";
-    hs.Exit(p); await Task.Delay(200); s += $"after exit hidden={p.Hidden} pos={p.transform.position:F1}\n";
+    hs.Exit(p); await Task.Delay(700); s += $"after exit hidden={p.Hidden} pos={p.transform.position:F1}\n";
     // shoot a guard
     var w = GuardAI.All.First(x => x.GuardName == "Whitlock"); var ag = w.GetComponent<UnityEngine.AI.NavMeshAgent>();
     var wp = w.transform.position; UnityEngine.AI.NavMesh.SamplePosition(wp - w.transform.forward * 4f, out var hh, 2f, -1);

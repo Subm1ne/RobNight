@@ -42,6 +42,17 @@ namespace RobNight
             var scaler = go.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 0.5f;
             root = (RectTransform)go.transform; rootGroup = go.GetComponent<CanvasGroup>(); rootGroup.blocksRaycasts = false;
+            gameObject.AddComponent<LootMarkers>();
+
+            // louvred-door view while hiding: dark slats with thin gaps of light, darker at the edges
+            var slatTex = new Texture2D(4, 32, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear };
+            for (int y = 0; y < 32; y++) for (int x = 0; x < 4; x++) slatTex.SetPixel(x, y, new Color(0.02f, 0.015f, 0.01f, y < 7 ? 0.25f : y < 10 ? 0.7f : 0.96f));
+            slatTex.Apply();
+            var slatGo = new GameObject("HideSlats", typeof(RectTransform), typeof(RawImage), typeof(CanvasGroup));
+            slatGo.transform.SetParent(go.transform, false); slatGo.transform.SetAsFirstSibling();
+            var sr = (RectTransform)slatGo.transform; sr.anchorMin = Vector2.zero; sr.anchorMax = Vector2.one; sr.offsetMin = sr.offsetMax = Vector2.zero;
+            var raw = slatGo.GetComponent<RawImage>(); raw.texture = slatTex; raw.uvRect = new Rect(0, 0, 1, 16); raw.raycastTarget = false;
+            hideGroup = slatGo.GetComponent<CanvasGroup>(); hideGroup.alpha = 0f;
 
             // light meter, bottom left
             var lm = NewRect("Light", root); lm.anchorMin = lm.anchorMax = lm.pivot = Vector2.zero; lm.anchoredPosition = new Vector2(40, 80); lm.sizeDelta = new Vector2(260, 46);
@@ -68,6 +79,8 @@ namespace RobNight
         }
 
         RectTransform hitMark; CanvasGroup hitGroup;
+        CanvasGroup hideGroup;
+
         void Start()
         {
             cameras = FindObjectsByType<SecurityCamera>(FindObjectsSortMode.None);
@@ -104,6 +117,8 @@ namespace RobNight
             var gm = GameManager.I;
             bool live = gm != null && (gm.State == GameState.Playing || gm.State == GameState.Bluff);
             rootGroup.alpha = live || (gm != null && gm.State == GameState.Paused) ? 1f : 0f;
+            bool hid = gm != null && gm.Player && gm.Player.Hidden;
+            if (hideGroup) hideGroup.alpha = Mathf.MoveTowards(hideGroup.alpha, hid ? 1f : 0f, Time.unscaledDeltaTime * 3f);
             if (gm == null || !live) { UpdateTips(); return; }
 
             var cam = Camera.main;

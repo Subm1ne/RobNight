@@ -53,6 +53,7 @@ namespace RobNight
             var kb = Keyboard.current; var mouse = Mouse.current;
             if (kb == null || mouse == null) return;
             if (LockpickGame.Active) return;   // hands busy with the lock; the minigame reads the keys
+            if (InTransit) return;             // stepping into or out of a hiding place
 
             // look
             var md = mouse.delta.ReadValue() * MouseSensitivity * GameSettings.MouseScale * (1f - Pistol.Aim * 0.45f);
@@ -124,15 +125,29 @@ namespace RobNight
             if (kb.escapeKey.wasPressedThisFrame) gm.TogglePause();
         }
 
+        /// <summary>True while the step-in / step-out move of a hiding place plays.</summary>
+        public bool InTransit { get; private set; }
+
         public void EnterHide(HideSpot spot)
         {
-            hideSpot = spot; hideYaw = 0f; pitch = 0f; planar = Vector3.zero;
-            cc.enabled = false;
-            transform.SetPositionAndRotation(spot.Inside, Quaternion.Euler(0f, spot.Yaw, 0f));
-            CamPivot.localPosition = new Vector3(0f, StandHeight - 0.13f, 0f);
+            if (InTransit) return;
+            InTransit = true; hideYaw = 0f; planar = Vector3.zero; cc.enabled = false;
+            // step in, turn round to face out, then the doors close (you count as hidden once inside)
+            float startPitch = pitch;
+            PrimeTween.Tween.Position(transform, spot.Inside, 0.55f, PrimeTween.Ease.InOutQuad);
+            PrimeTween.Tween.Rotation(transform, Quaternion.Euler(0f, spot.Yaw, 0f), 0.55f, PrimeTween.Ease.InOutQuad);
+            PrimeTween.Tween.Custom(startPitch, 0f, 0.55f, v => { pitch = v; CamPivot.localRotation = Quaternion.Euler(v, 0f, 0f); });
+            PrimeTween.Tween.LocalPositionY(CamPivot, StandHeight - 0.13f, 0.55f).OnComplete(this, p => { p.hideSpot = spot; p.InTransit = false; });
         }
 
-        public void LeaveHide(Vector3 at, float yaw) { hideSpot = null; Place(at, yaw); }
+        public void LeaveHide(Vector3 at, float yaw)
+        {
+            if (InTransit) return;
+            InTransit = true; hideSpot = null;
+            PrimeTween.Tween.Position(transform, at, 0.4f, PrimeTween.Ease.OutQuad);
+            PrimeTween.Tween.Rotation(transform, Quaternion.Euler(0f, yaw, 0f), 0.4f, PrimeTween.Ease.OutQuad)
+                .OnComplete(this, p => { p.InTransit = false; p.Place(at, yaw); });
+        }
 
         /// <summary>Instant teleport (spawn), keeps the CharacterController in sync.</summary>
         public void Place(Vector3 position, float yaw)
